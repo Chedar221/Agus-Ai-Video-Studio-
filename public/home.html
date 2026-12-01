@@ -108,6 +108,56 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  .tool-card.active.is-pressed:before,.tool-card.active.is-pressed:after{animation:none}
 }
 
+
+/* Premium interaction layer: moving gold edge + icon energy pulse */
+.tool-card.active:hover{
+ border-color:#e8c783;
+ box-shadow:0 16px 34px #0007,0 0 0 1px #d9b36d35,0 0 22px #d9b36d20;
+}
+.tool-card.active:hover:before{
+ opacity:1;
+ animation:toolGoldSweep .72s cubic-bezier(.2,.7,.25,1) both;
+}
+.tool-card.active:focus-visible{
+ outline:2px solid #f0d49b;
+ outline-offset:3px;
+ box-shadow:0 0 0 5px #d9b36d20,0 0 24px #d9b36d35;
+}
+.tool-card.active.is-pressed{
+ animation:toolEnergyBorder .54s ease-out both;
+}
+.tool-card.active.is-pressed:before{
+ animation:toolGoldSweep .48s ease-out both;
+}
+.tool-card.active.is-pressed .tool-card-icon{
+ animation:toolIconPulse .52s cubic-bezier(.18,.8,.25,1) both;
+}
+@keyframes toolGoldSweep{
+ 0%{transform:translateX(-120%);opacity:0}
+ 18%{opacity:1}
+ 100%{transform:translateX(120%);opacity:0}
+}
+@keyframes toolEnergyBorder{
+ 0%{border-color:#f0d49b;box-shadow:0 0 0 1px #f0d49b55,0 0 10px #d9b36d22,inset 0 0 8px #d9b36d08}
+ 45%{border-color:#ffe6b2;box-shadow:0 0 0 2px #f0d49b88,0 0 30px #d9b36d66,inset 0 0 24px #d9b36d24}
+ 100%{border-color:#b58e50;box-shadow:0 0 0 1px #d9b36d22,0 0 8px #d9b36d12,inset 0 0 5px #d9b36d05}
+}
+@keyframes toolIconPulse{
+ 0%{transform:scale(1);filter:brightness(1)}
+ 35%{transform:scale(1.2) rotate(-6deg);filter:brightness(1.55);box-shadow:0 0 24px #f0d49b88}
+ 70%{transform:scale(.96);filter:brightness(1.2)}
+ 100%{transform:scale(1);filter:brightness(1)}
+}
+@media(hover:none){
+ .tool-card.active:hover{border-color:#344151;box-shadow:none}
+ .tool-card.active:hover:before{animation:none;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card.active:hover:before,.tool-card.active.is-pressed:before,
+ .tool-card.active.is-pressed,.tool-card.active.is-pressed .tool-card-icon{animation:none}
+ .tool-card.active:focus-visible{outline-offset:2px}
+}
+
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 </head>
