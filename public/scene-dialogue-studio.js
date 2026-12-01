@@ -141,5 +141,11 @@
     syncPromptPreview(project);
   }
   window.ChedarSceneDialogue={render};
+  $("dialogueCount")?.addEventListener("change",()=>window.ChedarRefreshSceneDialogue?.());
+  $("dialogueCount")?.addEventListener("input",()=>window.ChedarRefreshSceneDialogue?.());
+  for(let n=1;n<=4;n++){
+    $("speaker"+n+"Name")?.addEventListener("change",()=>window.ChedarRefreshSceneDialogue?.());
+    $("speaker"+n+"Voice")?.addEventListener("change",()=>window.ChedarRefreshSceneDialogue?.());
+  }
   if(typeof window.ChedarRefreshSceneDialogue==="function") window.ChedarRefreshSceneDialogue();
 })();
