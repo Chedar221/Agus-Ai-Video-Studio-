@@ -180,11 +180,11 @@ $("makePhoto").addEventListener("click",createPassport);
   const prompt=tab==="ai"?buildPrompt():tab==="editor"?buildEditorPrompt():tab==="restore"?buildRestorePrompt():buildCreativePrompt();
   const action=tab==="editor"&&$("editAction").value==="background"?"remove-background":"edit";
   const originalButton=$("runAI");originalButton.disabled=true;originalButton.textContent="Memproses foto…";
-  status("Mengirim foto ke mesin AI. Proses dapat memerlukan waktu dan menggunakan kredit API…");
+  status("Mengirim foto ke Gemini AI. Proses dapat memerlukan waktu dan menggunakan kuota Gemini…");
   try{
    const blob=await fetch(state.source.src).then(r=>r.blob());
    const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
-   const response=await fetch("/api/photo-studio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,prompt,imageDataUrl:dataUrl,model:"gpt-image-2.6-flare"})});
+   const response=await fetch("/api/photo-studio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,prompt,imageDataUrl:dataUrl})});
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(data.error||"AI gagal memproses foto.");
    if(!data.imageDataUrl)throw new Error("Mesin AI tidak mengembalikan gambar.");
@@ -192,7 +192,7 @@ $("makePhoto").addEventListener("click",createPassport);
    $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").src=data.imageDataUrl;$("aiResult").hidden=false;$("empty").hidden=true;
    $("downloadResult").disabled=false;$("saveGallery").disabled=false;$("compareBtn").disabled=false;
    $("useAsSource").hidden=false;
-   resultStatus("AI selesai · "+(data.model||"GPT Image")+" · "+(data.outputFormat||"PNG"));
+   resultStatus("AI selesai · "+(data.model||"Gemini AI")+" · "+(data.outputFormat||"PNG"));
    status("Foto berhasil diproses. Periksa hasil sebelum digunakan.");
   }catch(error){status(error.message||"Terjadi kesalahan saat memproses foto.");}
   finally{originalButton.disabled=false;originalButton.textContent="✦ Proses dengan AI";}
