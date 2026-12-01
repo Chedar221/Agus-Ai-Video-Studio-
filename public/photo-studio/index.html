@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e16">
+<title>CHEDAR PHOTO STUDIO — CHEDAR AI STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#090e16;--panel:#111a27;--panel2:#172333;--line:#2c3948;--gold:#d9b36d;--gold2:#f0d49b;--ink:#f4f1e9;--muted:#a5afbd;--green:#69c7a0;--red:#dc7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -15%,#4a3820 0,transparent 34%),radial-gradient(ellipse at 5% 20%,#17263a 0,transparent 38%),var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(15px,calc((100vw - 1200px)/2));border-bottom:1px solid #ffffff14;background:#080d15e8;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:40px;height:40px;object-fit:contain;border-radius:12px;border:1px solid #b88743}.brand b{display:block;font-size:11px;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em}.back{border:1px solid #46515f;border-radius:9px;padding:8px 12px;font-size:11px;color:#e6d5b2}
+main{max-width:1200px;margin:auto;padding:24px 18px 60px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:850;text-transform:uppercase}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.08;margin:7px 0}.hero p{margin:0;color:var(--muted);max-width:760px;font-size:12px}.preview-tag{border:1px solid #7e673e;color:#e8ca8e;border-radius:30px;padding:7px 11px;font-size:10px;white-space:nowrap}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;margin-bottom:8px}.tab{border:1px solid var(--line);background:#121b28;color:#c9d1db;border-radius:10px;padding:10px 13px;white-space:nowrap;font-size:11px;font-weight:750}.tab.active{background:linear-gradient(135deg,#f0d49b,#c3944d);color:#1a140a;border-color:#d4ad6a}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);gap:14px;align-items:start}.panel{background:linear-gradient(150deg,#172333,#101722);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.panel h2{font-size:14px;margin:0 0 13px}.field{margin-bottom:12px}.field label{display:block;font-size:11px;color:#d6dce4;font-weight:750;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:10px 11px;background:#0b1420;border:1px solid #354456;color:var(--ink);border-radius:9px;min-height:41px}.field textarea{min-height:92px;resize:vertical}.hint{font-size:10px;color:var(--muted);margin-top:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.upload{display:flex;align-items:center;justify-content:center;gap:13px;min-height:115px;border:1px dashed #8d7549;border-radius:12px;background:#d9b36d08;text-align:center;padding:13px;cursor:pointer}.upload input{display:none}.upload b{display:block;color:#f0d49b;font-size:12px;overflow-wrap:anywhere}.upload small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.upload-preview{width:76px;height:88px;object-fit:cover;border-radius:8px;border:1px solid #c49a5b;box-shadow:0 5px 16px #0007}.upload.has-photo{justify-content:flex-start;text-align:left;background:#d9b36d12}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #465568;background:#1a2635;color:#e7e5df;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:800}.btn.primary{background:linear-gradient(135deg,#f0d49b,#c3944d);color:#1a140a;border:0}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.danger{border-color:#784848;color:#f2b0b0}
+.canvas-wrap{background:#080d14;border:1px solid #344152;border-radius:12px;min-height:330px;display:grid;place-items:center;padding:12px;overflow:hidden}.canvas-wrap img,.canvas-wrap canvas{max-width:100%;max-height:510px;object-fit:contain;box-shadow:0 8px 30px #0008;background:#fff}.empty{text-align:center;color:var(--muted);font-size:12px;padding:28px}.status{min-height:20px;color:#d9bd83;font-size:10px;margin-top:9px;white-space:pre-wrap}.disclaimer{border:1px solid #75603b;background:#2a2114a8;color:#e7d5ad;border-radius:10px;padding:10px 11px;font-size:10px;margin-top:11px}.range{display:flex;gap:9px;align-items:center}.range input{padding:0!important;min-height:0!important}.range span{font-size:10px;color:var(--muted);min-width:32px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.feature{border:1px solid var(--line);background:linear-gradient(145deg,#172333,#101722);border-radius:13px;padding:13px;text-align:left;color:var(--ink);min-height:110px}.feature.active{border-color:#c79d5b;box-shadow:inset 0 0 0 1px #c79d5b44}.feature .ico{font-size:20px;margin-bottom:5px}.feature b{display:block;font-size:11px}.feature p{font-size:10px;color:var(--muted);margin:4px 0 0}.section-label{font-size:10px;color:#e5c98e;font-weight:850;letter-spacing:.12em;margin:16px 0 10px}.login-box{max-width:430px;margin:36px auto}.login-box p{color:var(--muted);font-size:12px}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gallery-item{border:1px solid var(--line);border-radius:11px;padding:7px;background:#101722;min-width:0}.gallery-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;background:#fff}.gallery-item small{display:block;color:var(--muted);font-size:9px;margin:5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#8490a0;font-size:10px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}.canvas-wrap{min-height:250px}}
+@media(max-width:520px){.top{height:59px;padding:0 11px}.brand img{width:34px;height:34px}.brand b{font-size:9px}.brand small{font-size:7px}.back{font-size:9px;padding:7px 8px}main{padding:18px 10px 38px}.panel{padding:12px}.grid2{gap:0 7px}.field input,.field select,.field textarea{font-size:16px}.feature-grid{gap:7px}.feature{padding:10px;min-height:100px}.gallery-grid{grid-template-columns:repeat(3,1fr)}.canvas-wrap{min-height:220px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="/"><img src="/20261122_194334.png" alt="CHEDAR"><span><b>CHEDAR PHOTO STUDIO</b><small>PERSONAL AI PHOTOGRAPHY WORKSPACE</small></span></a>
+ <a class="back" href="/">← CHEDAR AI STUDIO</a>
+</header>
+<main>
+ <section class="hero"><div><div class="eyebrow">Personal photo workspace</div><h1>Make every photo <span style="color:var(--gold2)">studio-ready.</span></h1><p>Pas foto presisi, studio foto AI, edit foto, restorasi, dan galeri pribadi. Pilih alat, unggah foto, lalu proses. Modul ini berjalan di Preview dan belum mengubah production.</p></div><span class="preview-tag">PREVIEW · EXPANDED STUDIO</span></section>
+ <section id="loginView" class="panel login-box" hidden>
+  <div class="eyebrow">Private workspace</div><h2>Masuk ke Photo Studio</h2><p>Fitur AI menggunakan akun admin CHEDAR AI STUDIO. Pemrosesan lokal tidak mengirim foto ke penyedia AI.</p>
+  <div class="field"><label>Email admin</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Email admin"></div>
+  <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+  <button class="btn primary" id="loginBtn">Masuk</button><div class="status" id="loginStatus"></div>
+ </section>
+ <section id="appView" hidden>
+  <div class="tabs" role="tablist">
+   <button class="tab active" data-tab="passport">Pas Foto</button>
+   <button class="tab" data-tab="ai">Studio Portrait</button>
+   <button class="tab" data-tab="editor">Edit Foto Lokal</button>
+   <button class="tab" data-tab="restore">Restorasi</button>
+   <button class="tab" data-tab="creative">Portrait Kreatif</button>
+   <button class="tab" data-tab="gallery">Galeri</button>
+  </div>
+  <section class="layout" id="workArea">
+   <div class="panel">
+    <h2 id="workTitle">01 · Pas Foto Studio</h2>
+    <label class="upload" id="uploadBox" for="photoFile"><img id="uploadPreview" class="upload-preview" alt="Preview foto yang diunggah" hidden><span><b id="uploadLabel">＋ Upload foto dari perangkat</b><small>JPG, PNG, WEBP · maksimal 10 MB</small></span><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <div id="engineControls" class="field" style="margin-top:14px;padding:12px;border:1px solid #75603b;border-radius:11px;background:#d9b36d08">
+ <label for="aiProvider">MESIN AI UNTUK FITUR STUDIO</label>
+ <select id="aiProvider"><option value="local">Gratis / Local AI (di perangkat)</option><option value="openai">OpenAI · GPT Image</option><option value="gemini">Google Gemini AI</option></select>
+ <div class="hint" id="engineHint">Pilih mesin untuk Studio Portrait, Edit Foto, Restorasi, dan Portrait Kreatif. Pas Foto dasar tetap diproses gratis secara lokal.</div>
+ <div class="hint" id="engineStatus">Memeriksa koneksi mesin AI…</div>
+ </div>
+ <div id="passportControls">
+     <div class="section-label">UKURAN & HASIL CETAK</div>
+     <div class="grid2">
+      <div class="field"><label for="size">Ukuran pas foto</label><select id="size"><option value="2x3">2 × 3 cm</option><option value="3x4" selected>3 × 4 cm</option><option value="4x6">4 × 6 cm</option></select></div>
+      <div class="field"><label for="dpi">Resolusi</label><select id="dpi"><option value="300" selected>300 DPI</option><option value="600">600 DPI</option></select></div>
+      <div class="field"><label for="bg">Background</label><select id="bg"><option value="#ffffff">Putih</option><option value="#d71920">Merah</option><option value="#1766c2">Biru</option><option value="#f2f2f2">Abu-abu</option></select></div>
+      <div class="field"><label for="paper">Lembar cetak</label><select id="paper"><option value="4r">4R (10 × 15 cm)</option><option value="a4">A4</option></select></div>
+     </div>
+     <div class="field"><label>Posisi crop horizontal</label><div class="range"><input id="cropX" type="range" min="0" max="100" value="50"><span id="cropXVal">50%</span></div></div>
+     <div class="field"><label>Posisi crop vertikal</label><div class="range"><input id="cropY" type="range" min="0" max="100" value="50"><span id="cropYVal">50%</span></div></div>
+     <div class="field"><label>Zoom crop</label><div class="range"><input id="cropZoom" type="range" min="100" max="220" value="100"><span id="cropZoomVal">100%</span></div></div>
+     <div class="field"><label for="copies">Jumlah salinan</label><select id="copies"><option>1</option><option>2</option><option>4</option><option selected>8</option></select></div>
+     <div class="actions"><button class="btn primary" id="makePhoto" disabled>Hapus Background & Buat Pas Foto</button><button class="btn" id="makeSheet" disabled>Buat Lembar Cetak</button></div>
+     <div class="disclaimer">Pas foto dan penghapusan background dasar berjalan gratis langsung di browser. Unduhan model pertama kali memerlukan koneksi internet dan dapat memakan waktu.</div>
+    </div>
+    <div id="aiControls" hidden>
+     <div class="section-label">PILIH KONSEP STUDIO</div>
+     <div class="field"><label for="aiCategory">Kategori foto</label><select id="aiCategory"><option value="newborn">Newborn / Baby Studio</option><option value="prewedding">Prewedding / Wedding</option><option value="family">Family Portrait</option><option value="maternity">Maternity</option><option value="graduation">Graduation</option><option value="professional">Professional Headshot</option><option value="balinese">Balinese Traditional Portrait</option></select></div>
+     <div class="field"><label for="aiStyle">Gaya visual</label><select id="aiStyle"><option value="photorealistic luxury studio photography">Luxury photorealistic studio</option><option value="soft pastel fine art photography">Soft pastel fine art</option><option value="cinematic editorial photography">Cinematic editorial</option><option value="natural daylight lifestyle photography">Natural daylight</option><option value="classic elegant portrait photography">Classic elegant</option></select></div>
+     <div class="field"><label for="aiPrompt">Arahan khusus (opsional)</label><textarea id="aiPrompt" placeholder="Contoh: bayi tidur di atas selimut rajut warna krem, dekorasi bunga putih, pencahayaan lembut..."></textarea></div>
+     <div class="disclaimer">Local AI hanya memakai filter. Pilih OpenAI atau Gemini untuk edit generatif, termasuk konsep studio, pakaian, dan latar.</div>
+    </div>
+    <div id="editorControls" hidden>
+     <div class="section-label">PILIH ALAT EDIT</div>
+     <div class="field"><label for="editAction">Jenis pengeditan</label><select id="editAction"><option value="background">Hapus background (transparan)</option><option value="replace-background">Ganti background</option><option value="retouch">Retouch portrait natural</option><option value="remove-object">Hapus objek mengganggu</option><option value="outfit">Ganti pakaian</option><option value="upscale">Tingkatkan detail & resolusi</option><option value="product">Foto produk profesional</option></select></div>
+     <div class="field"><label for="editPrompt">Instruksi edit</label><textarea id="editPrompt" placeholder="Jelaskan perubahan yang diinginkan. Untuk hapus background, kolom ini boleh dikosongkan."></textarea></div>
+     <div class="hint">Untuk ganti background, tulis latar yang diinginkan. Untuk hapus objek, jelaskan objek yang akan dihapus. Model akan berusaha mempertahankan bagian foto lainnya.</div>
+    </div>
+    <div id="restoreControls" hidden>
+     <div class="section-label">RESTORASI FOTO LAMA</div>
+     <div class="field"><label for="restoreMode">Jenis restorasi</label><select id="restoreMode"><option value="restore">Perbaiki goresan, sobekan dan kerusakan</option><option value="colorize">Warnai foto hitam putih secara natural</option><option value="enhance">Tingkatkan ketajaman dan detail</option><option value="repair-face">Perbaiki detail wajah secara hati-hati</option></select></div>
+     <div class="field"><label for="restorePrompt">Catatan tambahan</label><textarea id="restorePrompt" placeholder="Contoh: pertahankan nuansa foto tahun 1970-an, jangan mengubah wajah atau pakaian."></textarea></div>
+     <div class="disclaimer">Local AI menyediakan perbaikan dasar. Untuk pewarnaan dan rekonstruksi berbasis generatif, pilih OpenAI atau Gemini.</div>
+    </div>
+    <div id="creativeControls" hidden>
+     <div class="section-label">CREATIVE PORTRAIT</div>
+     <div class="field"><label for="creativeStyle">Konsep kreatif</label><select id="creativeStyle"><option value="cinematic movie poster portrait">Cinematic movie poster</option><option value="high fashion magazine cover portrait without text">High fashion editorial</option><option value="3D animated character portrait">3D animated character</option><option value="historical period costume portrait">Historical period costume</option><option value="fantasy magical portrait">Fantasy magical portrait</option><option value="professional career portrait">Professional career portrait</option><option value="Bali cultural heritage portrait">Bali cultural heritage portrait</option></select></div>
+     <div class="field"><label for="creativePrompt">Deskripsi konsep</label><textarea id="creativePrompt" placeholder="Tuliskan pakaian, suasana, latar, properti, dan mood yang diinginkan."></textarea></div>
+    </div>
+    <div class="actions" style="margin-top:12px"><button class="btn primary" id="runAI" hidden>✦ Proses Gratis di Perangkat</button><button class="btn" id="reset">Reset Foto</button></div>
+    <div class="status" id="status">Upload foto untuk memulai.</div>
+   </div>
+   <div class="panel">
+    <h2>02 · Preview hasil</h2>
+    <div class="canvas-wrap"><div class="empty" id="empty">Foto hasil akan muncul di sini.</div><canvas id="resultCanvas" hidden></canvas><img id="aiResult" alt="Hasil edit AI" hidden></div>
+    <div class="actions" style="margin-top:12px"><button class="btn primary" id="downloadResult" disabled>Unduh Hasil</button><button class="btn" id="saveGallery" disabled>Simpan ke Galeri</button><button class="btn" id="compareBtn" disabled>Lihat Foto Asli</button><button class="btn" id="useAsSource" hidden>Gunakan hasil AI untuk Pas Foto</button></div>
+    <div class="status" id="resultStatus">Hasil pemrosesan akan ditampilkan di sini.</div>
+    <div class="disclaimer">Local AI gratis diproses di perangkat. OpenAI dan Gemini mengirim foto ke penyedia yang dipilih dan dapat dikenai biaya serta batas kuota. Pilih mesin sebelum memproses.</div>
+   </div>
+  </section>
+  <section id="galleryView" class="panel" hidden>
+   <div class="actions" style="justify-content:space-between;align-items:center"><h2>Galeri Foto Saya</h2><button class="btn danger" id="clearGallery">Hapus Galeri</button></div>
+   <p class="hint">Hasil yang disimpan berada di penyimpanan browser perangkat ini. Galeri tidak disinkronkan antarperangkat.</p>
+   <div class="gallery-grid" id="galleryGrid"></div><div class="status" id="galleryStatus"></div>
+  </section>
+  <div class="feature-grid" id="featureGrid">
+   <button class="feature active" data-feature="passport"><div class="ico">🪪</div><b>Pas Foto & Cetak</b><p>2×3 · 3×4 · 4×6 · 4R · A4</p></button>
+   <button class="feature" data-feature="ai"><div class="ico">🍼</div><b>Studio Portrait</b><p>Filter dan penyesuaian portrait</p></button>
+   <button class="feature" data-feature="editor"><div class="ico">✨</div><b>Edit Foto Lokal</b><p>Hapus/ganti background, retouch, upscale</p></button>
+   <button class="feature" data-feature="restore"><div class="ico">🖼️</div><b>Restorasi Foto</b><p>Perbaikan dasar; warna AI belum tersedia</p></button>
+   <button class="feature" data-feature="creative"><div class="ico">🎨</div><b>Portrait Kreatif</b><p>Efek visual berbasis filter</p></button>
+   <button class="feature" data-feature="gallery"><div class="ico">📁</div><b>Galeri Pribadi</b><p>Simpan dan unduh hasil foto</p></button>
+  </div>
+ </section>
+ <footer>CHEDAR PHOTO STUDIO · Preview branch · Modul foto terpisah dari production CHEDAR AI STUDIO.</footer>
+</main>
+<script src="./studio.js"></script>\n<script type="module" src="./background-removal.js"></script>
+</body></html>
