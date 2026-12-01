@@ -204,9 +204,11 @@ $("makePhoto").addEventListener("click",createPassport);
      restore:"contrast(1.12) brightness(1.04) saturate(1.06)",
      enhance:"contrast(1.12) brightness(1.04) saturate(1.06)"
     };
+    const category=$("aiCategory")?.value||"";
+    const portraitFilter=category==="newborn"?"brightness(1.08) saturate(.92)":category==="prewedding"?"brightness(1.04) contrast(1.05) saturate(1.08)":category==="family"?"brightness(1.05) saturate(1.08)":category==="maternity"?"brightness(1.07) saturate(.96)":category==="graduation"?"contrast(1.08) saturate(1.04)":category==="balinese"?"contrast(1.08) saturate(1.12)":"contrast(1.06) brightness(1.03)";
     const creative=$("creativeStyle")?.value||"";
     const creativeFilter=creative.includes("3D")?"saturate(1.25) contrast(1.08)":creative.includes("fantasy")?"saturate(1.2) brightness(1.06)":creative.includes("cinematic")?"contrast(1.16) saturate(.88)":creative.includes("high fashion")?"contrast(1.12) saturate(.92)":"brightness(1.04) contrast(1.05)";
-    out.filter=tab==="creative"?creativeFilter:(filters[action]||"none");
+    out.filter=tab==="creative"?creativeFilter:tab==="ai"?portraitFilter:(filters[action]||"none");
     out.imageSmoothingEnabled=true;out.imageSmoothingQuality="high";out.drawImage(state.source,0,0,output.width,output.height);
     state.resultUrl=output.toDataURL("image/png");
     resultStatus("Selesai · pemrosesan gambar lokal · "+output.width+" × "+output.height+" px. Bukan restorasi generatif.");
