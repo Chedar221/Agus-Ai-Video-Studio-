@@ -2,6 +2,24 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
+  const style=document.createElement("style");
+  style.textContent=`
+    .sceneDialogueEditor{margin-top:13px;padding:12px;border:1px solid #b99a5a55;border-radius:12px;background:linear-gradient(145deg,#151f2e,#0b1421)}
+    .sceneDialogueHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-bottom:10px}
+    .sceneDialogueHead b{font-size:11px;letter-spacing:.08em;color:#e8d09e}
+    .sceneDialogueHead small,.sceneDialogueHint{font-size:10px;color:#9eacbd}
+    .sceneDialogueRow{padding:10px;margin:9px 0;border:1px solid #35465b;border-radius:10px;background:#0c1624}
+    .sceneDialogueMeta{display:grid;grid-template-columns:1fr 1fr;gap:6px 9px}
+    .sceneDialogueRow label{display:block;margin:7px 0 5px;color:#d7c59e;font-size:10px;font-weight:800}
+    .sceneDialogueRow select,.sceneDialogueRow textarea{width:100%;min-width:0;font:inherit;font-size:13px;padding:9px;border:1px solid #3d5067;border-radius:8px;background:#080f1b;color:#f4f1e9}
+    .sceneDialogueRow textarea{min-height:68px;resize:vertical}
+    .sceneDialogueRowFoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-top:7px}
+    .voiceLockLabel{font-size:10px;color:#d7c59e}
+    .sceneDialogueActions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+    .sceneDialogueHint{line-height:1.5;margin:8px 0 0}
+    @media(max-width:420px){.sceneDialogueMeta{grid-template-columns:1fr}.sceneDialogueActions button{flex:1}}
+  `;
+  document.head.appendChild(style);
   const VOICES = [
     ["Kore","Kore — jelas dan tegas"],["Puck","Puck — ceria dan ekspresif"],
     ["Charon","Charon — berat dan tenang"],["Fenrir","Fenrir — kuat dan berenergi"],
@@ -49,7 +67,7 @@
       const p=list.find(x=>x.id===line.speakerId)||list[0];
       return {speakerId:p.id,speakerName:p.name,voice:p.voice,text:String(line.text ?? "")};
     });
-    scene.dialogue=scene.dialogueLines.filter(x=>x.text.trim()).map(x=>x.speakerName+": "+x.text).join("\n");
+    scene.dialogue=scene.dialogueLines.filter(x=>x.text.trim()).flatMap(x=>x.text.split(/\\r?\\n/).map(part=>x.speakerName+": "+part)).join("\n");
     scene.characterVoiceProfiles=list.map(p=>({id:p.id,name:p.name,voice:p.voice}));
     const base=String(scene.dialogueBaseVideoPrompt || scene.videoPrompt || "");
     const clean=base.split("\n").filter(line=>
