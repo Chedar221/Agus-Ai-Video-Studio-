@@ -74,6 +74,40 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
 @media(max-width:850px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-hub-head{align-items:start;flex-direction:column}.tool-hub-head p{text-align:left}}
 @media(max-width:520px){.tool-hub{margin:25px 0 30px}.tool-grid{gap:9px}.tool-card{min-height:178px;padding:13px}.tool-card-top{margin-bottom:13px}.tool-card h3{font-size:12px}.tool-card p{font-size:10px}.tool-hub-head h2{font-size:21px}}
 
+
+/* Press feedback: gold flash, touch ripple, and tactile compression */
+.tool-card.active:after{
+ content:"";position:absolute;left:var(--tap-x,50%);top:var(--tap-y,50%);
+ width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,rgba(255,226,168,.72) 0%,rgba(217,179,109,.3) 38%,transparent 72%);
+ transform:translate(-50%,-50%) scale(.2);
+}
+.tool-card.active.is-pressed{
+ transform:scale(.975);
+ border-color:#f0d49b;
+ box-shadow:0 0 0 1px #f0d49b66,0 0 28px #d9b36d55,inset 0 0 22px #d9b36d18;
+}
+.tool-card.active.is-pressed:before{opacity:1;animation:toolTapSweep .46s ease-out}
+.tool-card.active.is-pressed:after{animation:toolTapRipple .52s ease-out}
+.tool-card.active.is-pressed .tool-card-icon{
+ transform:scale(1.12);
+ background:#d9b36d38;border-color:#f0d49b;
+ box-shadow:0 0 20px #d9b36d55;
+}
+@keyframes toolTapSweep{
+ from{transform:translateX(-120%);opacity:0}
+ 15%{opacity:1}
+ to{transform:translateX(120%);opacity:0}
+}
+@keyframes toolTapRipple{
+ 0%{transform:translate(-50%,-50%) scale(.2);opacity:.85}
+ 100%{transform:translate(-50%,-50%) scale(24);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card.active.is-pressed{transform:none;box-shadow:none}
+ .tool-card.active.is-pressed:before,.tool-card.active.is-pressed:after{animation:none}
+}
+
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 </head>
@@ -120,5 +154,38 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  </section>
 
 </main>
+
+<script>
+(() => {
+ const cards = document.querySelectorAll('.tool-card.active');
+ const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ cards.forEach(card => {
+  let tapX = '50%', tapY = '50%';
+  let navigationTimer;
+  card.addEventListener('pointerdown', event => {
+   const rect = card.getBoundingClientRect();
+   tapX = (event.clientX - rect.left) + 'px';
+   tapY = (event.clientY - rect.top) + 'px';
+  }, {passive:true});
+  card.addEventListener('click', event => {
+   if (event.defaultPrevented || (event.button !== 0 && event.detail !== 0) ||
+       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || card.target === '_blank') return;
+   event.preventDefault();
+   window.clearTimeout(navigationTimer);
+   card.style.setProperty('--tap-x', tapX);
+   card.style.setProperty('--tap-y', tapY);
+   card.classList.remove('is-pressed');
+   void card.offsetWidth;
+   card.classList.add('is-pressed');
+   if (reducedMotion) {
+    window.location.assign(card.href);
+    return;
+   }
+   navigationTimer = window.setTimeout(() => window.location.assign(card.href), 260);
+  });
+ });
+})();
+</script>
+
 </body>
 </html>
