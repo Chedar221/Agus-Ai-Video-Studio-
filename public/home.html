@@ -183,6 +183,32 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  .tool-card.active{--shine-x:50%;--shine-y:35%}
 }
 
+/* Preview concept: individual cinematic photographic backgrounds for all 8 Studio Tools cards */
+.tool-card.active{
+ background-color:#101722;
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ border-color:#665333;
+ isolation:isolate;
+}
+.tool-card.active .tool-card-top,
+.tool-card.active h3,
+.tool-card.active p,
+.tool-card.active .tool-open{position:relative;z-index:1}
+.tool-card.active .tool-card-icon,
+.tool-card.active .tool-status{backdrop-filter:blur(8px)}
+.tool-card.active:nth-child(1){background-image:linear-gradient(180deg,rgba(5,8,13,.56),rgba(5,8,13,.93)),url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:nth-child(2){background-image:linear-gradient(180deg,rgba(5,8,13,.54),rgba(5,8,13,.94)),url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:nth-child(3){background-image:linear-gradient(180deg,rgba(5,8,13,.54),rgba(5,8,13,.94)),url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:nth-child(4){background-image:linear-gradient(180deg,rgba(5,8,13,.54),rgba(5,8,13,.94)),url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:nth-child(5){background-image:linear-gradient(180deg,rgba(5,8,13,.54),rgba(5,8,13,.94)),url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:nth-child(6){background-image:linear-gradient(180deg,rgba(5,8,13,.52),rgba(5,8,13,.95)),url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:nth-child(7){background-image:linear-gradient(180deg,rgba(5,8,13,.38),rgba(5,8,13,.88)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:nth-child(8){background-image:linear-gradient(180deg,rgba(5,8,13,.55),rgba(5,8,13,.95)),url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=85')}
+.tool-card.active:hover{background-color:#101722}
+@media(max-width:520px){.tool-card.active{background-position:center;background-size:cover}}
+
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 </head>
@@ -217,14 +243,14 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  <section class="tool-hub" id="studio-tools">
   <div class="tool-hub-head"><div><div class="eyebrow">Your creative control room</div><h2>Studio tools</h2></div><p>Satu ruang kerja untuk merancang karakter, visual, suara, dan produksi video AI.</p></div>
   <div class="tool-grid">
-   <a class="tool-card active" href="/workspace"><div class="tool-card-top"><span class="tool-card-icon">▶</span><span class="tool-status">Tersedia</span></div><h3>Video Studio</h3><p>Bangun ide, cerita, storyboard, dan prompt video dalam satu alur kerja.</p><span class="tool-open">Buka Video Studio ↗</span></a>
-   <a class="tool-card active" href="/character-lab/"><div class="tool-card-top"><span class="tool-card-icon">◉</span><span class="tool-status">Tersedia</span></div><h3>Character Lab</h3><p>Buat profil karakter, unggah foto referensi, simpan identitas visual, dan hasilkan Character DNA Prompt.</p><span class="tool-open">Buka Character Lab ↗</span></a>
-   <a class="tool-card active" href="/photo-studio/"><div class="tool-card-top"><span class="tool-card-icon">▧</span><span class="tool-status">Tersedia</span></div><h3>Photo Studio</h3><p>Edit, restorasi, dan siapkan foto untuk berbagai kebutuhan kreatif.</p><span class="tool-open">Buka Photo Studio ↗</span></a>
-   <a class="tool-card active" href="/camera-director/"><div class="tool-card-top"><span class="tool-card-icon">⌖</span><span class="tool-status">Tersedia</span></div><h3>Camera Director</h3><p>Atur framing, angle, pergerakan kamera, lensa, pencahayaan, dan suasana setiap shot.</p><span class="tool-open">Buka Camera Director ↗</span></a>
-   <a class="tool-card active" href="/audio-voice-studio/"><div class="tool-card-top"><span class="tool-card-icon">♫</span><span class="tool-status">Tersedia</span></div><h3>Audio & Voice Studio</h3><p>Susun dialog dan narasi, pilih karakter suara, lalu dengarkan pratinjau suara dari browser.</p><span class="tool-open">Buka Audio & Voice Studio ↗</span></a>
-   <a class="tool-card active" href="/cinematic-style-lab/"><div class="tool-card-top"><span class="tool-card-icon">✧</span><span class="tool-status">Tersedia</span></div><h3>Cinematic Style Lab</h3><p>Pilih gaya visual film dan hasilkan arahan warna, pencahayaan, komposisi, serta konsistensi visual.</p><span class="tool-open">Buka Cinematic Style Lab ↗</span></a>
-   <a class="tool-card active" href="/prompt-optimizer/"><div class="tool-card-top"><span class="tool-card-icon">⌘</span><span class="tool-status">Tersedia</span></div><h3>Prompt Optimizer</h3><p>Susun ulang prompt mentah untuk video, gambar, iklan produk, karakter, dan storyboard.</p><span class="tool-open">Buka Prompt Optimizer ↗</span></a>
-   <a class="tool-card active" href="/project-library/"><div class="tool-card-top"><span class="tool-card-icon">▤</span><span class="tool-status">Tersedia</span></div><h3>Project Library</h3><p>Simpan, cari, edit, hapus, dan ekspor prompt serta catatan proyek di perangkatmu.</p><span class="tool-open">Buka Project Library ↗</span></a>
+   <a class="tool-card active" href="/workspace"><div class="tool-card-top"><span class="tool-card-icon">▶</span></div><h3>Video Studio</h3><p>Bangun ide, cerita, storyboard, dan prompt video dalam satu alur kerja.</p><span class="tool-open">Buka Video Studio ↗</span></a>
+   <a class="tool-card active" href="/character-lab/"><div class="tool-card-top"><span class="tool-card-icon">◉</span></div><h3>Character Lab</h3><p>Buat profil karakter, unggah foto referensi, simpan identitas visual, dan hasilkan Character DNA Prompt.</p><span class="tool-open">Buka Character Lab ↗</span></a>
+   <a class="tool-card active" href="/photo-studio/"><div class="tool-card-top"><span class="tool-card-icon">▧</span></div><h3>Photo Studio</h3><p>Edit, restorasi, dan siapkan foto untuk berbagai kebutuhan kreatif.</p><span class="tool-open">Buka Photo Studio ↗</span></a>
+   <a class="tool-card active" href="/camera-director/"><div class="tool-card-top"><span class="tool-card-icon">⌖</span></div><h3>Camera Director</h3><p>Atur framing, angle, pergerakan kamera, lensa, pencahayaan, dan suasana setiap shot.</p><span class="tool-open">Buka Camera Director ↗</span></a>
+   <a class="tool-card active" href="/audio-voice-studio/"><div class="tool-card-top"><span class="tool-card-icon">♫</span></div><h3>Audio & Voice Studio</h3><p>Susun dialog dan narasi, pilih karakter suara, lalu dengarkan pratinjau suara dari browser.</p><span class="tool-open">Buka Audio & Voice Studio ↗</span></a>
+   <a class="tool-card active" href="/cinematic-style-lab/"><div class="tool-card-top"><span class="tool-card-icon">✧</span></div><h3>Cinematic Style Lab</h3><p>Pilih gaya visual film dan hasilkan arahan warna, pencahayaan, komposisi, serta konsistensi visual.</p><span class="tool-open">Buka Cinematic Style Lab ↗</span></a>
+   <a class="tool-card active" href="/prompt-optimizer/"><div class="tool-card-top"><span class="tool-card-icon">⌘</span></div><h3>Prompt Optimizer</h3><p>Susun ulang prompt mentah untuk video, gambar, iklan produk, karakter, dan storyboard.</p><span class="tool-open">Buka Prompt Optimizer ↗</span></a>
+   <a class="tool-card active" href="/project-library/"><div class="tool-card-top"><span class="tool-card-icon">▤</span></div><h3>Project Library</h3><p>Simpan, cari, edit, hapus, dan ekspor prompt serta catatan proyek di perangkatmu.</p><span class="tool-open">Buka Project Library ↗</span></a>
   </div>
  </section>
 
