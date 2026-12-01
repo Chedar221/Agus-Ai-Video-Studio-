@@ -177,48 +177,69 @@ $("makePhoto").addEventListener("click",createPassport);
  async function processAI(){
   if(!state.source){status("Upload foto terlebih dahulu.");return;}
   const tab=state.tab,button=$("runAI"),action=tab==="editor"?$("editAction").value:tab==="restore"?$("restoreMode").value:"";
-  button.disabled=true;button.textContent="Memproses lokal…";
+  const provider=$("aiProvider")?.value||"local";
+  button.disabled=true;button.textContent=provider==="local"?"Memproses lokal…":"Menghubungi "+(provider==="openai"?"OpenAI":"Gemini")+"…";
   try{
-   let output=document.createElement("canvas"),out=output.getContext("2d");
-   const w=state.source.width,h=state.source.height;
-   if(tab==="editor"&&action==="background"){
-    await removePassportBackground();
-    output.width=w;output.height=h;out.drawImage(state.source,0,0);
-    state.resultUrl=output.toDataURL("image/png");
-    resultStatus("Background transparan · diproses lokal di perangkat · PNG.");
-   }else if(tab==="editor"&&action==="replace-background"){
-    await removePassportBackground();
-    output.width=w;output.height=h;out.fillStyle=$("bg").value;out.fillRect(0,0,w,h);out.drawImage(state.source,0,0);
-    state.resultUrl=output.toDataURL("image/png");
-    resultStatus("Background diganti dengan warna pilihan · diproses lokal.");
-   }else if(tab==="editor"&&["remove-object","outfit","product"].includes(action)){
-    throw new Error("Fitur ini memerlukan model AI generatif. Agar benar-benar gratis dan tidak mengirim foto ke layanan pihak ketiga, fitur ini belum diaktifkan.");
-   }else if(tab==="restore"&&["colorize","repair-face"].includes(action)){
-    throw new Error("Pewarnaan foto hitam-putih dan rekonstruksi wajah memerlukan model restorasi khusus. Belum tersedia sebagai proses lokal yang stabil di browser HP; saya tidak akan menyamarkannya sebagai filter biasa.");
+   if(provider!=="local"){
+    const prompt=tab==="ai"?buildPrompt():tab==="editor"?buildEditorPrompt():tab==="restore"?buildRestorePrompt():buildCreativePrompt();
+    const imageDataUrl=await prepareAIImage(state.source);
+    status("Foto sedang dikirim ke "+(provider==="openai"?"OpenAI":"Google Gemini")+". Jangan tutup halaman…");
+    const response=await fetch("/api/photo-studio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider,action:"edit",prompt,imageDataUrl})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Layanan AI gagal memproses foto.");
+    if(!data.imageDataUrl)throw new Error("Layanan AI tidak mengembalikan gambar.");
+    state.resultUrl=data.imageDataUrl;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
+    resultStatus("Selesai dengan "+(provider==="openai"?"OpenAI":"Gemini")+" · "+(data.model||"image model")+" · "+(data.outputFormat||"PNG").toUpperCase()+".");
    }else{
-    const scale=tab==="editor"&&action==="upscale"?2:1;
-    output.width=Math.min(4096,Math.round(w*scale));output.height=Math.min(4096,Math.round(h*scale));
-    const filters={
-     retouch:"brightness(1.04) contrast(1.04) saturate(1.03)",
-     upscale:"contrast(1.04) saturate(1.02)",
-     restore:"contrast(1.12) brightness(1.04) saturate(1.06)",
-     enhance:"contrast(1.12) brightness(1.04) saturate(1.06)"
-    };
-    const category=$("aiCategory")?.value||"";
-    const portraitFilter=category==="newborn"?"brightness(1.08) saturate(.92)":category==="prewedding"?"brightness(1.04) contrast(1.05) saturate(1.08)":category==="family"?"brightness(1.05) saturate(1.08)":category==="maternity"?"brightness(1.07) saturate(.96)":category==="graduation"?"contrast(1.08) saturate(1.04)":category==="balinese"?"contrast(1.08) saturate(1.12)":"contrast(1.06) brightness(1.03)";
-    const creative=$("creativeStyle")?.value||"";
-    const creativeFilter=creative.includes("3D")?"saturate(1.25) contrast(1.08)":creative.includes("fantasy")?"saturate(1.2) brightness(1.06)":creative.includes("cinematic")?"contrast(1.16) saturate(.88)":creative.includes("high fashion")?"contrast(1.12) saturate(.92)":"brightness(1.04) contrast(1.05)";
-    out.filter=tab==="creative"?creativeFilter:tab==="ai"?portraitFilter:(filters[action]||"none");
-    out.imageSmoothingEnabled=true;out.imageSmoothingQuality="high";out.drawImage(state.source,0,0,output.width,output.height);
-    state.resultUrl=output.toDataURL("image/png");
-    resultStatus("Selesai · pemrosesan gambar lokal · "+output.width+" × "+output.height+" px. Bukan restorasi generatif.");
+    let output=document.createElement("canvas"),out=output.getContext("2d");
+    const w=state.source.width,h=state.source.height;
+    if(tab==="editor"&&action==="background"){
+     await removePassportBackground();
+     output.width=w;output.height=h;out.drawImage(state.source,0,0);
+     state.resultUrl=output.toDataURL("image/png");
+     resultStatus("Background transparan · diproses lokal di perangkat · PNG.");
+    }else if(tab==="editor"&&action==="replace-background"){
+     await removePassportBackground();
+     output.width=w;output.height=h;out.fillStyle=$("bg").value;out.fillRect(0,0,w,h);out.drawImage(state.source,0,0);
+     state.resultUrl=output.toDataURL("image/png");
+     resultStatus("Background diganti dengan warna pilihan · diproses lokal.");
+    }else if(tab==="editor"&&["remove-object","outfit","product"].includes(action)){
+     throw new Error("Fitur ini memerlukan AI generatif. Pilih OpenAI atau Gemini, atau gunakan alat lokal yang tersedia.");
+    }else if(tab==="restore"&&["colorize","repair-face"].includes(action)){
+     throw new Error("Pewarnaan foto dan rekonstruksi wajah memerlukan model generatif. Pilih OpenAI atau Gemini.");
+    }else{
+     const scale=tab==="editor"&&action==="upscale"?2:1;
+     output.width=Math.min(4096,Math.round(w*scale));output.height=Math.min(4096,Math.round(h*scale));
+     const filters={retouch:"brightness(1.04) contrast(1.04) saturate(1.03)",upscale:"contrast(1.04) saturate(1.02)",restore:"contrast(1.12) brightness(1.04) saturate(1.06)",enhance:"contrast(1.12) brightness(1.04) saturate(1.06)"};
+     const category=$("aiCategory")?.value||"";
+     const portraitFilter=category==="newborn"?"brightness(1.08) saturate(.92)":category==="prewedding"?"brightness(1.04) contrast(1.05) saturate(1.08)":category==="family"?"brightness(1.05) saturate(1.08)":category==="maternity"?"brightness(1.07) saturate(.96)":category==="graduation"?"contrast(1.08) saturate(1.04)":category==="balinese"?"contrast(1.08) saturate(1.12)":"contrast(1.06) brightness(1.03)";
+     const creative=$("creativeStyle")?.value||"";
+     const creativeFilter=creative.includes("3D")?"saturate(1.25) contrast(1.08)":creative.includes("fantasy")?"saturate(1.2) brightness(1.06)":creative.includes("cinematic")?"contrast(1.16) saturate(.88)":creative.includes("high fashion")?"contrast(1.12) saturate(.92)":"brightness(1.04) contrast(1.05)";
+     out.filter=tab==="creative"?creativeFilter:tab==="ai"?portraitFilter:(filters[action]||"none");
+     out.imageSmoothingEnabled=true;out.imageSmoothingQuality="high";out.drawImage(state.source,0,0,output.width,output.height);
+     state.resultUrl=output.toDataURL("image/png");
+     resultStatus("Selesai · pemrosesan lokal · "+output.width+" × "+output.height+" px. Ini filter, bukan edit generatif.");
+    }
    }
    state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
    $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").src=state.resultUrl;$("aiResult").hidden=false;$("empty").hidden=true;
    $("downloadResult").disabled=false;$("saveGallery").disabled=false;$("compareBtn").disabled=false;$("useAsSource").hidden=false;
-   status("Selesai diproses langsung di perangkat. Tidak ada foto yang dikirim ke Gemini atau OpenAI.");
-  }catch(error){status(error.message||"Pemrosesan lokal gagal.");}
-  finally{button.disabled=false;button.textContent="✦ Proses Gratis di Perangkat";}
+   status(provider==="local"?"Selesai diproses langsung di perangkat. Foto tidak dikirim ke penyedia AI.":"Selesai diproses dengan "+(provider==="openai"?"OpenAI":"Gemini")+".");
+  }catch(error){status(error.message||"Pemrosesan gagal.");}
+  finally{button.disabled=false;button.textContent="✦ Proses Foto";}
+ }
+ $("aiProvider")?.addEventListener("change",()=>{
+  const p=$("aiProvider").value;
+  $("engineHint").textContent=p==="local"?"Gratis. Foto diproses di browser dan tidak dikirim ke server AI.":p==="openai"?"Foto dikirim ke OpenAI. Penggunaan API dapat dikenai biaya dan memerlukan billing aktif.": "Foto dikirim ke Google Gemini. Penggunaan API mengikuti kuota dan billing Google.";
+  $("runAI").textContent=p==="local"?"✦ Proses Gratis di Perangkat":"✦ Proses dengan "+(p==="openai"?"OpenAI":"Gemini");
+ });
+ async function checkEngineStatus(){
+  try{
+   const r=await fetch("/api/photo-studio",{cache:"no-store"}),d=await r.json();
+   if(!r.ok)throw new Error(d.error||"Status tidak tersedia.");
+   const mark=v=>v?"Siap dikonfigurasi":"Belum ada API key";
+   $("engineStatus").textContent="OpenAI: "+mark(d.providers?.openai)+" · Gemini: "+mark(d.providers?.gemini)+" · Local: aktif";
+  }catch{$("engineStatus").textContent="Status API belum dapat diperiksa. Local AI tetap tersedia.";}
  }
  $("runAI").addEventListener("click",processAI);
  async function galleryDB(){
