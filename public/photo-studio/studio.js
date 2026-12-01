@@ -29,7 +29,7 @@
   const f=file.files?.[0];if(!f)return;
   if(!["image/jpeg","image/png","image/webp"].includes(f.type)){status("Format foto harus JPG, PNG, atau WEBP.");return;}
   if(f.size>10*1024*1024){status("Ukuran foto maksimal 10 MB.");return;}
-  try{state.source=await loadImage(f);state.sourceName=f.name.replace(/\.[^.]+$/,"")||"photo";state.photoReady=false;state.sheetReady=false;makePassport();status("Foto berhasil dimuat: "+state.source.width+" × "+state.source.height+" px.");}
+  try{state.source=await loadImage(f);state.sourceName=f.name.replace(/\.[^.]+$/,"")||"photo";state.photoReady=false;state.sheetReady=false;const preview=$("uploadPreview");preview.src=state.source.src;preview.hidden=false;$("uploadLabel").textContent=state.sourceName;$("uploadBox").classList.add("has-photo");makePassport();status("Foto berhasil dimuat: "+state.source.width+" × "+state.source.height+" px. Preview foto sudah tampil.");}
   catch(e){status(e.message);}
  });
  function drawCover(image,x,y,w,h,zoom=1,focusX=.5,focusY=.5){
@@ -97,7 +97,7 @@
   else{const original=$("originalPreview");if(original)original.remove();state.showOriginal=false;if(state.resultUrl){$("aiResult").hidden=false;}else canvas.hidden=false;$("compareBtn").textContent="Lihat Foto Asli";}
  });
  $("reset").addEventListener("click",()=>{
-  file.value="";$("useAsSource").hidden=true;if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.sourceUrl=null;state.source=null;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
+  file.value="";$("uploadPreview").removeAttribute("src");$("uploadPreview").hidden=true;$("uploadLabel").textContent="＋ Upload foto dari perangkat";$("uploadBox").classList.remove("has-photo");$("useAsSource").hidden=true;if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.sourceUrl=null;state.source=null;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
   $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").hidden=true;$("empty").hidden=false;
   ["downloadResult","saveGallery","compareBtn","makePhoto","makeSheet"].forEach(id=>$(id).disabled=true);
   $("cropX").value=50;$("cropY").value=50;$("cropZoom").value=100;$("cropXVal").textContent="50%";$("cropYVal").textContent="50%";$("cropZoomVal").textContent="100%";
