@@ -86,7 +86,7 @@
  }
  function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
  $("downloadResult").addEventListener("click",async()=>{
-  try{if(state.resultUrl){const b=await getCurrentBlob();downloadBlob(b,state.sourceName+"-chedar-ai.png");}
+  try{if(state.resultUrl){const b=await getCurrentBlob();downloadBlob(b,state.sourceName+"-chedar-ai.webp");}
   else if(state.photoReady){downloadBlob(await currentCanvasBlob(),state.resultKind==="sheet"?"chedar-lembar-cetak.png":"chedar-pas-foto-"+$("size").value+".png");}}
   catch{resultStatus("Gagal mengunduh hasil.");}
  });
@@ -96,7 +96,7 @@
   else{const original=$("originalPreview");if(original)original.remove();state.showOriginal=false;if(state.resultUrl){$("aiResult").hidden=false;}else canvas.hidden=false;$("compareBtn").textContent="Lihat Foto Asli";}
  });
  $("reset").addEventListener("click",()=>{
-  file.value="";if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.sourceUrl=null;state.source=null;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
+  file.value="";$("useAsSource").hidden=true;if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.sourceUrl=null;state.source=null;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
   $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").hidden=true;$("empty").hidden=false;
   ["downloadResult","saveGallery","compareBtn","makePhoto","makeSheet"].forEach(id=>$(id).disabled=true);
   $("cropX").value=50;$("cropY").value=50;$("cropZoom").value=100;$("cropXVal").textContent="50%";$("cropYVal").textContent="50%";$("cropZoomVal").textContent="100%";
@@ -141,7 +141,7 @@
  function buildCreativePrompt(){
   return "Transform the uploaded portrait into "+$("creativeStyle").value+". Preserve the person's recognizable face, age, skin tone, facial proportions and identity. Use coherent professional lighting, realistic hands and natural anatomy. Do not add text, watermarks or logos. Additional art direction: "+($("creativePrompt").value.trim()||"create a polished professional image with cinematic composition.");
  }
- async function useAiResultAsSource(){\n  if(!state.resultUrl)return;\n  try{const blob=await (await fetch(state.resultUrl)).blob();if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.source=await loadImage(blob);state.sourceName="hasil-ai";state.resultUrl=null;state.resultBlob=null;$("aiResult").hidden=true;$("useAsSource").hidden=true;setTab("passport");makePassport();status("Hasil AI sekarang menjadi sumber pas foto. Pilih warna background dan ukuran.");}\n  catch{status("Tidak dapat menggunakan hasil AI sebagai sumber foto.");}\n }\n $("useAsSource").addEventListener("click",useAiResultAsSource);\n async function processAI(){
+ async function useAiResultAsSource(){\n  if(!state.resultUrl)return;\n  try{const blob=await (await fetch(state.resultUrl)).blob();if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.source=await loadImage(blob);state.sourceName="hasil-ai";state.resultUrl=null;state.resultBlob=null;$("aiResult").hidden=true;$("useAsSource").hidden=true;setTab("passport");makePassport();status("Hasil AI sekarang menjadi sumber pas foto. Pilih warna background dan ukuran.");}\n  catch{status("Tidak dapat menggunakan hasil AI sebagai sumber foto.");}\n }\n $("useAsSource").addEventListener("click",useAiResultAsSource);\n async function prepareAIImage(img){\n  let width=img.width,height=img.height;const scale=Math.min(1,1800/Math.max(width,height));width=Math.round(width*scale);height=Math.round(height*scale);let quality=.86;\n  for(let attempt=0;attempt<7;attempt++){const c=document.createElement("canvas");c.width=width;c.height=height;c.getContext("2d").drawImage(img,0,0,width,height);const data=c.toDataURL("image/jpeg",quality);if(data.length<4000000)return data;if(quality>.7)quality-=.08;else{width=Math.round(width*.82);height=Math.round(height*.82);quality=.82;}}\n  throw new Error("Foto terlalu besar untuk dikirim ke layanan AI. Gunakan foto dengan resolusi lebih kecil.");\n }\n async function processAI(){
   if(!state.source){status("Upload foto terlebih dahulu.");return;}
   const tab=state.tab;
   const prompt=tab==="ai"?buildPrompt():tab==="editor"?buildEditorPrompt():tab==="restore"?buildRestorePrompt():buildCreativePrompt();
@@ -175,7 +175,7 @@
   try{
    const blob=state.resultUrl?await (await fetch(state.resultUrl)).blob():await getCurrentBlob();
    const db=await galleryDB(),tx=db.transaction("photos","readwrite");
-   tx.objectStore("photos").add({blob,name:state.sourceName+"-"+state.tab+"-"+Date.now()+".png",createdAt:Date.now(),kind:state.tab});
+   tx.objectStore("photos").add({blob,name:state.sourceName+"-"+state.tab+"-"+Date.now()+(state.resultUrl?".webp":".png"),createdAt:Date.now(),kind:state.tab});
    tx.oncomplete=()=>{db.close();resultStatus("Hasil tersimpan di galeri perangkat ini.");};
    tx.onerror=()=>{db.close();resultStatus("Gagal menyimpan ke galeri.");};
   }catch{resultStatus("Penyimpanan galeri tidak tersedia di browser ini.");}
