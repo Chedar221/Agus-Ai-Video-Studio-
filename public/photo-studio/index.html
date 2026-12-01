@@ -61,8 +61,8 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
      <div class="field"><label>Posisi crop vertikal</label><div class="range"><input id="cropY" type="range" min="0" max="100" value="50"><span id="cropYVal">50%</span></div></div>
      <div class="field"><label>Zoom crop</label><div class="range"><input id="cropZoom" type="range" min="100" max="220" value="100"><span id="cropZoomVal">100%</span></div></div>
      <div class="field"><label for="copies">Jumlah salinan</label><select id="copies"><option>1</option><option>2</option><option>4</option><option selected>8</option></select></div>
-     <div class="actions"><button class="btn primary" id="makePhoto" disabled>Pisahkan Background & Buat Pas Foto</button><button class="btn" id="makeSheet" disabled>Buat Lembar Cetak</button></div>
-     <div class="disclaimer">Crop dan ukuran cetak dibuat presisi secara matematis. Untuk mengganti background foto asli: buka AI Photo Editor → Hapus background → Proses dengan AI → Gunakan hasil AI untuk Pas Foto. Setelah itu pilih warna merah, biru, atau putih.</div>
+     <div class="actions"><button class="btn primary" id="makePhoto" disabled>Hapus Background & Buat Pas Foto</button><button class="btn" id="makeSheet" disabled>Buat Lembar Cetak</button></div>
+     <div class="disclaimer">Pas foto dan penghapusan background berjalan gratis langsung di browser menggunakan model open-source. Foto tidak dikirim ke OpenAI. Unduhan model pertama kali memerlukan koneksi internet dan dapat memakan waktu; setelah termuat, proses dilakukan di perangkat.</div>
     </div>
     <div id="aiControls" hidden>
      <div class="section-label">PILIH KONSEP STUDIO</div>
@@ -96,7 +96,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
     <div class="canvas-wrap"><div class="empty" id="empty">Foto hasil akan muncul di sini.</div><canvas id="resultCanvas" hidden></canvas><img id="aiResult" alt="Hasil edit AI" hidden></div>
     <div class="actions" style="margin-top:12px"><button class="btn primary" id="downloadResult" disabled>Unduh Hasil</button><button class="btn" id="saveGallery" disabled>Simpan ke Galeri</button><button class="btn" id="compareBtn" disabled>Lihat Foto Asli</button><button class="btn" id="useAsSource" hidden>Gunakan hasil AI untuk Pas Foto</button></div>
     <div class="status" id="resultStatus">Hasil pemrosesan akan ditampilkan di sini.</div>
-    <div class="disclaimer">Foto pas foto diproses di browser. Fitur AI mengirim foto ke OpenAI melalui server CHEDAR; API key tidak pernah dikirim ke browser. Penggunaan AI dapat dikenakan biaya API.</div>
+    <div class="disclaimer">Pas foto: pemrosesan lokal gratis, tanpa API OpenAI. Fitur AI Studio, editor, dan restorasi tetap menggunakan layanan AI server dan dapat memerlukan saldo API.</div>
    </div>
   </section>
   <section id="galleryView" class="panel" hidden>
@@ -115,5 +115,5 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
  </section>
  <footer>CHEDAR PHOTO STUDIO · Preview branch · Modul foto terpisah dari production CHEDAR AI STUDIO.</footer>
 </main>
-<script src="./studio.js"></script>
+<script src="./studio.js"></script>\n<script type="module" src="./background-removal.js"></script>
 </body></html>
