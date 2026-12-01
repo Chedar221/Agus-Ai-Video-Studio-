@@ -31,7 +31,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
 <main>
  <section class="hero"><div><div class="eyebrow">Personal photo workspace</div><h1>Make every photo <span style="color:var(--gold2)">studio-ready.</span></h1><p>Pas foto presisi, studio foto AI, edit foto, restorasi, dan galeri pribadi. Pilih alat, unggah foto, lalu proses. Modul ini berjalan di Preview dan belum mengubah production.</p></div><span class="preview-tag">PREVIEW · EXPANDED STUDIO</span></section>
  <section id="loginView" class="panel login-box" hidden>
-  <div class="eyebrow">Private workspace</div><h2>Masuk ke Photo Studio</h2><p>Fitur AI menggunakan akun admin CHEDAR AI STUDIO. Foto yang diproses AI akan dikirim ke penyedia AI untuk diedit.</p>
+  <div class="eyebrow">Private workspace</div><h2>Masuk ke Photo Studio</h2><p>Fitur AI menggunakan akun admin CHEDAR AI STUDIO. Pemrosesan lokal tidak mengirim foto ke penyedia AI.</p>
   <div class="field"><label>Email admin</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Email admin"></div>
   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
   <button class="btn primary" id="loginBtn">Masuk</button><div class="status" id="loginStatus"></div>
@@ -39,10 +39,10 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
  <section id="appView" hidden>
   <div class="tabs" role="tablist">
    <button class="tab active" data-tab="passport">Pas Foto</button>
-   <button class="tab" data-tab="ai">AI Studio</button>
-   <button class="tab" data-tab="editor">AI Photo Editor</button>
+   <button class="tab" data-tab="ai">Studio Portrait</button>
+   <button class="tab" data-tab="editor">Edit Foto Lokal</button>
    <button class="tab" data-tab="restore">Restorasi</button>
-   <button class="tab" data-tab="creative">Creative Portrait</button>
+   <button class="tab" data-tab="creative">Portrait Kreatif</button>
    <button class="tab" data-tab="gallery">Galeri</button>
   </div>
   <section class="layout" id="workArea">
@@ -69,7 +69,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
      <div class="field"><label for="aiCategory">Kategori foto</label><select id="aiCategory"><option value="newborn">Newborn / Baby Studio</option><option value="prewedding">Prewedding / Wedding</option><option value="family">Family Portrait</option><option value="maternity">Maternity</option><option value="graduation">Graduation</option><option value="professional">Professional Headshot</option><option value="balinese">Balinese Traditional Portrait</option></select></div>
      <div class="field"><label for="aiStyle">Gaya visual</label><select id="aiStyle"><option value="photorealistic luxury studio photography">Luxury photorealistic studio</option><option value="soft pastel fine art photography">Soft pastel fine art</option><option value="cinematic editorial photography">Cinematic editorial</option><option value="natural daylight lifestyle photography">Natural daylight</option><option value="classic elegant portrait photography">Classic elegant</option></select></div>
      <div class="field"><label for="aiPrompt">Arahan khusus (opsional)</label><textarea id="aiPrompt" placeholder="Contoh: bayi tidur di atas selimut rajut warna krem, dekorasi bunga putih, pencahayaan lembut..."></textarea></div>
-     <div class="disclaimer">AI akan membuat versi foto baru berdasarkan foto referensi. Wajah dan detail identitas dapat berubah; periksa hasil sebelum digunakan atau dicetak.</div>
+     <div class="disclaimer">Filter portrait berjalan di browser. Ini bukan generator foto baru dan tidak akan mengganti pakaian, pose, atau membuat latar generatif.</div>
     </div>
     <div id="editorControls" hidden>
      <div class="section-label">PILIH ALAT EDIT</div>
@@ -81,14 +81,14 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
      <div class="section-label">RESTORASI FOTO LAMA</div>
      <div class="field"><label for="restoreMode">Jenis restorasi</label><select id="restoreMode"><option value="restore">Perbaiki goresan, sobekan dan kerusakan</option><option value="colorize">Warnai foto hitam putih secara natural</option><option value="enhance">Tingkatkan ketajaman dan detail</option><option value="repair-face">Perbaiki detail wajah secara hati-hati</option></select></div>
      <div class="field"><label for="restorePrompt">Catatan tambahan</label><textarea id="restorePrompt" placeholder="Contoh: pertahankan nuansa foto tahun 1970-an, jangan mengubah wajah atau pakaian."></textarea></div>
-     <div class="disclaimer">Pemrosesan gambar AI menggunakan Gemini. Hasil restorasi dapat menafsirkan detail yang rusak; simpan foto asli dan bandingkan hasilnya.</div>
+     <div class="disclaimer">Perbaikan dasar menggunakan filter dan pemrosesan canvas lokal. Pewarnaan foto hitam-putih dan rekonstruksi wajah belum tersedia karena memerlukan model khusus yang berat.</div>
     </div>
     <div id="creativeControls" hidden>
      <div class="section-label">CREATIVE PORTRAIT</div>
      <div class="field"><label for="creativeStyle">Konsep kreatif</label><select id="creativeStyle"><option value="cinematic movie poster portrait">Cinematic movie poster</option><option value="high fashion magazine cover portrait without text">High fashion editorial</option><option value="3D animated character portrait">3D animated character</option><option value="historical period costume portrait">Historical period costume</option><option value="fantasy magical portrait">Fantasy magical portrait</option><option value="professional career portrait">Professional career portrait</option><option value="Bali cultural heritage portrait">Bali cultural heritage portrait</option></select></div>
      <div class="field"><label for="creativePrompt">Deskripsi konsep</label><textarea id="creativePrompt" placeholder="Tuliskan pakaian, suasana, latar, properti, dan mood yang diinginkan."></textarea></div>
     </div>
-    <div class="actions" style="margin-top:12px"><button class="btn primary" id="runAI" hidden>✦ Proses dengan AI</button><button class="btn" id="reset">Reset Foto</button></div>
+    <div class="actions" style="margin-top:12px"><button class="btn primary" id="runAI" hidden>✦ Proses Gratis di Perangkat</button><button class="btn" id="reset">Reset Foto</button></div>
     <div class="status" id="status">Upload foto untuk memulai.</div>
    </div>
    <div class="panel">
@@ -96,7 +96,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
     <div class="canvas-wrap"><div class="empty" id="empty">Foto hasil akan muncul di sini.</div><canvas id="resultCanvas" hidden></canvas><img id="aiResult" alt="Hasil edit AI" hidden></div>
     <div class="actions" style="margin-top:12px"><button class="btn primary" id="downloadResult" disabled>Unduh Hasil</button><button class="btn" id="saveGallery" disabled>Simpan ke Galeri</button><button class="btn" id="compareBtn" disabled>Lihat Foto Asli</button><button class="btn" id="useAsSource" hidden>Gunakan hasil AI untuk Pas Foto</button></div>
     <div class="status" id="resultStatus">Hasil pemrosesan akan ditampilkan di sini.</div>
-    <div class="disclaimer">Pas foto dan hapus background dasar: gratis di browser dengan model lokal. AI Portrait, AI Photo Editor, restorasi, dan Creative Portrait diproses dengan Gemini API dan mengikuti kuota/batas penggunaan Google.</div>
+    <div class="disclaimer">Pas foto dan hapus background dasar: gratis di browser dengan model lokal. AI Portrait, Edit Foto Lokal, restorasi, dan Portrait Kreatif diproses dengan Gemini API dan mengikuti kuota/batas penggunaan Google.</div>
    </div>
   </section>
   <section id="galleryView" class="panel" hidden>
@@ -106,10 +106,10 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
   </section>
   <div class="feature-grid" id="featureGrid">
    <button class="feature active" data-feature="passport"><div class="ico">🪪</div><b>Pas Foto & Cetak</b><p>2×3 · 3×4 · 4×6 · 4R · A4</p></button>
-   <button class="feature" data-feature="ai"><div class="ico">🍼</div><b>AI Studio</b><p>Newborn, wedding, family, maternity</p></button>
-   <button class="feature" data-feature="editor"><div class="ico">✨</div><b>AI Photo Editor</b><p>Background, retouch, outfit, object</p></button>
-   <button class="feature" data-feature="restore"><div class="ico">🖼️</div><b>Restorasi Foto</b><p>Perbaiki, warnai, tingkatkan detail</p></button>
-   <button class="feature" data-feature="creative"><div class="ico">🎨</div><b>Creative Portrait</b><p>Editorial, cinematic, 3D, adat</p></button>
+   <button class="feature" data-feature="ai"><div class="ico">🍼</div><b>Studio Portrait</b><p>Filter dan penyesuaian portrait</p></button>
+   <button class="feature" data-feature="editor"><div class="ico">✨</div><b>Edit Foto Lokal</b><p>Hapus/ganti background, retouch, upscale</p></button>
+   <button class="feature" data-feature="restore"><div class="ico">🖼️</div><b>Restorasi Foto</b><p>Perbaikan dasar; warna AI belum tersedia</p></button>
+   <button class="feature" data-feature="creative"><div class="ico">🎨</div><b>Portrait Kreatif</b><p>Efek visual berbasis filter</p></button>
    <button class="feature" data-feature="gallery"><div class="ico">📁</div><b>Galeri Pribadi</b><p>Simpan dan unduh hasil foto</p></button>
   </div>
  </section>
