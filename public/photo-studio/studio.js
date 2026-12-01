@@ -1,6 +1,6 @@
 (() => {
  const $ = id => document.getElementById(id);
- const state={tab:"passport",source:null,sourceUrl:null,sourceName:"photo",resultUrl:null,resultBlob:null,photoReady:false,sheetReady:false,showOriginal:false,backgroundRemoved:false};
+ const state={tab:"passport",source:null,sourceUrl:null,originalSource:null,originalSourceUrl:null,sourceName:"photo",resultUrl:null,resultBlob:null,photoReady:false,sheetReady:false,showOriginal:false,backgroundRemoved:false};
  const dims={"2x3":[2,3],"3x4":[3,4],"4x6":[4,6]};
  const px=(cm,dpi)=>Math.round(cm/2.54*dpi);
  const canvas=$("resultCanvas"),ctx=canvas.getContext("2d");
@@ -29,7 +29,7 @@
   const f=file.files?.[0];if(!f)return;
   if(!["image/jpeg","image/png","image/webp"].includes(f.type)){status("Format foto harus JPG, PNG, atau WEBP.");return;}
   if(f.size>10*1024*1024){status("Ukuran foto maksimal 10 MB.");return;}
-  try{state.source=await loadImage(f);state.sourceName=f.name.replace(/\.[^.]+$/,"")||"photo";state.backgroundRemoved=false;state.photoReady=false;state.sheetReady=false;const preview=$("uploadPreview");preview.src=state.source.src;preview.hidden=false;$("uploadLabel").textContent=state.sourceName;$("uploadBox").classList.add("has-photo");makePassport();status("Foto berhasil dimuat: "+state.source.width+" × "+state.source.height+" px. Preview foto sudah tampil.");}
+  try{if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);if(state.originalSourceUrl&&state.originalSourceUrl!==state.sourceUrl)URL.revokeObjectURL(state.originalSourceUrl);state.source=await loadImage(f);state.originalSource=state.source;state.originalSourceUrl=state.sourceUrl;state.sourceName=f.name.replace(/\.[^.]+$/,"")||"photo";state.backgroundRemoved=false;state.photoReady=false;state.sheetReady=false;const preview=$("uploadPreview");preview.src=state.source.src;preview.hidden=false;$("uploadLabel").textContent=state.sourceName;$("uploadBox").classList.add("has-photo");makePassport();status("Foto berhasil dimuat: "+state.source.width+" × "+state.source.height+" px. Preview foto sudah tampil.");}
   catch(e){status(e.message);}
  });
  function drawCover(image,x,y,w,h,zoom=1,focusX=.5,focusY=.5){
@@ -55,28 +55,24 @@
  async function removePassportBackground(){
   if(state.backgroundRemoved)return;
   if(!state.source)throw new Error("Upload foto terlebih dahulu.");
-  status("Memisahkan subjek dari background dengan AI…");
+  if(!window.ChedarBackgroundRemoval?.remove)throw new Error("Mesin hapus background gratis belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
+  status("Menyiapkan model AI gratis di perangkat. Unduhan pertama mungkin cukup besar…");
   const sourceBlob=await fetch(state.source.src).then(r=>r.blob());
-  const imageDataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(sourceBlob);});
-  const response=await fetch("/api/photo-studio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"remove-background",prompt:"Precisely remove the complete background and isolate the main person as a clean transparent image with a true alpha channel. Preserve the person's exact face, identity, hairstyle, clothing, body proportions, pose and all visible details. Keep fine hair edges natural. Do not retouch, beautify, reshape, recolor or replace any part of the person. Do not add a background, shadow, text or objects.",imageDataUrl,model:"gpt-image-2.6-flare"})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"AI gagal memisahkan background.");
-  if(!data.imageDataUrl)throw new Error("AI tidak mengembalikan foto transparan.");
-  const resultBlob=await fetch(data.imageDataUrl).then(r=>r.blob());
-  if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);
+  const resultBlob=await window.ChedarBackgroundRemoval.remove(sourceBlob,message=>status(message));
+  if(!resultBlob||resultBlob.type!=="image/png")throw new Error("Model tidak menghasilkan PNG transparan.");
   state.source=await loadImage(resultBlob);
   state.backgroundRemoved=true;
-}
-async function createPassport(){
+ }
+ async function createPassport(){
   if(!state.source){status("Upload foto terlebih dahulu.");return;}
   const button=$("makePhoto");button.disabled=true;button.textContent="Memproses…";
   try{
-    await removePassportBackground();
-    makePassport();
-    status("Pas foto berhasil dibuat. Pilih warna background dan ukuran cetak sesuai kebutuhan.");
-  }catch(error){status(error.message||"Gagal membuat pas foto.");}
-  finally{button.disabled=false;button.textContent="Buat Pas Foto";}
-}
+   await removePassportBackground();
+   makePassport();
+   status("Background berhasil dipisahkan di perangkat. Pilih warna, crop, dan ukuran pas foto.");
+  }catch(error){status(error.message||"Gagal menghapus background.");}
+  finally{button.disabled=false;button.textContent="Hapus Background & Buat Pas Foto";}
+ }
 $("makePhoto").addEventListener("click",createPassport);
  ["size","dpi","bg","cropX","cropY","cropZoom"].forEach(id=>$(id).addEventListener("input",()=>{
   if(id==="cropX")$("cropXVal").textContent=$(id).value+"%";
@@ -118,11 +114,11 @@ $("makePhoto").addEventListener("click",createPassport);
  });
  $("compareBtn").addEventListener("click",()=>{
   if(!state.source)return;
-  if(!state.showOriginal){$("aiResult").hidden=true;canvas.hidden=true;$("empty").hidden=true;const original=$("originalPreview");if(original)original.remove();const img=document.createElement("img");img.id="originalPreview";img.alt="Foto asli";img.src=state.source.src;img.style.maxWidth="100%";img.style.maxHeight="510px";$("resultCanvas").parentElement.appendChild(img);state.showOriginal=true;$("compareBtn").textContent="Kembali ke Hasil";}
+  if(!state.showOriginal){$("aiResult").hidden=true;canvas.hidden=true;$("empty").hidden=true;const original=$("originalPreview");if(original)original.remove();const img=document.createElement("img");img.id="originalPreview";img.alt="Foto asli";img.src=(state.originalSource||state.source).src;img.style.maxWidth="100%";img.style.maxHeight="510px";$("resultCanvas").parentElement.appendChild(img);state.showOriginal=true;$("compareBtn").textContent="Kembali ke Hasil";}
   else{const original=$("originalPreview");if(original)original.remove();state.showOriginal=false;if(state.resultUrl){$("aiResult").hidden=false;}else canvas.hidden=false;$("compareBtn").textContent="Lihat Foto Asli";}
  });
  $("reset").addEventListener("click",()=>{
-  file.value="";$("uploadPreview").removeAttribute("src");$("uploadPreview").hidden=true;$("uploadLabel").textContent="＋ Upload foto dari perangkat";$("uploadBox").classList.remove("has-photo");$("useAsSource").hidden=true;if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.sourceUrl=null;state.source=null;state.backgroundRemoved=false;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
+  file.value="";$("uploadPreview").removeAttribute("src");$("uploadPreview").hidden=true;$("uploadLabel").textContent="＋ Upload foto dari perangkat";$("uploadBox").classList.remove("has-photo");$("useAsSource").hidden=true;if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);if(state.originalSourceUrl&&state.originalSourceUrl!==state.sourceUrl)URL.revokeObjectURL(state.originalSourceUrl);state.sourceUrl=null;state.originalSourceUrl=null;state.originalSource=null;state.source=null;state.backgroundRemoved=false;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
   $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").hidden=true;$("empty").hidden=false;
   ["downloadResult","saveGallery","compareBtn","makePhoto","makeSheet"].forEach(id=>$(id).disabled=true);
   $("cropX").value=50;$("cropY").value=50;$("cropZoom").value=100;$("cropXVal").textContent="50%";$("cropYVal").textContent="50%";$("cropZoomVal").textContent="100%";
@@ -169,7 +165,7 @@ $("makePhoto").addEventListener("click",createPassport);
  }
  async function useAiResultAsSource(){
   if(!state.resultUrl)return;
-  try{const blob=await (await fetch(state.resultUrl)).blob();if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.source=await loadImage(blob);state.sourceName="hasil-ai";state.backgroundRemoved=false;state.resultUrl=null;state.resultBlob=null;$("aiResult").hidden=true;$("useAsSource").hidden=true;setTab("passport");makePassport();status("Hasil AI sekarang menjadi sumber pas foto. Pilih warna background dan ukuran.");}
+  try{const blob=await (await fetch(state.resultUrl)).blob();if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);if(state.originalSourceUrl&&state.originalSourceUrl!==state.sourceUrl)URL.revokeObjectURL(state.originalSourceUrl);state.source=await loadImage(blob);state.originalSource=state.source;state.originalSourceUrl=state.sourceUrl;state.sourceName="hasil-ai";state.backgroundRemoved=false;state.resultUrl=null;state.resultBlob=null;$("aiResult").hidden=true;$("useAsSource").hidden=true;setTab("passport");makePassport();status("Hasil AI sekarang menjadi sumber pas foto. Pilih warna background dan ukuran.");}
   catch{status("Tidak dapat menggunakan hasil AI sebagai sumber foto.");}
  }
  $("useAsSource").addEventListener("click",useAiResultAsSource);
