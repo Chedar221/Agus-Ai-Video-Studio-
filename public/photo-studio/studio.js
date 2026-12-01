@@ -15,7 +15,7 @@
   $("galleryView").hidden=tab!=="gallery";$("workArea").hidden=tab==="gallery";
   const titles={passport:"01 · Pas Foto Studio",ai:"01 · AI Portrait Studio",editor:"01 · AI Photo Editor",restore:"01 · Photo Restoration",creative:"01 · Creative Portrait"};
   $("workTitle").textContent=titles[tab]||"Galeri";
-  $("runAI").hidden=tab==="passport"||tab==="gallery";
+  $("runAI").hidden=tab==="passport"||tab==="gallery";$("engineControls").hidden=tab==="passport"||tab==="gallery";
   if(tab==="gallery")renderGallery();
   if(tab==="passport"&&state.source)makePassport();
   status(tab==="passport"?"Pas Foto Studio siap.":tab==="gallery"?"Galeri pribadi.":"Upload foto lalu atur konsep "+tab+".");
@@ -286,7 +286,7 @@ $("makePhoto").addEventListener("click",createPassport);
  async function checkAuth(){
   try{
    const r=await fetch("/api/admin-auth",{cache:"no-store"}),d=await r.json();
-   if(d.authenticated){$("appView").hidden=false;$("loginView").hidden=true;setTab("passport");}
+   if(d.authenticated){$("appView").hidden=false;$("loginView").hidden=true;setTab("passport");checkEngineStatus();}
    else{$("appView").hidden=true;$("loginView").hidden=false;}
   }catch{$("appView").hidden=true;$("loginView").hidden=false;$("loginStatus").textContent="Tidak dapat memeriksa sesi admin.";}
  }
