@@ -987,9 +987,22 @@ function render(){
  const cards=(kind)=>project.scenes.map((s,index)=>{const content=kind==="storyboard"?'<p><b>Tujuan:</b> '+esc(s.purpose)+'</p><p>'+esc(s.visual)+'</p><p><b>Aksi:</b> '+esc(s.action)+'</p><p><b>Dialog:</b> '+esc(s.dialogue)+'</p><p><b>Narasi:</b> '+esc(s.narration||"Belum ada narasi") + '</p><p><b>Kamera:</b> '+esc(s.camera)+' · '+esc(s.lighting)+'</p>':kind==="image"?'<div class="prompt">'+esc(s.imagePrompt)+'</div>':'<div class="prompt">'+esc(s.videoPrompt)+'</div>';
  return '<article class="scene"><div class="sceneTop"><b>ADEGAN '+s.number+'</b><span class="time">'+esc(s.timecode)+' · '+s.durationSeconds+' detik</span></div>'+content+(kind==="storyboard"?'<div class="actions sceneEditorAction"><button type="button" class="secondary small" onclick="window.AgusStudioEditScene && window.AgusStudioEditScene('+index+')">Edit adegan</button></div>':'<div class="actions"><button class="secondary small" data-copy-scene="'+kind+'" data-id="'+s.number+'">Salin prompt</button></div>')+'</article>';}).join("");
  $("storyboardView").innerHTML=cards("storyboard");$("imageView").innerHTML=cards("image");$("videoView").innerHTML=cards("video");
+ window.ChedarSceneDialogue?.render(project);
  $("checkView").innerHTML='<div class="summary"><b>Checklist kontinuitas</b><ul class="list">'+(project.continuityChecklist||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div><div class="summary"><b>Urutan produksi di Flow</b><ol class="list">'+(project.flowWorkflow||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>';
  document.querySelectorAll("[data-copy-scene]").forEach(b=>b.onclick=()=>{const s=project.scenes.find(x=>x.number===Number(b.dataset.id));const v=b.dataset.copyScene==="image"?s.imagePrompt:s.videoPrompt;copy(v);});
 }
+window.ChedarRefreshSceneDialogue = () => { if (project?.scenes?.length) window.ChedarSceneDialogue?.render(project); };
+window.ChedarSyncSceneDialogue = () => {
+ if (!project?.scenes?.length) return;
+ latestText = buildText(project);
+ if (activeProjectId !== null && activeProjectId !== undefined) {
+  try {
+   const stored = JSON.parse(localStorage.getItem("agusStudioProjects") || "[]");
+   const item = stored.find(entry => Number(entry.id) === Number(activeProjectId));
+   if (item) { item.project = project; item.form = getData(); localStorage.setItem("agusStudioProjects", JSON.stringify(stored)); localStorage.setItem("agusStudioLastProject", JSON.stringify(item)); }
+  } catch (error) { console.warn("Penyimpanan dialog scene gagal", error); }
+ }
+};
 function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["story","storyboard","image","video","check"].forEach(k=>$ (k+"View").classList.toggle("hidden",k!==tab));}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 async function copy(text){try{await navigator.clipboard.writeText(text);setStatus("Berhasil disalin.","ok");}catch{setStatus("Clipboard tidak tersedia. Salin teks secara manual.","err");}}
@@ -1255,4 +1268,5 @@ renderSaved();restoreLastProject();if("serviceWorker" in navigator && location.p
  btn?.addEventListener("click",()=>generateProjectSpeech());
 })();
 </script>
+<script src="/scene-dialogue-studio.js?v=20261201-1"></script>
 </body></html>
