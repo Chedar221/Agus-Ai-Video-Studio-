@@ -11,6 +11,17 @@
    const sx=(img.width-sw)/2, sy=(img.height-sh)/2;
    context.drawImage(img,sx,sy,sw,sh,x,y,w,h);
  }
+ function updateCopyOptions() {
+   const [wcm,hcm]=dims[$("size").value], paper=$("paper").value;
+   const paperW=paper==="a4"?21:10.2, paperH=paper==="a4"?29.7:15.2, gap=.3;
+   const cols=Math.max(0,Math.floor((paperW-gap)/(wcm+gap)));
+   const rows=Math.max(0,Math.floor((paperH-gap)/(hcm+gap)));
+   const max=Math.min(36,cols*rows);
+   const values=[1,2,4,6,8,9,12,16,20,24,30,36].filter(n=>n<=max);
+   const select=$("copies"), old=Number(select.value);
+   select.innerHTML=values.map(n=>'<option value="'+n+'">'+n+'</option>').join("");
+   select.value=String(values.includes(old)?old:(values.includes(8)?8:(values[values.length-1]||1)));
+ }
  function buildPhoto() {
    if(!image) return;
    const [wcm,hcm] = dims[$("size").value], dpi=Number($("dpi").value);
@@ -31,20 +42,24 @@
    img.src=url;
  });
  make.addEventListener("click",buildPhoto);
- ["size","dpi","bg"].forEach(id=>$(id).addEventListener("change",()=>{if(image)buildPhoto();}));
+ ["size","dpi","bg"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="size")updateCopyOptions();if(image)buildPhoto();}));\n $("paper").addEventListener("change",updateCopyOptions);\n updateCopyOptions();
  $("reset").addEventListener("click",()=>{file.value="";image=null;photoReady=false;sheetReady=false;make.disabled=true;canvas.hidden=true;sheet.hidden=true;$("empty").hidden=false;$("downloadPhoto").disabled=true;$("makeSheet").disabled=true;$("downloadSheet").disabled=true;status("Upload foto untuk memulai.","JPG resolusi cetak dapat diunduh setelah foto dibuat.");});
  function download(c,name){const a=document.createElement("a");a.href=c.toDataURL("image/jpeg",.96);a.download=name;a.click();}
  $("downloadPhoto").addEventListener("click",()=>{if(photoReady)download(canvas,"chedar-pas-foto-"+$("size").value+".jpg");});
  $("makeSheet").addEventListener("click",()=>{
    if(!photoReady)return;
    const paper=$("paper").value, dpi=Number($("dpi").value), copies=Number($("copies").value);
-   const width=paper==="a4"?px(21,dpi):px(10.2,dpi), height=paper==="a4"?px(29.7,dpi):px(15.2,dpi);
+   const paperWcm=paper==="a4"?21:10.2, paperHcm=paper==="a4"?29.7:15.2, gapCm=.3;
+   const [photoWcm,photoHcm]=dims[$("size").value];
+   const maxCols=Math.floor((paperWcm-gapCm)/(photoWcm+gapCm));
+   const maxRows=Math.floor((paperHcm-gapCm)/(photoHcm+gapCm));
+   if(copies>maxCols*maxRows){status("Jumlah salinan melebihi kapasitas kertas. Kurangi jumlah foto.","Maksimal untuk ukuran ini: "+(maxCols*maxRows)+" foto.");return;}
+   const width=px(paperWcm,dpi), height=px(paperHcm,dpi), gap=px(gapCm,dpi);
    sheet.width=width;sheet.height=height;sheetCtx.fillStyle="#fff";sheetCtx.fillRect(0,0,width,height);
-   const cols=paper==="a4"?4:2, rows=Math.ceil(copies/cols), gap=px(.3,dpi);
-   const cellW=Math.floor((width-gap*(cols+1))/cols), cellH=Math.floor((height-gap*(rows+1))/rows);
-   const ratio=canvas.width/canvas.height;
-   let drawW=cellW,drawH=drawW/ratio;if(drawH>cellH){drawH=cellH;drawW=drawH*ratio;}
-   for(let i=0;i<copies;i++){const col=i%cols,row=Math.floor(i/cols),x=gap+col*(cellW+gap)+(cellW-drawW)/2,y=gap+row*(cellH+gap)+(cellH-drawH)/2;sheetCtx.drawImage(canvas,x,y,drawW,drawH);}
+   const cols=maxCols, rows=Math.ceil(copies/cols), drawW=canvas.width, drawH=canvas.height;
+   const usedH=rows*drawH+(rows-1)*gap, startY=Math.round((height-usedH)/2);
+   const usedCols=Math.min(cols,copies), usedW=usedCols*drawW+(usedCols-1)*gap, startX=Math.round((width-usedW)/2);
+   for(let i=0;i<copies;i++){const col=i%cols,row=Math.floor(i/cols),x=startX+col*(drawW+gap),y=startY+row*(drawH+gap);sheetCtx.drawImage(canvas,x,y,drawW,drawH);}
    sheet.hidden=false;sheetReady=true;$("downloadSheet").disabled=false;
    status("Lembar cetak siap: "+paper.toUpperCase()+" · "+copies+" salinan.","Lembar cetak dibuat pada "+(dpi)+" DPI.");
  });
