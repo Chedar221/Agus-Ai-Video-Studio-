@@ -158,6 +158,31 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  .tool-card.active:focus-visible{outline-offset:2px}
 }
 
+
+/* Holographic reflection: soft iridescent sheen follows pointer/touch */
+.tool-card.active{
+ --shine-x:50%;
+ --shine-y:35%;
+}
+@media(hover:hover) and (pointer:fine){
+ .tool-card.active:hover{
+  background-image:
+   radial-gradient(ellipse 78% 62% at var(--shine-x) var(--shine-y),rgba(240,212,155,.16) 0%,rgba(139,190,202,.075) 32%,rgba(174,145,205,.045) 52%,transparent 76%),
+   linear-gradient(145deg,#223246,#121b28);
+ }
+ .tool-card.active:hover .tool-card-icon{
+  box-shadow:0 0 18px rgba(217,179,109,.24),0 0 28px rgba(145,190,205,.12);
+ }
+}
+.tool-card.active.is-pressed{
+ background-image:
+  radial-gradient(ellipse 85% 70% at var(--shine-x) var(--shine-y),rgba(255,226,168,.2) 0%,rgba(139,190,202,.09) 35%,rgba(174,145,205,.06) 58%,transparent 78%),
+  linear-gradient(145deg,#223246,#121b28);
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card.active{--shine-x:50%;--shine-y:35%}
+}
+
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 </head>
@@ -212,7 +237,20 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  cards.forEach(card => {
   let tapX = '50%', tapY = '50%';
   let navigationTimer;
+  const updateReflection = event => {
+   const rect = card.getBoundingClientRect();
+   const x = Math.max(0,Math.min(rect.width,event.clientX-rect.left));
+   const y = Math.max(0,Math.min(rect.height,event.clientY-rect.top));
+   card.style.setProperty('--shine-x',x+'px');
+   card.style.setProperty('--shine-y',y+'px');
+  };
+  card.addEventListener('pointermove', updateReflection, {passive:true});
+  card.addEventListener('pointerleave', () => {
+   card.style.setProperty('--shine-x','50%');
+   card.style.setProperty('--shine-y','35%');
+  }, {passive:true});
   card.addEventListener('pointerdown', event => {
+   updateReflection(event);
    const rect = card.getBoundingClientRect();
    tapX = (event.clientX - rect.left) + 'px';
    tapY = (event.clientY - rect.top) + 'px';
