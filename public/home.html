@@ -26,8 +26,162 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
 @media(max-width:520px){.hero{padding:22px 13px 24px;border-radius:18px;background-position:center top;background-size:contain;background-repeat:no-repeat}.hero-tagline{justify-content:center;text-align:center;flex-wrap:wrap}.hero h1{font-size:clamp(27px,7.8vw,32px);line-height:1.12;letter-spacing:-.04em;text-align:center;max-width:100%;margin:12px auto}.hero h1 span{display:block}.hero p{text-align:center;max-width:340px;margin-left:auto;margin-right:auto}.topbar{height:62px;padding:0 13px}.mark{width:36px;height:36px;border-radius:11px}.brand strong{font-size:11px}.brand small{font-size:8px}.top-action{padding:9px 11px;font-size:10px}main{padding:24px 13px 42px}.hero h1{font-size:37px}.hero p{font-size:13px}.hero-card{padding:17px;border-radius:17px}.features{gap:9px}.feature{padding:13px;min-height:170px}.feature-icon{margin-bottom:12px}.section-head h2{font-size:20px}.section-head p{display:none}.workflow{padding:15px}.workflow-grid{gap:8px}.workflow-item{padding:11px}.footer{flex-direction:column}}
 
 .tool-hub{margin:30px 0 38px}.tool-hub-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.tool-hub-head h2{font-size:24px;letter-spacing:-.025em;margin:6px 0 0}.tool-hub-head p{color:var(--muted);font-size:11px;margin:0;max-width:360px;text-align:right}.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tool-card{position:relative;display:flex;flex-direction:column;min-height:178px;padding:17px;border:1px solid #344151;border-radius:16px;background:linear-gradient(155deg,#182535,#101722);transition:transform .2s,border-color .2s,background .2s}.tool-card.active:hover{transform:translateY(-3px);border-color:#b58e50;background:linear-gradient(155deg,#202f40,#121a26)}.tool-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:17px}.tool-card-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#d9b36d18;border:1px solid #d9b36d40;color:var(--gold2);font-size:18px}.tool-status{font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:#9daaba;border:1px solid #465364;border-radius:30px;padding:5px 7px;white-space:nowrap}.tool-card.active .tool-status{color:#bde8d2;border-color:#477e68}.tool-card h3{font-size:13px;margin:0 0 6px}.tool-card p{font-size:10px;line-height:1.55;color:var(--muted);margin:0}.tool-card .tool-open{margin-top:auto;padding-top:13px;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.04em}.tool-card.soon{opacity:.82}.tool-card.soon .tool-card-icon{background:#ffffff08;border-color:#ffffff15;color:#b9c0ca}
+/* Studio Tools: subtle entrance, hover lift, and gold accent */
+.tool-card.active{
+ opacity:0;
+ animation:toolCardReveal .7s cubic-bezier(.2,.75,.25,1) forwards;
+ transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s,box-shadow .28s,background .28s;
+ overflow:hidden;
+}
+.tool-card.active:nth-child(1){animation-delay:.04s}
+.tool-card.active:nth-child(2){animation-delay:.10s}
+.tool-card.active:nth-child(3){animation-delay:.16s}
+.tool-card.active:nth-child(4){animation-delay:.22s}
+.tool-card.active:nth-child(5){animation-delay:.28s}
+.tool-card.active:nth-child(6){animation-delay:.34s}
+.tool-card.active:nth-child(7){animation-delay:.40s}
+.tool-card.active:nth-child(8){animation-delay:.46s}
+.tool-card.active:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(115deg,transparent 18%,#f0d49b0d 42%,#f0d49b20 50%,#f0d49b0a 58%,transparent 82%);
+ transform:translateX(-115%);transition:transform .65s ease,opacity .3s ease;
+}
+.tool-card.active:hover{
+ transform:translateY(-7px) scale(1.012);
+ border-color:#d2ad6b;
+ box-shadow:0 16px 34px #0007,0 0 0 1px #d9b36d20,0 0 25px #d9b36d12;
+ background:linear-gradient(145deg,#223246,#121b28);
+}
+.tool-card.active:hover:before{opacity:1;transform:translateX(115%)}
+.tool-card.active .tool-card-icon{transition:transform .35s cubic-bezier(.2,.75,.25,1),background .3s,border-color .3s,box-shadow .3s}
+.tool-card.active:hover .tool-card-icon{
+ transform:translateY(-3px) rotate(-5deg) scale(1.08);
+ background:#d9b36d2b;border-color:#e2c17e;box-shadow:0 5px 18px #d9b36d20;
+}
+.tool-card.active .tool-open{transition:letter-spacing .25s,color .25s}
+.tool-card.active:hover .tool-open{letter-spacing:.08em;color:#ffe2a8}
+@keyframes toolCardReveal{
+ from{opacity:0;transform:translateY(22px) scale(.975);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(hover:none){.tool-card.active:hover{transform:none;box-shadow:none}.tool-card.active:hover .tool-card-icon{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .tool-card.active{opacity:1;animation:none;transition:none}
+ .tool-card.active:before{display:none}
+ .tool-card.active:hover,.tool-card.active:hover .tool-card-icon{transform:none}
+}
+
 @media(max-width:850px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-hub-head{align-items:start;flex-direction:column}.tool-hub-head p{text-align:left}}
 @media(max-width:520px){.tool-hub{margin:25px 0 30px}.tool-grid{gap:9px}.tool-card{min-height:178px;padding:13px}.tool-card-top{margin-bottom:13px}.tool-card h3{font-size:12px}.tool-card p{font-size:10px}.tool-hub-head h2{font-size:21px}}
+
+
+/* Press feedback: gold flash, touch ripple, and tactile compression */
+.tool-card.active:after{
+ content:"";position:absolute;left:var(--tap-x,50%);top:var(--tap-y,50%);
+ width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,rgba(255,226,168,.72) 0%,rgba(217,179,109,.3) 38%,transparent 72%);
+ transform:translate(-50%,-50%) scale(.2);
+}
+.tool-card.active.is-pressed{
+ transform:scale(.975);
+ border-color:#f0d49b;
+ box-shadow:0 0 0 1px #f0d49b66,0 0 28px #d9b36d55,inset 0 0 22px #d9b36d18;
+}
+.tool-card.active.is-pressed:before{opacity:1;animation:toolTapSweep .46s ease-out}
+.tool-card.active.is-pressed:after{animation:toolTapRipple .52s ease-out}
+.tool-card.active.is-pressed .tool-card-icon{
+ transform:scale(1.12);
+ background:#d9b36d38;border-color:#f0d49b;
+ box-shadow:0 0 20px #d9b36d55;
+}
+@keyframes toolTapSweep{
+ from{transform:translateX(-120%);opacity:0}
+ 15%{opacity:1}
+ to{transform:translateX(120%);opacity:0}
+}
+@keyframes toolTapRipple{
+ 0%{transform:translate(-50%,-50%) scale(.2);opacity:.85}
+ 100%{transform:translate(-50%,-50%) scale(24);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card.active.is-pressed{transform:none;box-shadow:none}
+ .tool-card.active.is-pressed:before,.tool-card.active.is-pressed:after{animation:none}
+}
+
+
+/* Premium interaction layer: moving gold edge + icon energy pulse */
+.tool-card.active:hover{
+ border-color:#e8c783;
+ box-shadow:0 16px 34px #0007,0 0 0 1px #d9b36d35,0 0 22px #d9b36d20;
+}
+.tool-card.active:hover:before{
+ opacity:1;
+ animation:toolGoldSweep .72s cubic-bezier(.2,.7,.25,1) both;
+}
+.tool-card.active:focus-visible{
+ outline:2px solid #f0d49b;
+ outline-offset:3px;
+ box-shadow:0 0 0 5px #d9b36d20,0 0 24px #d9b36d35;
+}
+.tool-card.active.is-pressed{
+ animation:toolEnergyBorder .54s ease-out both;
+}
+.tool-card.active.is-pressed:before{
+ animation:toolGoldSweep .48s ease-out both;
+}
+.tool-card.active.is-pressed .tool-card-icon{
+ animation:toolIconPulse .52s cubic-bezier(.18,.8,.25,1) both;
+}
+@keyframes toolGoldSweep{
+ 0%{transform:translateX(-120%);opacity:0}
+ 18%{opacity:1}
+ 100%{transform:translateX(120%);opacity:0}
+}
+@keyframes toolEnergyBorder{
+ 0%{border-color:#f0d49b;box-shadow:0 0 0 1px #f0d49b55,0 0 10px #d9b36d22,inset 0 0 8px #d9b36d08}
+ 45%{border-color:#ffe6b2;box-shadow:0 0 0 2px #f0d49b88,0 0 30px #d9b36d66,inset 0 0 24px #d9b36d24}
+ 100%{border-color:#b58e50;box-shadow:0 0 0 1px #d9b36d22,0 0 8px #d9b36d12,inset 0 0 5px #d9b36d05}
+}
+@keyframes toolIconPulse{
+ 0%{transform:scale(1);filter:brightness(1)}
+ 35%{transform:scale(1.2) rotate(-6deg);filter:brightness(1.55);box-shadow:0 0 24px #f0d49b88}
+ 70%{transform:scale(.96);filter:brightness(1.2)}
+ 100%{transform:scale(1);filter:brightness(1)}
+}
+@media(hover:none){
+ .tool-card.active:hover{border-color:#344151;box-shadow:none}
+ .tool-card.active:hover:before{animation:none;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card.active:hover:before,.tool-card.active.is-pressed:before,
+ .tool-card.active.is-pressed,.tool-card.active.is-pressed .tool-card-icon{animation:none}
+ .tool-card.active:focus-visible{outline-offset:2px}
+}
+
+
+/* Holographic reflection: soft iridescent sheen follows pointer/touch */
+.tool-card.active{
+ --shine-x:50%;
+ --shine-y:35%;
+}
+@media(hover:hover) and (pointer:fine){
+ .tool-card.active:hover{
+  background-image:
+   radial-gradient(ellipse 78% 62% at var(--shine-x) var(--shine-y),rgba(240,212,155,.16) 0%,rgba(139,190,202,.075) 32%,rgba(174,145,205,.045) 52%,transparent 76%),
+   linear-gradient(145deg,#223246,#121b28);
+ }
+ .tool-card.active:hover .tool-card-icon{
+  box-shadow:0 0 18px rgba(217,179,109,.24),0 0 28px rgba(145,190,205,.12);
+ }
+}
+.tool-card.active.is-pressed{
+ background-image:
+  radial-gradient(ellipse 85% 70% at var(--shine-x) var(--shine-y),rgba(255,226,168,.2) 0%,rgba(139,190,202,.09) 35%,rgba(174,145,205,.06) 58%,transparent 78%),
+  linear-gradient(145deg,#223246,#121b28);
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card.active{--shine-x:50%;--shine-y:35%}
+}
 
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
@@ -75,5 +229,51 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  </section>
 
 </main>
+
+<script>
+(() => {
+ const cards = document.querySelectorAll('.tool-card.active');
+ const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ cards.forEach(card => {
+  let tapX = '50%', tapY = '50%';
+  let navigationTimer;
+  const updateReflection = event => {
+   const rect = card.getBoundingClientRect();
+   const x = Math.max(0,Math.min(rect.width,event.clientX-rect.left));
+   const y = Math.max(0,Math.min(rect.height,event.clientY-rect.top));
+   card.style.setProperty('--shine-x',x+'px');
+   card.style.setProperty('--shine-y',y+'px');
+  };
+  card.addEventListener('pointermove', updateReflection, {passive:true});
+  card.addEventListener('pointerleave', () => {
+   card.style.setProperty('--shine-x','50%');
+   card.style.setProperty('--shine-y','35%');
+  }, {passive:true});
+  card.addEventListener('pointerdown', event => {
+   updateReflection(event);
+   const rect = card.getBoundingClientRect();
+   tapX = (event.clientX - rect.left) + 'px';
+   tapY = (event.clientY - rect.top) + 'px';
+  }, {passive:true});
+  card.addEventListener('click', event => {
+   if (event.defaultPrevented || (event.button !== 0 && event.detail !== 0) ||
+       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || card.target === '_blank') return;
+   event.preventDefault();
+   window.clearTimeout(navigationTimer);
+   card.style.setProperty('--tap-x', tapX);
+   card.style.setProperty('--tap-y', tapY);
+   card.classList.remove('is-pressed');
+   void card.offsetWidth;
+   card.classList.add('is-pressed');
+   if (reducedMotion) {
+    window.location.assign(card.href);
+    return;
+   }
+   navigationTimer = window.setTimeout(() => window.location.assign(card.href), 260);
+  });
+ });
+})();
+</script>
+
 </body>
 </html>
