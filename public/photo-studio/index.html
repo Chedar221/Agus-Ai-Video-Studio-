@@ -49,7 +49,13 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
    <div class="panel">
     <h2 id="workTitle">01 · Pas Foto Studio</h2>
     <label class="upload" id="uploadBox" for="photoFile"><img id="uploadPreview" class="upload-preview" alt="Preview foto yang diunggah" hidden><span><b id="uploadLabel">＋ Upload foto dari perangkat</b><small>JPG, PNG, WEBP · maksimal 10 MB</small></span><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-    <div id="passportControls">
+    <div id="engineControls" class="field" style="margin-top:14px;padding:12px;border:1px solid #75603b;border-radius:11px;background:#d9b36d08">
+ <label for="aiProvider">MESIN AI UNTUK FITUR STUDIO</label>
+ <select id="aiProvider"><option value="local">Gratis / Local AI (di perangkat)</option><option value="openai">OpenAI · GPT Image</option><option value="gemini">Google Gemini AI</option></select>
+ <div class="hint" id="engineHint">Gratis. Foto diproses di browser dan tidak dikirim ke server AI.</div>
+ <div class="hint" id="engineStatus">Memeriksa koneksi mesin AI…</div>
+ </div>
+ <div id="passportControls">
      <div class="section-label">UKURAN & HASIL CETAK</div>
      <div class="grid2">
       <div class="field"><label for="size">Ukuran pas foto</label><select id="size"><option value="2x3">2 × 3 cm</option><option value="3x4" selected>3 × 4 cm</option><option value="4x6">4 × 6 cm</option></select></div>
@@ -62,14 +68,14 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
      <div class="field"><label>Zoom crop</label><div class="range"><input id="cropZoom" type="range" min="100" max="220" value="100"><span id="cropZoomVal">100%</span></div></div>
      <div class="field"><label for="copies">Jumlah salinan</label><select id="copies"><option>1</option><option>2</option><option>4</option><option selected>8</option></select></div>
      <div class="actions"><button class="btn primary" id="makePhoto" disabled>Hapus Background & Buat Pas Foto</button><button class="btn" id="makeSheet" disabled>Buat Lembar Cetak</button></div>
-     <div class="disclaimer">Pas foto dan penghapusan background berjalan gratis langsung di browser menggunakan model open-source. Foto tidak dikirim ke OpenAI. Unduhan model pertama kali memerlukan koneksi internet dan dapat memakan waktu; setelah termuat, proses dilakukan di perangkat.</div>
+     <div class="disclaimer">Pas foto dan penghapusan background dasar berjalan gratis langsung di browser. Unduhan model pertama kali memerlukan koneksi internet dan dapat memakan waktu.</div>
     </div>
     <div id="aiControls" hidden>
      <div class="section-label">PILIH KONSEP STUDIO</div>
      <div class="field"><label for="aiCategory">Kategori foto</label><select id="aiCategory"><option value="newborn">Newborn / Baby Studio</option><option value="prewedding">Prewedding / Wedding</option><option value="family">Family Portrait</option><option value="maternity">Maternity</option><option value="graduation">Graduation</option><option value="professional">Professional Headshot</option><option value="balinese">Balinese Traditional Portrait</option></select></div>
      <div class="field"><label for="aiStyle">Gaya visual</label><select id="aiStyle"><option value="photorealistic luxury studio photography">Luxury photorealistic studio</option><option value="soft pastel fine art photography">Soft pastel fine art</option><option value="cinematic editorial photography">Cinematic editorial</option><option value="natural daylight lifestyle photography">Natural daylight</option><option value="classic elegant portrait photography">Classic elegant</option></select></div>
      <div class="field"><label for="aiPrompt">Arahan khusus (opsional)</label><textarea id="aiPrompt" placeholder="Contoh: bayi tidur di atas selimut rajut warna krem, dekorasi bunga putih, pencahayaan lembut..."></textarea></div>
-     <div class="disclaimer">Filter portrait berjalan di browser. Ini bukan generator foto baru dan tidak akan mengganti pakaian, pose, atau membuat latar generatif.</div>
+     <div class="disclaimer">Local AI hanya memakai filter. Pilih OpenAI atau Gemini untuk edit generatif, termasuk konsep studio, pakaian, dan latar.</div>
     </div>
     <div id="editorControls" hidden>
      <div class="section-label">PILIH ALAT EDIT</div>
@@ -81,7 +87,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
      <div class="section-label">RESTORASI FOTO LAMA</div>
      <div class="field"><label for="restoreMode">Jenis restorasi</label><select id="restoreMode"><option value="restore">Perbaiki goresan, sobekan dan kerusakan</option><option value="colorize">Warnai foto hitam putih secara natural</option><option value="enhance">Tingkatkan ketajaman dan detail</option><option value="repair-face">Perbaiki detail wajah secara hati-hati</option></select></div>
      <div class="field"><label for="restorePrompt">Catatan tambahan</label><textarea id="restorePrompt" placeholder="Contoh: pertahankan nuansa foto tahun 1970-an, jangan mengubah wajah atau pakaian."></textarea></div>
-     <div class="disclaimer">Perbaikan dasar menggunakan filter dan pemrosesan canvas lokal. Pewarnaan foto hitam-putih dan rekonstruksi wajah belum tersedia karena memerlukan model khusus yang berat.</div>
+     <div class="disclaimer">Local AI menyediakan perbaikan dasar. Untuk pewarnaan dan rekonstruksi berbasis generatif, pilih OpenAI atau Gemini.</div>
     </div>
     <div id="creativeControls" hidden>
      <div class="section-label">CREATIVE PORTRAIT</div>
@@ -96,7 +102,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
     <div class="canvas-wrap"><div class="empty" id="empty">Foto hasil akan muncul di sini.</div><canvas id="resultCanvas" hidden></canvas><img id="aiResult" alt="Hasil edit AI" hidden></div>
     <div class="actions" style="margin-top:12px"><button class="btn primary" id="downloadResult" disabled>Unduh Hasil</button><button class="btn" id="saveGallery" disabled>Simpan ke Galeri</button><button class="btn" id="compareBtn" disabled>Lihat Foto Asli</button><button class="btn" id="useAsSource" hidden>Gunakan hasil AI untuk Pas Foto</button></div>
     <div class="status" id="resultStatus">Hasil pemrosesan akan ditampilkan di sini.</div>
-    <div class="disclaimer">Pas foto dan hapus background dasar: gratis di browser dengan model lokal. AI Portrait, Edit Foto Lokal, restorasi, dan Portrait Kreatif diproses dengan Gemini API dan mengikuti kuota/batas penggunaan Google.</div>
+    <div class="disclaimer">Local AI gratis diproses di perangkat. OpenAI dan Gemini mengirim foto ke penyedia yang dipilih dan dapat dikenai biaya serta batas kuota. Pilih mesin sebelum memproses.</div>
    </div>
   </section>
   <section id="galleryView" class="panel" hidden>
