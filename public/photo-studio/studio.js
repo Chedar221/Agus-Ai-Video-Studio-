@@ -46,7 +46,7 @@
   const zoom=Number($("cropZoom").value)/100,fx=Number($("cropX").value)/100,fy=Number($("cropY").value)/100;
   drawCover(state.source,0,0,canvas.width,canvas.height,zoom,fx,fy);
   canvas.hidden=false;$("aiResult").hidden=true;$("empty").hidden=true;
-  state.photoReady=true;state.sheetReady=false;state.resultKind="passport";state.resultUrl=null;state.resultBlob=null;
+  $("useAsSource").hidden=true;\n  state.photoReady=true;state.sheetReady=false;state.resultKind="passport";state.resultUrl=null;state.resultBlob=null;
   $("makePhoto").disabled=false;$("makeSheet").disabled=false;
   $("downloadResult").disabled=false;$("saveGallery").disabled=false;$("compareBtn").disabled=false;$("makeSheet").disabled=false;
   resultStatus("Pas foto "+wcm+" × "+hcm+" cm · "+dpi+" DPI.");
