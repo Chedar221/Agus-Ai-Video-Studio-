@@ -1,6 +1,6 @@
 (() => {
  const $ = id => document.getElementById(id);
- const state={tab:"passport",source:null,sourceName:"photo",resultUrl:null,resultBlob:null,photoReady:false,sheetReady:false,showOriginal:false};
+ const state={tab:"passport",source:null,sourceUrl:null,sourceName:"photo",resultUrl:null,resultBlob:null,photoReady:false,sheetReady:false,showOriginal:false};
  const dims={"2x3":[2,3],"3x4":[3,4],"4x6":[4,6]};
  const px=(cm,dpi)=>Math.round(cm/2.54*dpi);
  const canvas=$("resultCanvas"),ctx=canvas.getContext("2d");
@@ -17,12 +17,13 @@
   $("workTitle").textContent=titles[tab]||"Galeri";
   $("runAI").hidden=tab==="passport"||tab==="gallery";
   if(tab==="gallery")renderGallery();
+  if(tab==="passport"&&state.source)makePassport();
   status(tab==="passport"?"Pas Foto Studio siap.":tab==="gallery"?"Galeri pribadi.":"Upload foto lalu atur konsep "+tab+".");
  }
  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
  document.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.feature)));
  async function loadImage(blob){
-  return new Promise((resolve,reject)=>{const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Foto tidak dapat dibuka."))};img.src=url;});
+  return new Promise((resolve,reject)=>{const url=URL.createObjectURL(blob),img=new Image();img.onload=()=>resolve(img);img.onerror=()=>{URL.revokeObjectURL(url);state.sourceUrl=null;reject(new Error("Foto tidak dapat dibuka."))};state.sourceUrl=url;img.src=url;});
  }
  file.addEventListener("change",async()=>{
   const f=file.files?.[0];if(!f)return;
@@ -46,6 +47,7 @@
   drawCover(state.source,0,0,canvas.width,canvas.height,zoom,fx,fy);
   canvas.hidden=false;$("aiResult").hidden=true;$("empty").hidden=true;
   state.photoReady=true;state.sheetReady=false;state.resultUrl=null;state.resultBlob=null;
+  $("makePhoto").disabled=false;$("makeSheet").disabled=false;
   $("downloadResult").disabled=false;$("saveGallery").disabled=false;$("compareBtn").disabled=false;$("makeSheet").disabled=false;
   resultStatus("Pas foto "+wcm+" × "+hcm+" cm · "+dpi+" DPI.");
  }
@@ -94,7 +96,7 @@
   else{const original=$("originalPreview");if(original)original.remove();state.showOriginal=false;if(state.resultUrl){$("aiResult").hidden=false;}else canvas.hidden=false;$("compareBtn").textContent="Lihat Foto Asli";}
  });
  $("reset").addEventListener("click",()=>{
-  file.value="";state.source=null;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
+  file.value="";if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.sourceUrl=null;state.source=null;state.resultUrl=null;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
   $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").hidden=true;$("empty").hidden=false;
   ["downloadResult","saveGallery","compareBtn","makePhoto","makeSheet"].forEach(id=>$(id).disabled=true);
   $("cropX").value=50;$("cropY").value=50;$("cropZoom").value=100;$("cropXVal").textContent="50%";$("cropYVal").textContent="50%";$("cropZoomVal").textContent="100%";
