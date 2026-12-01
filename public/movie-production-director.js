@@ -85,8 +85,26 @@
     '</div>'
   ].join("");
   const generateButton = $("quickGenerate");
-  if (generateButton?.parentElement) generateButton.insertAdjacentElement("afterend", section);
+  const durationField = host.querySelector(".quickDurationField");
+  if (durationField) durationField.insertAdjacentElement("beforebegin", section);
+  else if (generateButton?.parentElement) generateButton.insertAdjacentElement("beforebegin", section);
   else host.appendChild(section);
+
+  // Guided order: video type first, story idea second, creative controls next,
+  // and the existing Generate Video button remains the final production action.
+  const typeField = $("videoTypeToggle")?.closest(".field");
+  const ideaPanel = $("quickIdeaPanel");
+  if (typeField && ideaPanel && typeField.parentElement === host && ideaPanel.parentElement === host) {
+    typeField.insertAdjacentElement("afterend", ideaPanel);
+  }
+  const workflow = document.createElement("div");
+  workflow.className = "mdWorkflowSteps";
+  workflow.innerHTML = '<span class="mdStep active"><b>1</b> JENIS VIDEO</span><i></i><span class="mdStep"><b>2</b> IDE VIDEO</span><i></i><span class="mdStep"><b>3</b> PENGATURAN</span><i></i><span class="mdStep final"><b>4</b> BUAT VIDEO</span>';
+  const lead = host.querySelector(".quickLead");
+  if (lead) lead.insertAdjacentElement("afterend", workflow);
+  const workflowStyle = document.createElement("style");
+  workflowStyle.textContent = ".mdWorkflowSteps{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:10px 9px;margin:0 0 12px;border:1px solid #b99a5a55;border-radius:11px;background:#0b1421}.mdWorkflowSteps .mdStep{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#b9c5d4;font-size:9px;font-weight:850}.mdWorkflowSteps .mdStep b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#29394f;color:#e8d09e;font-size:10px}.mdWorkflowSteps .mdStep.active b,.mdWorkflowSteps .mdStep.final b{background:linear-gradient(135deg,#f0dba9,#c49a58);color:#17202c}.mdWorkflowSteps i{height:1px;min-width:12px;flex:1;background:#6e5b3a}";
+  document.head.appendChild(workflowStyle);
 
   const marker = label => "CHEDAR " + label + " — WAJIB";
   const mergeBlock = (base, label, block) => {
