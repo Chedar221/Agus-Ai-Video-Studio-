@@ -34,7 +34,8 @@ export default async function handler(req,res){
   form.append("model",model);
   form.append("prompt",prompt);
   form.append("quality","high");
-  form.append("output_format","webp");\n  form.append("output_compression","90");
+  form.append("output_format","webp");
+  form.append("output_compression","90");
   form.append("size","auto");
   if(d.action==="remove-background")form.append("background","transparent");
   form.append("image[]",new Blob([image.bytes],{type:image.mime}),"source."+(image.mime==="image/jpeg"?"jpg":image.mime==="image/webp"?"webp":"png"));
