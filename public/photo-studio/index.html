@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e16">
+<title>CHEDAR PHOTO STUDIO — CHEDAR AI STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#090e16;--panel:#111a27;--panel2:#172333;--line:#2c3948;--gold:#d9b36d;--gold2:#f0d49b;--ink:#f4f1e9;--muted:#a5afbd;--green:#69c7a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -15%,#4a3820 0,transparent 34%),radial-gradient(ellipse at 5% 20%,#17263a 0,transparent 38%),var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(15px,calc((100vw - 1180px)/2));border-bottom:1px solid #ffffff14;background:#080d15dc;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;object-fit:contain;border-radius:12px;border:1px solid #b88743}.brand b{display:block;font-size:12px;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em}.back{border:1px solid #46515f;border-radius:9px;padding:8px 12px;font-size:11px;color:#e6d5b2}
+main{max-width:1180px;margin:auto;padding:26px 18px 60px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:850;text-transform:uppercase}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:8px 0}.hero p{margin:0;color:var(--muted);max-width:720px;font-size:13px}.preview-tag{border:1px solid #7e673e;color:#e8ca8e;border-radius:30px;padding:7px 11px;font-size:10px;white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;margin-bottom:10px}.tab{border:1px solid var(--line);background:#121b28;color:#c9d1db;border-radius:10px;padding:10px 13px;white-space:nowrap;font-size:11px;font-weight:750}.tab.active{background:linear-gradient(135deg,#f0d49b,#c3944d);color:#1a140a;border-color:#d4ad6a}
+.layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(300px,.98fr);gap:15px;align-items:start}.panel{background:linear-gradient(150deg,#172333,#101722);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.panel h2{font-size:15px;margin:0 0 14px}.field{margin-bottom:13px}.field label{display:block;font-size:11px;color:#d6dce4;font-weight:750;margin-bottom:6px}.field input,.field select{width:100%;padding:11px 12px;background:#0b1420;border:1px solid #354456;color:var(--ink);border-radius:9px;min-height:42px}.hint{font-size:10px;color:var(--muted);margin-top:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.upload{display:flex;align-items:center;justify-content:center;min-height:130px;border:1px dashed #8d7549;border-radius:12px;background:#d9b36d08;text-align:center;padding:14px;cursor:pointer}.upload input{display:none}.upload b{display:block;color:#f0d49b;font-size:12px}.upload small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #465568;background:#1a2635;color:#e7e5df;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:800}.btn.primary{background:linear-gradient(135deg,#f0d49b,#c3944d);color:#1a140a;border:0}.btn:disabled{opacity:.45;cursor:not-allowed}
+.canvas-wrap{background:#080d14;border:1px solid #344152;border-radius:12px;min-height:340px;display:grid;place-items:center;padding:14px;overflow:hidden}.canvas-wrap canvas{max-width:100%;max-height:500px;object-fit:contain;box-shadow:0 8px 30px #0008;background:#fff}.empty{text-align:center;color:var(--muted);font-size:12px;padding:30px}.status{min-height:20px;color:#d9bd83;font-size:10px;margin-top:10px}.disclaimer{border:1px solid #75603b;background:#2a2114a8;color:#e7d5ad;border-radius:10px;padding:11px 12px;font-size:10px;margin-top:12px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.tool{border:1px solid var(--line);background:linear-gradient(145deg,#172333,#101722);border-radius:13px;padding:14px}.tool .ico{font-size:20px;margin-bottom:7px}.tool b{display:block;font-size:11px}.tool p{font-size:10px;color:var(--muted);margin:4px 0 0}.soon{display:inline-block;color:#d9bd83;border:1px solid #6e5b3c;border-radius:30px;padding:3px 7px;font-size:8px;margin-top:8px}
+footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#8490a0;font-size:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}.canvas-wrap{min-height:260px}}
+@media(max-width:520px){.top{height:60px;padding:0 12px}.brand img{width:35px;height:35px}.brand b{font-size:10px}.brand small{font-size:8px}.back{font-size:10px;padding:7px 9px}main{padding:20px 11px 40px}.panel{padding:13px}.grid2{gap:0 8px}.field input,.field select{font-size:16px}.tools{gap:8px}.tool{padding:11px}.canvas-wrap{min-height:220px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="/"><img src="/20261122_194334.png" alt="CHEDAR"><span><b>CHEDAR PHOTO STUDIO</b><small>PERSONAL AI PHOTOGRAPHY WORKSPACE</small></span></a>
+ <a class="back" href="/">← Kembali ke CHEDAR AI STUDIO</a>
+</header>
+<main>
+ <section class="hero"><div><div class="eyebrow">Personal photo workspace</div><h1>Make every photo<br><span style="color:var(--gold2)">studio-ready.</span></h1><p>Pas foto presisi, lembar cetak, dan ruang kerja foto AI dalam satu tempat. Ini preview tahap pertama; proses pas foto dasar berjalan di browser tanpa mengirim foto ke server.</p></div><span class="preview-tag">PREVIEW · STAGE 1</span></section>
+ <div class="tabs"><button class="tab active" data-tab="passport">Pas Foto</button><button class="tab" data-tab="newborn">Newborn</button><button class="tab" data-tab="prewedding">Prewedding</button><button class="tab" data-tab="family">Family</button><button class="tab" data-tab="editor">AI Photo Editor</button><button class="tab" data-tab="restore">Restorasi</button></div>
+ <section id="passportView" class="layout">
+  <div class="panel">
+   <h2>01 · Siapkan foto</h2>
+   <label class="upload" for="photoFile"><span><b>＋ Upload foto dari perangkat</b><small>JPG, PNG, atau WEBP · foto diproses lokal di browser</small></span><input id="photoFile" type="file" accept="image/*"></label>
+   <div class="grid2" style="margin-top:14px">
+    <div class="field"><label for="size">Ukuran pas foto</label><select id="size"><option value="2x3">2 × 3 cm</option><option value="3x4" selected>3 × 4 cm</option><option value="4x6">4 × 6 cm</option></select></div>
+    <div class="field"><label for="dpi">Resolusi cetak</label><select id="dpi"><option value="300" selected>300 DPI</option><option value="600">600 DPI</option></select></div>
+    <div class="field"><label for="bg">Warna kanvas</label><select id="bg"><option value="#ffffff">Putih</option><option value="#d71920">Merah</option><option value="#1766c2">Biru</option><option value="#f2f2f2">Abu-abu muda</option></select></div>
+    <div class="field"><label for="paper">Lembar cetak</label><select id="paper"><option value="4r">Foto 4R (10 × 15 cm)</option><option value="a4">Kertas A4</option></select></div>
+   </div>
+   <div class="field"><label for="copies">Jumlah salinan pada lembar cetak</label><select id="copies"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></div>
+   <div class="actions"><button class="btn primary" id="makePhoto" disabled>Buat Pas Foto</button><button class="btn" id="reset">Reset</button></div>
+   <div class="status" id="status">Upload foto untuk memulai.</div>
+   <div class="disclaimer">Catatan preview: ukuran, crop, dan ekspor cetak berfungsi. Warna kanvas menjadi latar hanya bila file sumber memiliki transparansi. Penghapusan background otomatis dan penggantian pakaian AI belum diaktifkan.</div>
+  </div>
+  <div class="panel">
+   <h2>02 · Preview hasil</h2>
+   <div class="canvas-wrap"><div class="empty" id="empty">Hasil pas foto akan muncul di sini.</div><canvas id="resultCanvas" hidden></canvas></div>
+   <div class="actions" style="margin-top:12px"><button class="btn primary" id="downloadPhoto" disabled>Unduh Foto</button><button class="btn" id="makeSheet" disabled>Buat Lembar Cetak</button><button class="btn" id="downloadSheet" disabled>Unduh Lembar</button></div>
+   <div class="status" id="sheetStatus">JPG resolusi cetak dapat diunduh setelah foto dibuat.</div>
+   <canvas id="sheetCanvas" hidden></canvas>
+  </div>
+ </section>
+ <section class="tools" aria-label="AI studio categories">
+  <article class="tool"><div class="ico">🍼</div><b>Newborn Studio</b><p>Konsep bayi, properti, warna pastel, dan lighting studio.</p><span class="soon">TAHAP BERIKUTNYA</span></article>
+  <article class="tool"><div class="ico">💍</div><b>Prewedding Studio</b><p>Konsep pasangan, busana, lokasi, dan suasana foto.</p><span class="soon">TAHAP BERIKUTNYA</span></article>
+  <article class="tool"><div class="ico">👨‍👩‍👧‍👦</div><b>Family Portrait</b><p>Foto keluarga dengan komposisi studio profesional.</p><span class="soon">TAHAP BERIKUTNYA</span></article>
+  <article class="tool"><div class="ico">✨</div><b>AI Photo Editor</b><p>Ganti latar, retouch, hapus objek, dan peningkatan kualitas.</p><span class="soon">TAHAP BERIKUTNYA</span></article>
+  <article class="tool"><div class="ico">🖼️</div><b>Restorasi Foto</b><p>Perbaiki foto lama, warna, detail, dan kerusakan.</p><span class="soon">TAHAP BERIKUTNYA</span></article>
+  <article class="tool"><div class="ico">🎨</div><b>Creative Portrait</b><p>Foto profesi, cinematic, karakter 3D, dan tema kreatif.</p><span class="soon">TAHAP BERIKUTNYA</span></article>
+ </section>
+ <footer>CHEDAR PHOTO STUDIO · Preview terpisah dari production · Foto pas foto tahap ini diproses di perangkat pengguna.</footer>
+</main>
+<script src="./studio.js"></script>
+</body></html>
