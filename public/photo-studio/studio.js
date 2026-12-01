@@ -141,7 +141,7 @@
  function buildCreativePrompt(){
   return "Transform the uploaded portrait into "+$("creativeStyle").value+". Preserve the person's recognizable face, age, skin tone, facial proportions and identity. Use coherent professional lighting, realistic hands and natural anatomy. Do not add text, watermarks or logos. Additional art direction: "+($("creativePrompt").value.trim()||"create a polished professional image with cinematic composition.");
  }
- async function processAI(){
+ async function useAiResultAsSource(){\n  if(!state.resultUrl)return;\n  try{const blob=await (await fetch(state.resultUrl)).blob();if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.sourceUrl=URL.createObjectURL(blob);state.source=await loadImage(blob);state.sourceName="hasil-ai";state.resultUrl=null;state.resultBlob=null;$("aiResult").hidden=true;$("useAsSource").hidden=true;setTab("passport");makePassport();status("Hasil AI sekarang menjadi sumber pas foto. Pilih warna background dan ukuran.");}\n  catch{status("Tidak dapat menggunakan hasil AI sebagai sumber foto.");}\n }\n $("useAsSource").addEventListener("click",useAiResultAsSource);\n async function processAI(){
   if(!state.source){status("Upload foto terlebih dahulu.");return;}
   const tab=state.tab;
   const prompt=tab==="ai"?buildPrompt():tab==="editor"?buildEditorPrompt():tab==="restore"?buildRestorePrompt():buildCreativePrompt();
@@ -158,7 +158,7 @@
    state.resultUrl=data.imageDataUrl;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
    $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").src=data.imageDataUrl;$("aiResult").hidden=false;$("empty").hidden=true;
    $("downloadResult").disabled=false;$("saveGallery").disabled=false;$("compareBtn").disabled=false;
-   resultStatus("AI selesai · "+(data.model||"GPT Image")+" · "+(data.outputFormat||"PNG"));
+   $("useAsSource").hidden=false;\n   resultStatus("AI selesai · "+(data.model||"GPT Image")+" · "+(data.outputFormat||"PNG"));
    status("Foto berhasil diproses. Periksa hasil sebelum digunakan.");
   }catch(error){status(error.message||"Terjadi kesalahan saat memproses foto.");}
   finally{originalButton.disabled=false;originalButton.textContent="✦ Proses dengan AI";}
