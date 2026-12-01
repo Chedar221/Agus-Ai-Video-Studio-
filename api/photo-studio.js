@@ -34,7 +34,7 @@ export default async function handler(req,res){
   form.append("model",model);
   form.append("prompt",prompt);
   form.append("quality","high");
-  form.append("output_format","png");
+  form.append("output_format","webp");\n  form.append("output_compression","90");
   form.append("size","auto");
   if(d.action==="remove-background")form.append("background","transparent");
   form.append("image[]",new Blob([image.bytes],{type:image.mime}),"source."+(image.mime==="image/jpeg"?"jpg":image.mime==="image/webp"?"webp":"png"));
@@ -53,7 +53,7 @@ export default async function handler(req,res){
     }
     const item=payload.data?.[0];
     if(!item?.b64_json)return send(res,502,{error:"OpenAI tidak mengembalikan data gambar."});
-    return send(res,200,{ok:true,model,outputFormat:payload.output_format||"png",imageDataUrl:"data:image/png;base64,"+item.b64_json,revisedPrompt:item.revised_prompt||null});
+    return send(res,200,{ok:true,model,outputFormat:payload.output_format||"png",imageDataUrl:"data:image/webp;base64,"+item.b64_json,revisedPrompt:item.revised_prompt||null});
   }catch(error){
     const timedOut=error?.name==="TimeoutError"||error?.name==="AbortError";
     return send(res,502,{error:timedOut?"Proses AI terlalu lama. Coba foto lebih kecil atau ulangi nanti.":"Server tidak dapat menghubungi layanan AI. Coba lagi beberapa saat."});
