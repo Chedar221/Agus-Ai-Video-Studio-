@@ -81,7 +81,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
      <div class="section-label">RESTORASI FOTO LAMA</div>
      <div class="field"><label for="restoreMode">Jenis restorasi</label><select id="restoreMode"><option value="restore">Perbaiki goresan, sobekan dan kerusakan</option><option value="colorize">Warnai foto hitam putih secara natural</option><option value="enhance">Tingkatkan ketajaman dan detail</option><option value="repair-face">Perbaiki detail wajah secara hati-hati</option></select></div>
      <div class="field"><label for="restorePrompt">Catatan tambahan</label><textarea id="restorePrompt" placeholder="Contoh: pertahankan nuansa foto tahun 1970-an, jangan mengubah wajah atau pakaian."></textarea></div>
-     <div class="disclaimer">Restorasi AI dapat menafsirkan detail yang rusak. Simpan foto asli dan bandingkan hasilnya.</div>
+     <div class="disclaimer">Pemrosesan gambar AI menggunakan Gemini. Hasil restorasi dapat menafsirkan detail yang rusak; simpan foto asli dan bandingkan hasilnya.</div>
     </div>
     <div id="creativeControls" hidden>
      <div class="section-label">CREATIVE PORTRAIT</div>
@@ -96,7 +96,7 @@ footer{border-top:1px solid #ffffff14;margin-top:28px;padding-top:16px;color:#84
     <div class="canvas-wrap"><div class="empty" id="empty">Foto hasil akan muncul di sini.</div><canvas id="resultCanvas" hidden></canvas><img id="aiResult" alt="Hasil edit AI" hidden></div>
     <div class="actions" style="margin-top:12px"><button class="btn primary" id="downloadResult" disabled>Unduh Hasil</button><button class="btn" id="saveGallery" disabled>Simpan ke Galeri</button><button class="btn" id="compareBtn" disabled>Lihat Foto Asli</button><button class="btn" id="useAsSource" hidden>Gunakan hasil AI untuk Pas Foto</button></div>
     <div class="status" id="resultStatus">Hasil pemrosesan akan ditampilkan di sini.</div>
-    <div class="disclaimer">Pas foto: pemrosesan lokal gratis, tanpa API OpenAI. Fitur AI Studio, editor, dan restorasi tetap menggunakan layanan AI server dan dapat memerlukan saldo API.</div>
+    <div class="disclaimer">Pas foto dan hapus background dasar: gratis di browser dengan model lokal. AI Portrait, AI Photo Editor, restorasi, dan Creative Portrait diproses dengan Gemini API dan mengikuti kuota/batas penggunaan Google.</div>
    </div>
   </section>
   <section id="galleryView" class="panel" hidden>
