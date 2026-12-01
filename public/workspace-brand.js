@@ -26,6 +26,13 @@
       link.style.cssText = "display:inline-flex;align-items:center;padding:7px 11px;border:1px solid #9c7a42;border-radius:9px;color:#f0d49b;font-size:11px;text-decoration:none";
       topRight.prepend(link);
     }
+    if (!document.querySelector('link[data-desktop-premium="true"]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/desktop-premium.css?v=20261201-1";
+      link.dataset.desktopPremium = "true";
+      document.head.appendChild(link);
+    }
     const style = document.createElement("style");
     style.textContent = `
       :root{--blue:#d9b36d;--blue2:#a87c3e;--gold:#e9c987}
