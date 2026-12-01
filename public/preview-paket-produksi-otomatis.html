@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>CHEDAR AI STUDIO — Paket Produksi Otomatis (Preview)</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#111a29;--line:#55472f;--gold:#d9b878;--gold2:#f2dca9;--ink:#f4f1e9;--muted:#a4afbd;--green:#73d6aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#59432244,transparent 35%),#080d16;color:var(--ink);font:15px/1.55 system-ui,Arial}
+header{padding:16px max(16px,calc((100% - 980px)/2));border-bottom:1px solid #8d74434a;background:#090f19;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-weight:900}
+header strong{font-size:13px;letter-spacing:.14em}header small{display:block;color:var(--muted);font-size:10px}
+main{max-width:900px;margin:28px auto;padding:0 16px 60px}.eyebrow{color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.2em}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.12;margin:8px 0}.lead{color:var(--muted);max-width:650px;margin:0 0 20px}
+.card{background:linear-gradient(145deg,#19263a,#101827);border:1px solid #b99a5a44;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 15px 38px #0004}
+label{display:block;font-size:12px;font-weight:800;color:#e9d6ad;margin:0 0 7px}
+textarea,select,input{width:100%;background:#090f1a;color:var(--ink);border:1px solid #46536a;border-radius:11px;padding:12px;font:inherit;font-size:16px}
+textarea{min-height:100px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}
+button{border:1px solid transparent;border-radius:11px;padding:12px 16px;font-weight:850;cursor:pointer}
+.primary{background:linear-gradient(135deg,#f0d9a6,#bd8d48);color:#17202c;width:100%;font-size:14px;min-height:50px}
+.ghost{background:#172438;border-color:#4b5a70;color:#e6d7b6}.muted{color:var(--muted);font-size:11px}
+.badge{display:inline-flex;border:1px solid #92794c;border-radius:30px;padding:4px 9px;color:#e9d6ad;font-size:10px;font-weight:800;letter-spacing:.08em}
+.hidden{display:none!important}.package{border:1px solid #9b804b66;border-radius:14px;padding:14px;margin:12px 0;background:#0b1421}
+.package h3{margin:0 0 7px;color:var(--gold2);font-size:14px}.package p{margin:0;color:#c7d1de;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.step{padding:9px 5px;text-align:center;border:1px solid #4c4b43;border-radius:10px;color:#b8c2cf;font-size:10px}.step b{display:block;color:var(--gold2);font-size:12px}
+.outputHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scene{padding:12px;border:1px solid #39495e;border-radius:12px;margin:9px 0;background:#0c1625}.scene b{color:#f0d9a6;font-size:12px}.scene p{font-size:12px;color:#c5d0dd;margin:6px 0}
+.check{display:flex;gap:8px;align-items:center;color:#cbd5e1;font-size:12px;margin:7px 0}.check span{color:var(--green);font-weight:900}
+footer{text-align:center;color:#728198;font-size:10px;margin-top:25px}
+@media(max-width:600px){main{margin:18px auto;padding:0 11px 40px}.card{padding:14px;border-radius:15px}.row{grid-template-columns:1fr}.steps{gap:4px}.step{font-size:9px;padding:8px 2px}.step b{font-size:11px}}
+</style></head><body>
+<header><div class="logo">C</div><div><strong>CHEDAR AI STUDIO</strong><small>PREVIEW · AUTOMATIC PROFESSIONAL VIDEO PACKAGE</small></div><span class="badge" style="margin-left:auto">PREVIEW ONLY</span></header>
+<main>
+<div class="eyebrow">ONE IDEA. COMPLETE PRODUCTION.</div><h1>Buat video profesional,<br>tanpa pengaturan yang rumit.</h1>
+<p class="lead">Cukup ceritakan ide dan pilih jenis video. AI Director menyiapkan paket produksi lengkap di belakang layar. Pengguna tetap memegang kendali, tanpa harus mengatur kamera, lighting, audio, atau kontinuitas satu per satu.</p>
+<div class="card">
+<div class="steps"><div class="step"><b>01</b>IDE</div><div class="step"><b>02</b>REFERENSI</div><div class="step"><b>03</b>OTOMATIS</div><div class="step"><b>04</b>HASIL</div></div>
+<div class="field"><label for="idea">CERITAKAN IDE VIDEO</label><textarea id="idea" placeholder="Contoh: Seorang pendekar Bali menemukan pura kuno tersembunyi di tengah hutan berkabut..."></textarea></div>
+<div class="row"><div class="field"><label for="kind">JENIS VIDEO</label><select id="kind"><option>Film sinematik</option><option>Storytelling / drama</option><option>Konten UGC / review</option><option>Iklan produk</option><option>Fantasy / action</option><option>Dokumenter</option><option>ASMR</option></select></div><div class="field"><label for="duration">DURASI TARGET</label><select id="duration"><option>30 detik</option><option>60 detik</option><option>90 detik</option><option>2 menit</option><option>5 menit</option></select></div></div>
+<div class="field"><label for="reference">FOTO REFERENSI (OPSIONAL)</label><input id="reference" type="file" accept="image/*"><div class="muted">Foto dipakai sebagai acuan karakter bila diperlukan. Preview ini tidak mengunggah foto.</div></div>
+<div class="field"><label for="notes">CATATAN TAMBAHAN (OPSIONAL)</label><input id="notes" placeholder="Misalnya: dialog bahasa Indonesia, suasana misterius..."></div>
+<button class="primary" id="make">✦ SUSUN PAKET VIDEO OTOMATIS</button>
+<p class="muted" style="text-align:center;margin:9px 0 0">Pengaturan profesional berjalan otomatis. Detail lanjutan tetap bisa diedit setelah paket dibuat.</p>
+</div>
+<section id="result" class="card hidden">
+<div class="outputHead"><div><span class="badge">PRODUCTION BLUEPRINT</span><h2 style="font-size:20px;margin:8px 0 2px">Paket produksi siap ditinjau</h2><div class="muted">Contoh tampilan alur otomatis · bukan hasil AI produksi</div></div><button class="ghost" id="reset">Ubah ide</button></div>
+<div class="package"><h3>01 · Naskah & struktur cerita</h3><p id="story"></p></div>
+<div class="package"><h3>02 · Director kamera & visual</h3><p>AI memilih variasi wide, medium, close-up, pergerakan kamera, komposisi, dan framing sesuai emosi setiap adegan.</p></div>
+<div class="package"><h3>03 · Kunci karakter & kontinuitas</h3><p>Identitas wajah, rambut, kostum, properti, lokasi, waktu, dan arah gerak dijaga konsisten antar-scene.</p></div>
+<div class="package"><h3>04 · Lighting & color grading</h3><p>Palet warna, intensitas cahaya, suasana, kontras, dan karakter visual diselaraskan sepanjang video.</p></div>
+<div class="package"><h3>05 · Dialog & sound design</h3><p>Dialog per karakter, karakter suara, ambience, musik, efek suara, dan jeda bicara disusun mengikuti adegan.</p></div>
+<div class="package"><h3>06 · Scene & transisi</h3><p>Urutan scene, durasi, kesinambungan aksi, ritme, dan transisi dirancang agar cerita terasa mengalir.</p></div>
+<div class="package"><h3>07 · Pemeriksaan kualitas</h3><p>Checklist potensi masalah wajah, anatomi, objek, komposisi, dialog, kontinuitas, dan prompt sebelum produksi.</p></div>
+<div class="package"><h3>08 · Paket prompt final</h3><p>Prompt terpisah per scene dengan arahan kamera, visual, karakter, dialog, audio, durasi, dan format siap dipindahkan ke Google Flow.</p></div>
+<div class="package"><h3>QUALITY GATE</h3><div class="check"><span>✓</span> Konsistensi karakter & pakaian</div><div class="check"><span>✓</span> Cerita dan urutan adegan</div><div class="check"><span>✓</span> Kamera, cahaya, dan warna</div><div class="check"><span>✓</span> Dialog dan rancangan audio</div><div class="check"><span>✓</span> Pemeriksaan prompt sebelum produksi</div></div>
+<button class="primary" id="copy">SALIN RINGKASAN PAKET</button><p class="muted" id="copystatus" style="text-align:center"></p>
+</section>
+<footer>Konsep preview terpisah · Tidak mengubah generator atau website production.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('make').addEventListener('click',()=>{
+ const idea=$('idea').value.trim();if(!idea){$('idea').focus();$('idea').placeholder='Tulis ide singkat terlebih dahulu...';return}
+ $('story').textContent='Ide: “'+idea+'” · Format: '+$('kind').value+' · Durasi: '+$('duration').value+'. '+($('notes').value.trim()?'Catatan: '+$('notes').value.trim()+'. ':'')+'AI Director akan mengembangkan premis menjadi alur pembuka, konflik, klimaks, dan penutup; lalu membaginya menjadi scene yang sesuai durasi.';
+ $('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('reset').addEventListener('click',()=>{$('result').classList.add('hidden');$('idea').focus()});
+$('copy').addEventListener('click',async()=>{
+ const text='CHEDAR AI STUDIO — PAKET PRODUKSI VIDEO\nIde: '+$('idea').value+'\nJenis: '+$('kind').value+'\nDurasi: '+$('duration').value+'\nCatatan: '+$('notes').value+'\n\nPaket otomatis: naskah & struktur cerita; director kamera; kunci karakter & kontinuitas; lighting & color grading; dialog & sound design; scene & transisi; pemeriksaan kualitas; prompt final per scene siap Google Flow.';
+ try{await navigator.clipboard.writeText(text);$('copystatus').textContent='Ringkasan berhasil disalin.'}catch(e){$('copystatus').textContent='Salin manual dari ringkasan ide.'}
+});
+</script></body></html>
