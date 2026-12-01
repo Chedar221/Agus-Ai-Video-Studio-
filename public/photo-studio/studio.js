@@ -46,7 +46,8 @@
   const zoom=Number($("cropZoom").value)/100,fx=Number($("cropX").value)/100,fy=Number($("cropY").value)/100;
   drawCover(state.source,0,0,canvas.width,canvas.height,zoom,fx,fy);
   canvas.hidden=false;$("aiResult").hidden=true;$("empty").hidden=true;
-  $("useAsSource").hidden=true;\n  state.photoReady=true;state.sheetReady=false;state.resultKind="passport";state.resultUrl=null;state.resultBlob=null;
+  $("useAsSource").hidden=true;
+  state.photoReady=true;state.sheetReady=false;state.resultKind="passport";state.resultUrl=null;state.resultBlob=null;
   $("makePhoto").disabled=false;$("makeSheet").disabled=false;
   $("downloadResult").disabled=false;$("saveGallery").disabled=false;$("compareBtn").disabled=false;$("makeSheet").disabled=false;
   resultStatus("Pas foto "+wcm+" × "+hcm+" cm · "+dpi+" DPI.");
@@ -141,7 +142,18 @@
  function buildCreativePrompt(){
   return "Transform the uploaded portrait into "+$("creativeStyle").value+". Preserve the person's recognizable face, age, skin tone, facial proportions and identity. Use coherent professional lighting, realistic hands and natural anatomy. Do not add text, watermarks or logos. Additional art direction: "+($("creativePrompt").value.trim()||"create a polished professional image with cinematic composition.");
  }
- async function useAiResultAsSource(){\n  if(!state.resultUrl)return;\n  try{const blob=await (await fetch(state.resultUrl)).blob();if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.source=await loadImage(blob);state.sourceName="hasil-ai";state.resultUrl=null;state.resultBlob=null;$("aiResult").hidden=true;$("useAsSource").hidden=true;setTab("passport");makePassport();status("Hasil AI sekarang menjadi sumber pas foto. Pilih warna background dan ukuran.");}\n  catch{status("Tidak dapat menggunakan hasil AI sebagai sumber foto.");}\n }\n $("useAsSource").addEventListener("click",useAiResultAsSource);\n async function prepareAIImage(img){\n  let width=img.width,height=img.height;const scale=Math.min(1,1800/Math.max(width,height));width=Math.round(width*scale);height=Math.round(height*scale);let quality=.86;\n  for(let attempt=0;attempt<7;attempt++){const c=document.createElement("canvas");c.width=width;c.height=height;c.getContext("2d").drawImage(img,0,0,width,height);const data=c.toDataURL("image/jpeg",quality);if(data.length<4000000)return data;if(quality>.7)quality-=.08;else{width=Math.round(width*.82);height=Math.round(height*.82);quality=.82;}}\n  throw new Error("Foto terlalu besar untuk dikirim ke layanan AI. Gunakan foto dengan resolusi lebih kecil.");\n }\n async function processAI(){
+ async function useAiResultAsSource(){
+  if(!state.resultUrl)return;
+  try{const blob=await (await fetch(state.resultUrl)).blob();if(state.sourceUrl)URL.revokeObjectURL(state.sourceUrl);state.source=await loadImage(blob);state.sourceName="hasil-ai";state.resultUrl=null;state.resultBlob=null;$("aiResult").hidden=true;$("useAsSource").hidden=true;setTab("passport");makePassport();status("Hasil AI sekarang menjadi sumber pas foto. Pilih warna background dan ukuran.");}
+  catch{status("Tidak dapat menggunakan hasil AI sebagai sumber foto.");}
+ }
+ $("useAsSource").addEventListener("click",useAiResultAsSource);
+ async function prepareAIImage(img){
+  let width=img.width,height=img.height;const scale=Math.min(1,1800/Math.max(width,height));width=Math.round(width*scale);height=Math.round(height*scale);let quality=.86;
+  for(let attempt=0;attempt<7;attempt++){const c=document.createElement("canvas");c.width=width;c.height=height;c.getContext("2d").drawImage(img,0,0,width,height);const data=c.toDataURL("image/jpeg",quality);if(data.length<4000000)return data;if(quality>.7)quality-=.08;else{width=Math.round(width*.82);height=Math.round(height*.82);quality=.82;}}
+  throw new Error("Foto terlalu besar untuk dikirim ke layanan AI. Gunakan foto dengan resolusi lebih kecil.");
+ }
+ async function processAI(){
   if(!state.source){status("Upload foto terlebih dahulu.");return;}
   const tab=state.tab;
   const prompt=tab==="ai"?buildPrompt():tab==="editor"?buildEditorPrompt():tab==="restore"?buildRestorePrompt():buildCreativePrompt();
@@ -158,7 +170,8 @@
    state.resultUrl=data.imageDataUrl;state.resultBlob=null;state.photoReady=false;state.sheetReady=false;state.showOriginal=false;
    $("originalPreview")?.remove();canvas.hidden=true;$("aiResult").src=data.imageDataUrl;$("aiResult").hidden=false;$("empty").hidden=true;
    $("downloadResult").disabled=false;$("saveGallery").disabled=false;$("compareBtn").disabled=false;
-   $("useAsSource").hidden=false;\n   resultStatus("AI selesai · "+(data.model||"GPT Image")+" · "+(data.outputFormat||"PNG"));
+   $("useAsSource").hidden=false;
+   resultStatus("AI selesai · "+(data.model||"GPT Image")+" · "+(data.outputFormat||"PNG"));
    status("Foto berhasil diproses. Periksa hasil sebelum digunakan.");
   }catch(error){status(error.message||"Terjadi kesalahan saat memproses foto.");}
   finally{originalButton.disabled=false;originalButton.textContent="✦ Proses dengan AI";}
