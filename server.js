@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import generateHandler from "./api/generate.js";
 import productionToolsHandler from "./api/production-tools.js";
+import photoStudioHandler from "./api/photo-studio.js";
 import adminAuthHandler from "./api/admin-auth.js";
 
 dotenv.config();
@@ -24,6 +25,7 @@ app.use(express.static(path.join(__dirname, "public"), {
 }));
 app.post("/api/generate", generateHandler);
 app.post("/api/production-tools", productionToolsHandler);
+app.post("/api/photo-studio", photoStudioHandler);
 app.all("/api/admin-auth", adminAuthHandler);
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "CHEDAR AI STUDIO", stage: 1 }));
 app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "public", "home.html")));
