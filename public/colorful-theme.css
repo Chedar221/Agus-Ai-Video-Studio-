@@ -192,3 +192,72 @@ header .topright{display:none!important}
  #quickStudio #voiceControlPanel{padding:12px!important}
  #quickStudio #quickGenerate{min-height:54px!important}
 }
+
+
+/* STRICT SIMPLE HOME — show only the requested creation controls */
+#featureNav, header .topright, main>.hero, main>.notice,
+#ideaConcept,#productionSettings,#storyboardStudio,#characterStudio,
+#promptLibrary,#directorStudio,#musicStudio,#productionGenerate,
+#savedProjects,#flowGuide,.generatorChooser,#videoSubTypePanel,
+#asmrFields,#ugcFields,#silentPopupFields,#lipsyncFields,#motionFields,
+#productAdFields,.quickSubnav,#quickDialoguePanel,
+#quickStudio .quickFoot,#quickStudio #quickResetStudio,
+#quickStudio .actions:has(#quickResetStudio),
+#quickStudio .quickDurationField{display:none!important}
+main{margin-top:12px!important}
+.layout{display:block!important;max-width:720px!important}
+.layout>.stack{display:contents!important}
+#quickStudio{display:block!important;max-width:720px;margin:0 auto!important}
+#quickStudio .quickLead{display:none!important}
+#quickStudio .quickThemeField>.hint,
+#quickStudio #quickIdeaPanel .hint,
+#quickStudio #quickReferencePanel .hint{display:none!important}
+#quickStudio .quickSubpanel{display:block!important}
+#quickStudio #quickIdeaPanel,
+#quickStudio #quickReferencePanel{display:block!important}
+#quickStudio #videoTypeCards:not(.hidden){display:grid!important}
+#quickStudio #videoTypeCards.hidden{display:none!important}
+#quickStudio #voiceControlPanel{
+ display:block!important;margin:12px 0!important;padding:0!important;
+ border:0!important;background:transparent!important;box-shadow:none!important
+}
+#quickStudio #voiceControlPanel>h3,
+#quickStudio #voiceControlPanel>p,
+#quickStudio #voiceControlPanel>label:not([for="dialogueCount"]),
+#quickStudio #voiceControlPanel>#narrationMode,
+#quickStudio #voiceControlPanel>#narratorVoice,
+#quickStudio #voiceControlPanel>#narrationText,
+#quickStudio #voiceControlPanel>.actions,
+#quickStudio #voiceControlPanel>#speechStatus,
+#quickStudio #voiceControlPanel>#speechResults{display:none!important}
+#quickStudio #voiceControlPanel>label[for="dialogueCount"]{
+ display:block!important;color:#f0d9a2!important;font-weight:800!important;
+ font-size:12px!important;margin:0 0 6px!important
+}
+#quickStudio #voiceControlPanel>#dialogueCount{
+ display:block!important;width:100%!important;min-height:46px!important;margin-bottom:10px!important
+}
+#quickStudio #voiceControlPanel .speakerCard{
+ display:block!important;padding:10px!important;margin:8px 0!important;
+ border:1px solid #8b754a!important;border-radius:12px!important
+}
+#quickStudio #voiceControlPanel .speakerCard[hidden]{display:none!important}
+#quickStudio #voiceControlPanel .speakerCard h4{display:none!important}
+#quickStudio #voiceControlPanel .speakerCard label:nth-of-type(2),
+#quickStudio #voiceControlPanel .speakerCard select{display:none!important}
+#quickStudio #voiceControlPanel .speakerCard label:nth-of-type(1),
+#quickStudio #voiceControlPanel .speakerCard label:nth-of-type(3){display:block!important}
+#quickStudio #voiceControlPanel .speakerCard input,
+#quickStudio #voiceControlPanel .speakerCard textarea{display:block!important;width:100%!important}
+#quickStudio .field:has(#duration){display:block!important;margin:12px 0!important}
+#quickStudio .field:has(#duration) label{color:#f0d9a2!important}
+#quickStudio #duration{display:block!important;width:100%!important;min-height:46px!important}
+#quickStudio #quickGenerate{display:flex!important;width:100%!important;min-height:56px!important;margin:14px 0 0!important}
+#quickStudio #quickStatus{display:block!important}
+#outputPanel{display:none!important}
+#outputPanel:has(#storyView .summary){display:block!important;margin:16px auto!important;max-width:720px!important}
+@media(max-width:600px){
+ #quickStudio{padding:14px!important}
+ #quickStudio #videoTypeCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #quickStudio #quickGenerate{min-height:54px!important}
+}
