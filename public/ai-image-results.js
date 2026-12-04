@@ -67,41 +67,72 @@
   function makeDownload(src,name){
     const a=document.createElement("a");a.href=src;a.download=name;a.textContent="Unduh gambar";return a;
   }
+  function addPromptCard(host,title,prompt){
+    const card=document.createElement("section");card.className="aiImagePack";
+    const heading=document.createElement("h4");heading.textContent=title;
+    const note=document.createElement("p");note.textContent="Gambar belum tersedia. Prompt siap disalin dan digunakan di Google Flow atau generator gambar lain.";
+    const pre=document.createElement("div");pre.className="prompt";pre.textContent=prompt;
+    const actions=document.createElement("div");actions.className="actions";
+    const copy=document.createElement("button");copy.className="gold";copy.type="button";copy.textContent="Salin prompt gambar";
+    copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(prompt);copy.textContent="Tersalin ✓";}catch{const area=document.createElement("textarea");area.value=prompt;document.body.append(area);area.select();try{document.execCommand("copy");copy.textContent="Tersalin ✓";}catch{copy.textContent="Pilih teks untuk disalin";}area.remove();}setTimeout(()=>copy.textContent="Salin prompt gambar",1800);});
+    actions.append(copy);card.append(heading,note,pre,actions);host.append(card);return card;
+  }
   async function run(project,referenceImages){
     if(running||!project?.scenes?.length)return false;
     running=true;
     const host=$("storyboardView"),imageHost=$("imageView");
     if(!host||!imageHost){running=false;return false;}
     const scenes=project.scenes.slice(0,6);
+    const sheetPrompt=storyboardPrompt(project,scenes);
+    const scenePrompts=scenes.map(scene=>scenePrompt(project,scene));
+    const promptPack={title:project.title||"CHEDAR AI STUDIO",createdAt:new Date().toISOString(),storyboard:sheetPrompt,scenes:scenes.map((s,i)=>({number:s.number,prompt:scenePrompts[i]}))};
+    try{localStorage.setItem("chedar_image_prompt_pack_v1",JSON.stringify(promptPack));}catch(e){console.warn("Penyimpanan prompt lokal tidak tersedia",e);}
+    const oldPanel=$("aiImagePack");if(oldPanel)oldPanel.remove();
     const panel=document.createElement("section");panel.className="aiImagePack";panel.id="aiImagePack";
-    panel.innerHTML='<h4>✦ STORYBOARD AI · GAMBAR ASLI</h4><p>Cloudflare FLUX.2 Klein · Mode hemat kuota gratis · Maksimal 1 storyboard dan 6 gambar adegan per paket.</p><div data-sheet></div><small data-status>Menyiapkan foto referensi dan storyboard...</small>';
-    host.prepend(panel);
+    const head=document.createElement("h4");head.textContent="✦ STORYBOARD AI · HASIL GAMBAR";
+    const intro=document.createElement("p");intro.textContent="Paket prompt selalu tersedia. Gambar asli akan dicoba jika layanan AI sudah tersambung dan kuota tersedia.";
+    const status=document.createElement("small");status.className="aiImageStatus";status.textContent="Menyiapkan foto referensi...";
+    const sheetHost=document.createElement("div");panel.append(head,intro,status);host.prepend(panel);
+    const promptArea=document.createElement("div");promptArea.className="aiImagePack";promptArea.id="aiImagePrompts";
+    const promptTitle=document.createElement("h4");promptTitle.textContent="PROMPT GAMBAR STORYBOARD GABUNGAN";
+    promptArea.append(promptTitle);
+    const sheetPromptCard=addPromptCard(promptArea,"PROMPT STORYBOARD — SEMUA PANEL DALAM SATU GAMBAR",sheetPrompt);
+    const retry=document.createElement("button");retry.type="button";retry.className="secondary";retry.textContent="↻ Coba buat gambar lagi";
+    promptArea.append(retry);
+    host.append(promptArea);
     const sceneCards=Array.from(imageHost.querySelectorAll(".scene"));
     const refImages=await shrinkReferences(referenceImages);
-    const status=panel.querySelector("[data-status]");
-    try{
-      status.textContent="1/"+(scenes.length+1)+" · Membuat storyboard gabungan...";
-      const sheet=await requestImage("storyboard",storyboardPrompt(project,scenes),refImages);
-      panel.querySelector("[data-sheet]").append(makeImage(sheet,"Storyboard gabungan "+scenes.length+" adegan"),makeDownload(sheet,"chedar-storyboard-gabungan.jpg"));
+    let sheetDone=false,sceneDone=0,errors=[];
+    const sheetImageSlot=document.createElement("div");panel.append(sheetImageSlot);
+    async function createImages(){
+      retry.disabled=true;retry.textContent="Sedang mencoba...";
+      status.textContent="Mencoba membuat storyboard gabungan...";
+      try{
+        const sheet=await requestImage("storyboard",sheetPrompt,refImages);
+        sheetImageSlot.replaceChildren(makeImage(sheet,"Storyboard gabungan "+scenes.length+" adegan"),makeDownload(sheet,"chedar-storyboard-gabungan.jpg"));
+        sheetDone=true;
+      }catch(error){errors.push("Storyboard: "+error.message);sheetImageSlot.textContent="Storyboard belum berhasil dibuat: "+error.message;}
       for(let i=0;i<scenes.length;i++){
-        const scene=scenes[i],card=sceneCards[i];
-        status.textContent=(i+2)+"/"+(scenes.length+1)+" · Membuat gambar adegan "+scene.number+"...";
-        if(!card)continue;
+        const scene=scenes[i],card=sceneCards[i];if(!card)continue;
         let slot=card.querySelector(".aiSceneImage");
         if(!slot){slot=document.createElement("div");slot.className="aiSceneImage";card.prepend(slot);}
-        slot.textContent="Sedang membuat gambar adegan "+scene.number+"...";
+        if(slot.querySelector("img")){sceneDone++;continue;}
+        slot.textContent="Mencoba membuat gambar adegan "+scene.number+"...";
         try{
-          const image=await requestImage("scene",scenePrompt(project,scene),refImages);
+          const image=await requestImage("scene",scenePrompts[i],refImages);
           slot.replaceChildren(makeImage(image,"Gambar adegan "+scene.number),makeDownload(image,"chedar-adegan-"+scene.number+".jpg"));
-        }catch(error){slot.textContent="Gambar adegan "+scene.number+" belum berhasil dibuat: "+error.message;}
+          sceneDone++;
+        }catch(error){errors.push("Adegan "+scene.number+": "+error.message);slot.textContent="Gambar adegan "+scene.number+" belum tersedia: "+error.message+" — prompt lengkap ada di bagian Paket Prompt Gambar.";}
       }
       const omitted=project.scenes.length-scenes.length;
-      status.textContent="Selesai. Storyboard dan "+scenes.length+" gambar adegan sudah dibuat."+(omitted?" "+omitted+" adegan berikutnya tetap memiliki prompt, tetapi tidak dibuat gambarnya untuk menjaga kuota gratis.":"");
-      return true;
-    }catch(error){
-      status.textContent="Pembuatan gambar belum berhasil: "+error.message+" Prompt video dan paket cerita tetap aman.";
-      return false;
-    }finally{running=false;}
+      status.textContent=(sheetDone?"Storyboard berhasil dibuat. ":"Storyboard belum tersedia. ")+sceneDone+"/"+scenes.length+" gambar adegan berhasil."+(errors.length?" Kendala: "+errors[0]:"")+(omitted?" "+omitted+" adegan berikutnya tetap memiliki prompt di paket produksi.":"");
+      retry.disabled=false;retry.textContent="↻ Coba buat gambar lagi";
+      return sheetDone||sceneDone>0;
+    }
+    retry.addEventListener("click",()=>{errors=[];sceneDone=0;createImages();});
+    await createImages();
+    return true;
   }
   window.ChedarImageResults={run};
+
 })();
