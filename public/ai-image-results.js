@@ -90,6 +90,46 @@
     copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(prompt);copy.textContent="Tersalin ✓";}catch{const area=document.createElement("textarea");area.value=prompt;document.body.append(area);area.select();try{document.execCommand("copy");copy.textContent="Tersalin ✓";}catch{copy.textContent="Pilih teks untuk disalin";}area.remove();}setTimeout(()=>copy.textContent="Salin prompt gambar",1800);});
     actions.append(copy);card.append(heading,note,pre,actions);host.append(card);return card;
   }
+
+  function addFlowImport(panel,sheetSlot,sceneCards,scenes){
+    const box=document.createElement("section");box.className="aiImagePack";
+    const title=document.createElement("h4");title.textContent="IMPORT HASIL GOOGLE FLOW";
+    const note=document.createElement("p");note.textContent="Buat gambar di Google Flow, lalu unggah hasilnya di sini. Pilih satu gambar storyboard dan beberapa gambar adegan sesuai urutan adegan.";
+    const open=document.createElement("a");open.href="https://labs.google/fx/tools/flow";open.target="_blank";open.rel="noopener noreferrer";open.textContent="Buka Google Flow ↗";
+    open.style.cssText="display:inline-block;margin:8px 0 12px;padding:10px 14px;border:1px solid #c7a35d;border-radius:9px;background:#211b11;color:#f0d49b;font-weight:800";
+    const sheetLabel=document.createElement("label");sheetLabel.textContent="Gambar storyboard gabungan";
+    sheetLabel.style.cssText="display:block;margin:10px 0 5px;color:#f0d49b;font-size:12px;font-weight:700";
+    const sheetInput=document.createElement("input");sheetInput.type="file";sheetInput.accept="image/*";
+    sheetInput.style.cssText="display:block;width:100%;padding:9px;border:1px dashed #c7a35d;border-radius:9px;color:#e9e1d2;background:#0b1421";
+    const sceneLabel=document.createElement("label");sceneLabel.textContent="Gambar per adegan (pilih beberapa sekaligus, urutkan Adegan 1, 2, 3, ...)";
+    sceneLabel.style.cssText="display:block;margin:14px 0 5px;color:#f0d49b;font-size:12px;font-weight:700";
+    const sceneInput=document.createElement("input");sceneInput.type="file";sceneInput.accept="image/*";sceneInput.multiple=true;
+    sceneInput.style.cssText=sheetInput.style.cssText;
+    const status=document.createElement("small");status.className="aiImageStatus";status.textContent="Belum ada gambar Flow yang diimpor.";
+    sheetInput.addEventListener("change",()=>{
+      const file=sheetInput.files?.[0];if(!file)return;
+      if(!file.type.startsWith("image/")){status.textContent="File storyboard harus berupa gambar.";return;}
+      const url=URL.createObjectURL(file);
+      sheetSlot.replaceChildren(makeImage(url,"Storyboard hasil Google Flow"),makeDownload(url,"chedar-storyboard-flow."+((file.name.split(".").pop()||"png").toLowerCase())));
+      status.textContent="Storyboard Google Flow berhasil dimuat.";
+    });
+    sceneInput.addEventListener("change",()=>{
+      const files=Array.from(sceneInput.files||[]).filter(file=>file.type.startsWith("image/"));
+      if(!files.length)return;
+      files.slice(0,scenes.length).forEach((file,index)=>{
+        const card=sceneCards[index];if(!card)return;
+        let slot=card.querySelector(".aiSceneImage");
+        if(!slot){slot=document.createElement("div");slot.className="aiSceneImage";card.prepend(slot);}
+        const url=URL.createObjectURL(file);
+        const ext=(file.name.split(".").pop()||"png").toLowerCase();
+        slot.replaceChildren(makeImage(url,"Gambar Google Flow adegan "+scenes[index].number),makeDownload(url,"chedar-adegan-"+scenes[index].number+"-flow."+ext));
+      });
+      status.textContent= Math.min(files.length,scenes.length)+" gambar adegan dari Google Flow berhasil dimuat."+(files.length>scenes.length?" Gambar berlebih diabaikan.":"");
+    });
+    box.append(title,note,open,sheetLabel,sheetInput,sceneLabel,sceneInput,status);
+    panel.append(box);
+  }
+
   async function run(project,referenceImages){
     if(running||!project?.scenes?.length)return false;
     running=true;
@@ -115,9 +155,9 @@
     promptArea.append(retry);
     host.append(promptArea);
     const sceneCards=Array.from(imageHost.querySelectorAll(".scene"));
-    const refImages=await shrinkReferences(referenceImages);
     let sheetDone=false,sceneDone=0,errors=[];
     const sheetImageSlot=document.createElement("div");panel.append(sheetImageSlot);
+    addFlowImport(panel,sheetImageSlot,sceneCards,scenes);
     async function createImages(){
       retry.disabled=true;retry.textContent="Sedang mencoba...";
       status.textContent="Mencoba membuat storyboard gabungan...";
