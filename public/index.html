@@ -1117,9 +1117,28 @@ $("quickGenerate").onclick=async(event)=>{
   $("quickStatus").textContent=photos.length?photos.length+" foto siap dikirim. AI sedang menyusun paket video...":"Tidak ada foto referensi. AI sedang menyusun paket video...";
   const previousProject=project;
   await $("aiBtn").onclick(photos);
-  if(project && project!==previousProject && window.ChedarProductionSuite?.runAll){$("quickStatus").textContent="Paket utama selesai. Menjalankan Character, Storyboard, Continuity, Voice, dan Music Director otomatis...";const suiteOk=await window.ChedarProductionSuite.runAll();if(!suiteOk)$("quickStatus").textContent="Paket utama berhasil dibuat, tetapi fitur pendamping belum selesai. Buka Hasil Video untuk memakai paket utama dan jalankan ulang 5 fitur otomatis.";}
-  if(project && project!==previousProject){const audioStatus=$("speechStatus");if(audioStatus)audioStatus.textContent="Paket video selesai. Menyiapkan audio narasi dan dialog sesuai pilihan...";if(window.ChedarGenerateSpeech)await window.ChedarGenerateSpeech();}if(project && project!==previousProject && window.ChedarImageResults){$("quickStatus").textContent="Paket cerita selesai. Membuat storyboard dan gambar setiap adegan dengan kuota hemat...";await window.ChedarImageResults.run(project,photos);}
-  else if(project===previousProject){const detail=($("quickStatus").textContent||"").trim();if(!detail||detail==="Menyiapkan foto dan menghubungi AI. Jangan tutup halaman ini."||detail.includes("foto siap dikirim"))$("quickStatus").textContent="Paket belum berhasil dibuat. "+($("status").textContent||"Periksa koneksi dan konfigurasi mesin AI.");}
+  if(project && project!==previousProject){
+   // Prioritaskan gambar: jangan biarkan proses suite/audio yang lambat mencegah storyboard dibuat.
+   if(window.ChedarImageResults){
+    $("quickStatus").textContent="Cerita selesai. Membuat storyboard gabungan dan gambar setiap adegan...";
+    switchTab("storyboard");
+    try{await window.ChedarImageResults.run(project,photos);}
+    catch(imageError){$("quickStatus").textContent="Pembuatan gambar gagal: "+(imageError.message||"Periksa koneksi Cloudflare.");}
+   }else{$("quickStatus").textContent="Modul gambar belum termuat. Muat ulang Preview dan coba lagi.";}
+   if(window.ChedarProductionSuite?.runAll){
+    $("quickStatus").textContent="Gambar sedang diproses/tersedia. Menjalankan fitur produksi tambahan...";
+    try{const suiteOk=await window.ChedarProductionSuite.runAll();if(!suiteOk)$("quickStatus").textContent="Storyboard/gambar diproses. Fitur produksi tambahan belum selesai.";}
+    catch(suiteError){$("quickStatus").textContent="Storyboard/gambar tetap diproses. Fitur tambahan tertunda: "+(suiteError.message||"coba lagi nanti.");}
+   }
+   if(window.ChedarGenerateSpeech){
+    const audioStatus=$("speechStatus");if(audioStatus)audioStatus.textContent="Paket video selesai. Menyiapkan audio narasi dan dialog...";
+    try{await window.ChedarGenerateSpeech();}
+    catch(audioError){if(audioStatus)audioStatus.textContent="Audio tertunda: "+(audioError.message||"coba lagi nanti.");}
+   }
+  }else if(project===previousProject){
+   const detail=($("quickStatus").textContent||"").trim();
+   if(!detail||detail==="Menyiapkan foto dan menghubungi AI. Jangan tutup halaman ini."||detail.includes("foto siap dikirim"))$("quickStatus").textContent="Paket belum berhasil dibuat. "+($("status").textContent||"Periksa koneksi dan konfigurasi mesin AI.");
+  }
  }catch(error){$("quickStatus").textContent="Gagal menyiapkan foto: "+(error.message||"Coba pilih ulang foto.");}
  finally{button.disabled=false;button.textContent="✦ BUAT VIDEO";}
 };
