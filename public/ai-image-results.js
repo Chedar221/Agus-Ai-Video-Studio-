@@ -136,7 +136,8 @@
     const host=$("storyboardView"),imageHost=$("imageView");
     if(!host||!imageHost){running=false;return false;}
     const scenes=project.scenes.slice(0,6);
-    const refImages=await shrinkReferences(referenceImages);\n    const sheetPrompt=storyboardPrompt(project,scenes,refImages);
+    const refImages=await shrinkReferences(referenceImages);
+    const sheetPrompt=storyboardPrompt(project,scenes,refImages);
     const scenePrompts=scenes.map(scene=>scenePrompt(project,scene,refImages));
     const promptPack={title:project.title||"CHEDAR AI STUDIO",createdAt:new Date().toISOString(),storyboard:sheetPrompt,scenes:scenes.map((s,i)=>({number:s.number,prompt:scenePrompts[i]}))};
     try{localStorage.setItem("chedar_image_prompt_pack_v1",JSON.stringify(promptPack));}catch(e){console.warn("Penyimpanan prompt lokal tidak tersedia",e);}
