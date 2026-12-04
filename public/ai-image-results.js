@@ -35,21 +35,34 @@
     }
     return out;
   }
-  function storyboardPrompt(project,scenes){
+  function referenceLock(refs){
+    if(!refs.length)return "No reference image was supplied.";
+    return [
+      "REFERENCE IMAGE ORDER IS FIXED AND IDENTICAL FOR EVERY REQUEST:",
+      "IMAGE 0 is the PRIMARY REAL-PERSON IDENTITY REFERENCE. Reproduce this exact person's identity, not a similar-looking substitute.",
+      refs.length>1?"IMAGE 1 is a supporting reference for wardrobe/appearance. Do not let it replace the face identity from IMAGE 0.":"",
+      refs.length>2?"IMAGES 2 and 3 are additional supporting references only. Use them for their visible details without changing IMAGE 0's face.":"",
+      "Preserve facial geometry exactly: head shape, forehead, hairline, eyebrows, eye shape and spacing, eyelids, nose bridge and tip, nostrils, lips, mouth width, cheeks, jawline, chin, ears, age, skin tone and natural skin texture. No beautification, face slimming, smoothing, age shift, eye enlargement, makeup invention, or facial redesign.",
+      "Use the reference person's actual face as the source. Do not reinterpret, idealize, or average the face with another person."
+    ].filter(Boolean).join(" ");
+  }
+  function storyboardPrompt(project,scenes,refs){
     const count=scenes.length,cols=count<=4?2:3,rows=Math.ceil(count/cols);
     const parts=scenes.map((s,i)=>"PANEL "+(i+1)+": "+String(s.imagePrompt||s.visual||s.action||"Adegan sinematik").replace(/\s+/g," ").slice(0,210));
     return [
       "Create ONE complete cinematic storyboard contact sheet, exactly "+count+" equal panels in a clean "+cols+" columns by "+rows+" rows grid. Wide landscape canvas.",
       "Read panels left to right, top to bottom. Every panel shows a different sequential moment; do not omit, duplicate, merge, or reorder scenes. Thin clean gutters, no extra title, no watermark, no random text.",
       "VISUAL STYLE: photorealistic cinematic film stills, coherent color grading, detailed natural lighting, professional camera composition.",
+      "STRICT FACE IDENTITY LOCK — "+referenceLock(refs),
       "CHARACTER AND WARDROBE CONTINUITY: "+String(project.globalCharacterLock||"Keep the same characters and wardrobe in every panel.").slice(0,650),
       "PROJECT: "+String(project.title||"Storyboard").slice(0,100),
       parts.join("\n")
     ].join("\n\n").slice(0,2048);
   }
-  function scenePrompt(project,scene){
+  function scenePrompt(project,scene,refs){
     return [
       "Create ONE photorealistic cinematic movie still for scene "+scene.number+". This is one single frame, NOT a collage, NOT a storyboard grid.",
+      "STRICT FACE IDENTITY LOCK — "+referenceLock(refs),
       "Character identity and wardrobe continuity are mandatory: "+String(project.globalCharacterLock||"Keep character appearance consistent.").slice(0,650),
       "Scene visual: "+String(scene.imagePrompt||scene.visual||scene.action||"").slice(0,1050),
       "Cinematic framing, natural anatomy, realistic hands, coherent lighting, detailed environment, professional film color grading. No watermark, no subtitles, no extra text."
@@ -83,8 +96,8 @@
     const host=$("storyboardView"),imageHost=$("imageView");
     if(!host||!imageHost){running=false;return false;}
     const scenes=project.scenes.slice(0,6);
-    const sheetPrompt=storyboardPrompt(project,scenes);
-    const scenePrompts=scenes.map(scene=>scenePrompt(project,scene));
+    const refImages=await shrinkReferences(referenceImages);\n    const sheetPrompt=storyboardPrompt(project,scenes,refImages);
+    const scenePrompts=scenes.map(scene=>scenePrompt(project,scene,refImages));
     const promptPack={title:project.title||"CHEDAR AI STUDIO",createdAt:new Date().toISOString(),storyboard:sheetPrompt,scenes:scenes.map((s,i)=>({number:s.number,prompt:scenePrompts[i]}))};
     try{localStorage.setItem("chedar_image_prompt_pack_v1",JSON.stringify(promptPack));}catch(e){console.warn("Penyimpanan prompt lokal tidak tersedia",e);}
     const oldPanel=$("aiImagePack");if(oldPanel)oldPanel.remove();
