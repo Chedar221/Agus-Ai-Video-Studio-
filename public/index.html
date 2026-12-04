@@ -1118,7 +1118,7 @@ $("quickGenerate").onclick=async(event)=>{
   const previousProject=project;
   await $("aiBtn").onclick(photos);
   if(project && project!==previousProject && window.ChedarProductionSuite?.runAll){$("quickStatus").textContent="Paket utama selesai. Menjalankan Character, Storyboard, Continuity, Voice, dan Music Director otomatis...";const suiteOk=await window.ChedarProductionSuite.runAll();if(!suiteOk)$("quickStatus").textContent="Paket utama berhasil dibuat, tetapi fitur pendamping belum selesai. Buka Hasil Video untuk memakai paket utama dan jalankan ulang 5 fitur otomatis.";}
-  if(project && project!==previousProject){const audioStatus=$("speechStatus");if(audioStatus)audioStatus.textContent="Paket video selesai. Menyiapkan audio narasi dan dialog sesuai pilihan...";if(window.ChedarGenerateSpeech)await window.ChedarGenerateSpeech();}
+  if(project && project!==previousProject){const audioStatus=$("speechStatus");if(audioStatus)audioStatus.textContent="Paket video selesai. Menyiapkan audio narasi dan dialog sesuai pilihan...";if(window.ChedarGenerateSpeech)await window.ChedarGenerateSpeech();}if(project && project!==previousProject && window.ChedarImageResults){$("quickStatus").textContent="Paket cerita selesai. Membuat storyboard dan gambar setiap adegan dengan kuota hemat...";await window.ChedarImageResults.run(project,photos);}
   else if(project===previousProject){const detail=($("quickStatus").textContent||"").trim();if(!detail||detail==="Menyiapkan foto dan menghubungi AI. Jangan tutup halaman ini."||detail.includes("foto siap dikirim"))$("quickStatus").textContent="Paket belum berhasil dibuat. "+($("status").textContent||"Periksa koneksi dan konfigurasi mesin AI.");}
  }catch(error){$("quickStatus").textContent="Gagal menyiapkan foto: "+(error.message||"Coba pilih ulang foto.");}
  finally{button.disabled=false;button.textContent="✦ BUAT VIDEO";}
@@ -1330,4 +1330,5 @@ renderSaved();restoreLastProject();if("serviceWorker" in navigator && location.p
 <script src="/movie-production-director.js?v=20261201-3"></script>
 <script src="/automatic-professional-package.js?v=20261201-1"></script>
 <script src="/workspace-bilingual.js?v=20261201-7"></script>
+<script src="/ai-image-results.js?v=20261205-1"></script>
 </body></html>
