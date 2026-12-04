@@ -111,3 +111,84 @@ hr{border-color:#665332!important}
 .generatorChoiceText b,.generatorChoiceText small,.generatorChooserNote{color:#eee5d5!important}
 #outputPanel,#savedProjects{background:linear-gradient(145deg,#1b2029f5,#10141bfa)!important;color:#f4f0e7!important;border:1px solid #b08d4c88!important}
 #outputPanel button,#savedProjects button{background:linear-gradient(135deg,#f0d9a2,#bd914d)!important;color:#19150e!important;border-color:#e2c27e!important}
+
+
+/* CHEDAR SIMPLE USER DASHBOARD — preview-only presentation */
+#featureNav{display:none!important}
+header .topright{display:none!important}
+#quickStudio .generatorChooser,
+#quickStudio .quickSubnav,
+#quickStudio .quickOptions,
+#quickStudio #quickDialoguePanel,
+#quickStudio .quickDurationField,
+#quickStudio .quickFoot,
+#quickStudio #quickResetStudio,
+#quickStudio .actions:has(#quickResetStudio){display:none!important}
+#quickStudio{max-width:720px;margin-inline:auto}
+#quickStudio .quickLead{font-size:13px;line-height:1.55;margin-bottom:16px}
+#quickStudio .quickThemeField{margin-top:12px}
+#quickStudio #quickIdeaPanel,
+#quickStudio #quickReferencePanel{display:block!important}
+#quickStudio #voiceControlPanel{
+ display:block!important;
+ margin:14px 0!important;
+ padding:14px!important;
+ border:1px solid #b99a5a88!important;
+ border-radius:14px!important;
+ background:linear-gradient(145deg,#1b2029f5,#10141bfa)!important;
+}
+#quickStudio #voiceControlPanel>label:not([for="dialogueCount"]),
+#quickStudio #voiceControlPanel>#narrationMode,
+#quickStudio #voiceControlPanel>#narratorVoice,
+#quickStudio #voiceControlPanel>#narrationText,
+#quickStudio #voiceControlPanel>.actions,
+#quickStudio #voiceControlPanel>#speechStatus,
+#quickStudio #voiceControlPanel>#speechResults{display:none!important}
+#quickStudio #voiceControlPanel>label[for="dialogueCount"]{
+ display:block!important;
+ margin:12px 0 6px!important;
+ color:#f0d9a2!important;
+ font-size:12px!important;
+ font-weight:800!important;
+}
+#quickStudio #voiceControlPanel>#dialogueCount{
+ display:block!important;
+ width:100%!important;
+ min-height:46px!important;
+ margin-bottom:12px!important;
+}
+#quickStudio #voiceControlPanel .speakerCard{
+ display:block!important;
+ margin:10px 0!important;
+ padding:12px!important;
+}
+#quickStudio #voiceControlPanel .speakerCard[hidden]{display:none!important}
+#quickStudio #voiceControlPanel .speakerCard>label:nth-of-type(2),
+#quickStudio #voiceControlPanel .speakerCard>select{display:none!important}
+#quickStudio #voiceControlPanel .speakerCard>label:nth-of-type(1),
+#quickStudio #voiceControlPanel .speakerCard>label:nth-of-type(3){
+ display:block!important;
+ margin:9px 0 5px!important;
+ color:#e8d09e!important;
+ font-size:11px!important;
+}
+#quickStudio #voiceControlPanel .speakerCard>input,
+#quickStudio #voiceControlPanel .speakerCard>textarea{
+ display:block!important;
+ width:100%!important;
+}
+#quickStudio #quickGenerate{
+ display:flex!important;
+ width:100%!important;
+ min-height:58px!important;
+ margin-top:14px!important;
+ font-size:15px!important;
+}
+#quickStudio #quickStatus{display:block!important;min-height:20px}
+#outputPanel,#savedProjects,#flowGuide{scroll-margin-top:16px}
+@media(max-width:600px){
+ #quickStudio{padding:14px!important}
+ #quickStudio .panel h3{font-size:14px}
+ #quickStudio #voiceControlPanel{padding:12px!important}
+ #quickStudio #quickGenerate{min-height:54px!important}
+}
