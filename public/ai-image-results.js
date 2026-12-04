@@ -97,6 +97,7 @@
     const promptTitle=document.createElement("h4");promptTitle.textContent="PROMPT GAMBAR STORYBOARD GABUNGAN";
     promptArea.append(promptTitle);
     const sheetPromptCard=addPromptCard(promptArea,"PROMPT STORYBOARD — SEMUA PANEL DALAM SATU GAMBAR",sheetPrompt);
+    scenes.forEach((scene,i)=>addPromptCard(promptArea,"PROMPT GAMBAR — ADEGAN "+scene.number,scenePrompts[i]));
     const retry=document.createElement("button");retry.type="button";retry.className="secondary";retry.textContent="↻ Coba buat gambar lagi";
     promptArea.append(retry);
     host.append(promptArea);
