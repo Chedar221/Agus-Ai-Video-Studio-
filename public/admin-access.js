@@ -1,6 +1,6 @@
 (() => {
 const style=document.createElement("style");style.textContent=`
-html.admin-locked #productionSettings,html.admin-locked #promptLibrary,html.admin-locked #advancedPromptStudio,html.admin-locked #chedarAutoProductionPackage,html.admin-locked #chedarMovieDirector{display:none!important}
+html.admin-locked #productionSettings,html.admin-locked #promptLibrary,html.admin-locked #advancedPromptStudio,html.admin-locked #chedarAutoProductionPackage,html.admin-locked #chedarMovieDirector{display:none!important},html.admin-locked .featureNavLinks>a.featureLink,html.admin-locked #adminEngineButton{display:none!important}
 #adminAccessButton{border:1px solid #b99a5a;background:linear-gradient(135deg,#f0dba9,#c49a58);color:#17202c;font-weight:900}
 #adminAccessButton.admin-on{background:#173b30;border-color:#4b9c7c;color:#b8f0d7}
 #adminEngineButton{display:inline-flex;border:1px solid #c49a58;background:linear-gradient(135deg,#f0dba9,#c49a58);color:#17202c;font-weight:900}
@@ -47,7 +47,7 @@ engineOverlay.addEventListener("click",e=>{if(e.target===engineOverlay)closeEngi
 document.getElementById("aiEngineSave").addEventListener("click",()=>{localStorage.setItem("chedar_ai_engine_v2",engineSelect.value);syncEngineButton();engineStatus.textContent="Pilihan mesin AI disimpan untuk perangkat admin ini.";window.dispatchEvent(new CustomEvent("chedar:ai-engine-changed",{detail:{engine:engineSelect.value}}));setTimeout(closeEngine,700);});
 
 const status=document.getElementById("adminLoginStatus"),setStatus=(m,ok=false)=>{status.textContent=m;status.classList.toggle("ok",ok);};
-const setAdmin=(enabled,email="")=>{document.documentElement.classList.toggle("admin-locked",!enabled);access.classList.toggle("admin-on",enabled);access.textContent=enabled?"ADMIN · KELUAR":"LOGIN ADMIN";engineButton.style.display="inline-flex";syncEngineButton();access.title=enabled?"Keluar dari akun admin "+email:"Masuk sebagai admin";
+const setAdmin=(enabled,email="")=>{document.documentElement.classList.toggle("admin-locked",!enabled);access.classList.toggle("admin-on",enabled);access.textContent=enabled?"ADMIN · KELUAR":"LOGIN ADMIN";engineButton.style.display=enabled?"inline-flex":"none";syncEngineButton();access.title=enabled?"Keluar dari akun admin "+email:"Masuk sebagai admin";
 document.querySelectorAll("#videoType option").forEach(o=>{if(["lipsync","motion_control"].includes(o.value))o.disabled=!enabled;});
 if(!enabled&&["lipsync","motion_control"].includes(document.getElementById("videoType")?.value)){const s=document.getElementById("videoType");s.value="auto";s.dispatchEvent(new Event("change"));}};
 const check=async()=>{try{const r=await fetch("/api/admin-auth",{credentials:"same-origin",cache:"no-store"}),d=await r.json();setAdmin(Boolean(d.authenticated),d.email||"");if(!d.configured)access.title="Login admin belum dikonfigurasi di Vercel";}catch{setAdmin(false);}};
