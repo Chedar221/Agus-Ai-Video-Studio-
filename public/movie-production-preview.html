@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220">
+<title>CHEDAR AI STUDIO · Movie Production Preview</title>
+<style>
+:root{--bg:#090f19;--panel:#121d2b;--panel2:#182638;--line:#304158;--gold:#e7bf79;--gold2:#b9823c;--ink:#f3f5f8;--muted:#9baabd;--green:#63d6a3;--blue:#8bb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#253c5c 0,transparent 40%),var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{border-bottom:1px solid #b88d4b55;background:#0b1421eF;padding:13px 18px}.top{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px}.mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:#171d28;background:linear-gradient(140deg,#f3d9a1,#ad793a);font-weight:1000;font-size:18px;box-shadow:0 0 25px #e7bf7920}.brand b{display:block;letter-spacing:.12em;font-size:13px}.brand small{color:var(--muted);font-size:10px;letter-spacing:.13em}.previewTag{border:1px solid #9b7948;color:#f0d7a8;padding:5px 10px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.1em}
+main{max-width:1180px;margin:25px auto;padding:0 16px 55px}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.2em}.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.13;margin:7px 0}.hero p{color:var(--muted);max-width:680px;margin:0}.safe{font-size:11px;color:#b8c8d9;border:1px solid var(--line);background:#111c2b;border-radius:12px;padding:10px 13px;max-width:250px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.tab{background:#121e2e;color:#b7c5d6;border:1px solid #35465d;border-radius:12px;padding:12px 10px;text-align:left;cursor:pointer;font-weight:800;font-size:12px}.tab span{display:block;color:var(--gold);font-size:10px;margin-bottom:3px}.tab.active{background:linear-gradient(140deg,#ead09b,#b98443);color:#171d27;border-color:#f1d8a5}.tab.active span{color:#46321b}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.86fr);gap:14px;align-items:start}.panel{background:linear-gradient(150deg,#152235,#101a28);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 15px 40px #0003}.panel h2{font-size:15px;margin:0 0 5px}.sub{color:var(--muted);font-size:11px;margin:0 0 14px}.pane{display:none}.pane.active{display:block}.field{margin:0 0 12px}.field label{display:block;font-size:11px;font-weight:800;color:#cbd6e4;margin-bottom:6px}input,select,textarea{width:100%;background:#091320;border:1px solid #3b4c63;color:#f3f5f8;border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;outline:none}textarea{min-height:86px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7bf7918}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:1px solid #40536b;border-radius:10px;padding:10px 13px;font-weight:850;font-size:11px;cursor:pointer;background:#1e2c40;color:#e8edf4}.btn.gold{background:linear-gradient(135deg,#f0d9a7,#bf8a48);color:#1b2431;border:0}.btn:active{transform:translateY(1px)}.hint{font-size:10px;color:#9eafc3;margin-top:6px}.status{min-height:18px;color:var(--green);font-size:11px;margin-top:9px}.output{background:#08121f;border:1px solid #35465d;border-radius:11px;padding:12px;margin-top:12px}.output h3{font-size:11px;color:var(--gold);margin:0 0 8px;letter-spacing:.08em}.output pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#dce5f0;font:11px/1.65 ui-monospace,monospace;max-height:390px;overflow:auto}
+.right{position:sticky;top:14px}.rightHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.rightHead h2{font-size:14px;margin:0}.chip{font-size:9px;border:1px solid #3b526c;border-radius:30px;padding:4px 8px;color:#b7c8dc}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}.stat{background:#0c1725;border:1px solid #2d4058;border-radius:10px;padding:9px}.stat b{display:block;color:var(--gold);font-size:17px}.stat small{font-size:9px;color:var(--muted)}.sceneCard{border:1px solid #35475d;border-radius:11px;background:#0c1725;padding:11px;margin:8px 0}.sceneCard b{font-size:11px;color:#f0d6a3}.sceneCard p{font-size:10px;color:#b7c5d6;margin:5px 0}.empty{border:1px dashed #3b4d64;border-radius:12px;padding:25px 15px;text-align:center;color:#8fa1b6;font-size:12px}.lockBadge{display:inline-block;border:1px solid #5c8d73;color:#8fe0b7;border-radius:30px;padding:3px 8px;font-size:9px;margin:0 4px 5px 0}
+.storyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.storyPanel{aspect-ratio:16/10;background:linear-gradient(145deg,#24364b,#0c1724);border:1px solid #56647a;border-radius:9px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.storyPanel strong{font-size:10px;color:var(--gold)}.storyPanel span{font-size:9px;color:#c6d1df;line-height:1.35}.fxList{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.fxItem{background:#0b1725;border:1px solid #35475e;border-radius:9px;padding:9px;font-size:10px;color:#c9d4e1}
+footer{color:#74869b;text-align:center;font-size:10px;padding:24px 0 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.right{position:static}.hero{display:block}.safe{margin-top:12px;max-width:none}.tabs{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){main{padding:0 10px 35px;margin:16px auto}.panel{padding:13px}.two{grid-template-columns:1fr}.storyGrid{grid-template-columns:repeat(2,1fr)}.brand b{font-size:11px}.brand small{font-size:9px}.previewTag{font-size:9px}.tab{padding:10px 8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark">C</div><div><b>CHEDAR AI STUDIO</b><small>MOVIE PRODUCTION UPGRADE</small></div></div><div class="previewTag">PREVIEW TERPISAH · V1</div></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">✦ CREATIVE PRODUCTION WORKSPACE</div><h1>Dari ide sederhana menjadi<br><span style="color:var(--gold)">rancangan film sinematik.</span></h1><p>Empat alat kreatif yang saling terhubung: sutradara AI, identitas karakter, storyboard gabungan, dan pengarah efek sinematik.</p></div><div class="safe">◈ Mode preview terisolasi. Tidak mengubah studio utama, tidak memanggil API AI, dan tidak memakai kuota produksi.</div></section>
+<nav class="tabs" aria-label="Movie tools">
+<button class="tab active" data-tab="director"><span>01 · STORY</span>AI Movie Director</button>
+<button class="tab" data-tab="character"><span>02 · IDENTITY</span>Character DNA Lock</button>
+<button class="tab" data-tab="storyboard"><span>03 · VISUAL PLAN</span>One-Click Storyboard</button>
+<button class="tab" data-tab="effects"><span>04 · CINEMA FX</span>Cinematic Effect Director</button>
+</nav>
+<div class="layout">
+<section class="panel">
+<section class="pane active" id="pane-director">
+<h2>✦ AI Movie Director</h2><p class="sub">Rancang konsep film. Generator demo menyusun draft scene secara lokal dari input yang kamu berikan.</p>
+<div class="field"><label>JUDUL / IDE FILM</label><input id="movieTitle" value="Rahasia Tanah Bali" placeholder="Judul film atau serial"></div>
+<div class="field"><label>IDE CERITA</label><textarea id="movieIdea">Seorang pemuda menemukan pura kuno tersembunyi di balik hutan berkabut. Sebuah prasasti mengungkap rahasia leluhur yang mengubah takdir desanya.</textarea></div>
+<div class="two"><div class="field"><label>GENRE</label><select id="genre"><option>Misteri sinematik</option><option>Fantasi epik</option><option>Drama keluarga</option><option>Action adventure</option><option>Horror atmosferik</option><option>Dokumenter</option><option>Romansa</option></select></div><div class="field"><label>JUMLAH SCENE</label><select id="sceneCount"><option>4</option><option selected>6</option><option>9</option><option>12</option></select></div></div>
+<div class="two"><div class="field"><label>DURASI PER SCENE</label><select id="duration"><option>8 detik</option><option selected>10 detik</option><option>12 detik</option><option>15 detik</option></select></div><div class="field"><label>FORMAT VIDEO</label><select id="ratio"><option>Vertikal 9:16</option><option>Horizontal 16:9</option><option>Persegi 1:1</option></select></div></div>
+<div class="btns"><button class="btn gold" id="makeStory">✦ SUSUN RANCANGAN FILM</button><button class="btn" id="resetStory">Reset</button></div><div class="status" id="directorStatus"></div>
+<div class="output"><h3>ALUR CERITA & ARAHAN SUTRADARA</h3><pre id="directorOutput">Isi ide cerita lalu tekan “Susun Rancangan Film”.</pre><div class="btns"><button class="btn" data-copy="directorOutput">Salin rancangan</button></div></div>
+</section>
+<section class="pane" id="pane-character">
+<h2>◈ Character DNA Lock</h2><p class="sub">Buat lembar identitas karakter yang bisa dipakai sebagai acuan konsistensi di setiap scene.</p>
+<div class="field"><label>NAMA KARAKTER</label><input id="charName" placeholder="Contoh: Arya"></div>
+<div class="two"><div class="field"><label>PERAN</label><input id="charRole" placeholder="Tokoh utama"></div><div class="field"><label>USIA KARAKTER</label><input id="charAge" placeholder="Contoh: 28 tahun"></div></div>
+<div class="field"><label>IDENTITAS WAJAH & FISIK (SESUAI FOTO REFERENSI)</label><textarea id="charFace" placeholder="Ciri wajah yang terlihat, rambut, bentuk tubuh, tanda khas..."></textarea></div>
+<div class="field"><label>PAKAIAN & AKSESORI UTAMA</label><textarea id="charOutfit" placeholder="Jenis pakaian, warna, bahan, aksesori..."></textarea></div>
+<div class="two"><div class="field"><label>GAYA RAMBUT</label><input id="charHair" placeholder="Gaya rambut"></div><div class="field"><label>SUARA / CARA BICARA</label><input id="charVoice" placeholder="Tenang, berat, lembut..."></div></div>
+<div class="field"><label>ATURAN KONSISTENSI</label><select id="charRule"><option>Jangan ubah wajah, usia, rambut, tubuh, atau pakaian</option><option>Wajah tetap, pakaian boleh berubah sesuai scene</option><option>Identitas tetap, ekspresi dan pose boleh berubah</option></select></div>
+<div class="btns"><button class="btn gold" id="makeDNA">KUNCI CHARACTER DNA</button><button class="btn" data-copy="dnaOutput">Salin DNA Lock</button></div><div class="status" id="dnaStatus"></div>
+<div class="output"><h3>MASTER CHARACTER BIBLE</h3><pre id="dnaOutput">Profil karakter akan muncul di sini.</pre></div>
+</section>
+<section class="pane" id="pane-storyboard">
+<h2>▦ One-Click Movie Storyboard</h2><p class="sub">Rakit seluruh scene menjadi prompt satu gambar storyboard berbentuk contact sheet.</p>
+<div class="two"><div class="field"><label>LAYOUT PANEL</label><select id="boardLayout"><option>Otomatis sesuai jumlah scene</option><option>2 kolom</option><option>3 kolom</option><option>4 kolom</option></select></div><div class="field"><label>GAYA STORYBOARD</label><select id="boardStyle"><option>Cinematic photorealistic</option><option>Film concept art</option><option>Realistic production stills</option><option>Detailed pencil storyboard</option></select></div></div>
+<div class="field"><label>ARAHAN VISUAL GLOBAL</label><textarea id="boardGlobal" placeholder="Contoh: Bali kuno, hutan tropis, warna hijau gelap dan emas, kabut tipis...">Bali kuno, hutan tropis berkabut, arsitektur pura batu, palet hijau gelap dan emas.</textarea></div>
+<div class="btns"><button class="btn gold" id="makeBoard">✦ GABUNGKAN SEMUA SCENE</button><button class="btn" data-copy="boardOutput">Salin prompt</button></div><div class="status" id="boardStatus"></div>
+<div class="output"><h3>PREVIEW PANEL STORYBOARD</h3><div class="storyGrid" id="boardVisual"><div class="empty" style="grid-column:1/-1">Buat rancangan film dahulu untuk menampilkan panel storyboard.</div></div></div>
+<div class="output"><h3>PROMPT SATU GAMBAR</h3><pre id="boardOutput">Prompt storyboard gabungan akan muncul di sini.</pre></div>
+</section>
+<section class="pane" id="pane-effects">
+<h2>⚡ Cinematic Effect Director</h2><p class="sub">Pilih efek visual dan gerakan kamera. Hasilnya menjadi arahan VFX siap ditempel ke prompt scene.</p>
+<div class="field"><label>JENIS EFEK VISUAL</label><div class="fxList">
+<label class="fxItem"><input type="checkbox" value="Petir bercabang menerangi langit dan lingkungan" checked> ⚡ Petir</label>
+<label class="fxItem"><input type="checkbox" value="Kabut volumetrik bergerak perlahan"> 🌫️ Kabut</label>
+<label class="fxItem"><input type="checkbox" value="Hujan sinematik dengan tetesan terlihat di cahaya"> 🌧️ Hujan</label>
+<label class="fxItem"><input type="checkbox" value="Ledakan sinematik dengan debris realistis"> 💥 Ledakan</label>
+<label class="fxItem"><input type="checkbox" value="Partikel debu dan cahaya melayang"> ✨ Partikel</label>
+<label class="fxItem"><input type="checkbox" value="Cahaya volumetrik menembus awan"> ☀️ God rays</label>
+<label class="fxItem"><input type="checkbox" value="Api realistis dengan bara beterbangan"> 🔥 Api</label>
+<label class="fxItem"><input type="checkbox" value="Gelombang energi bercahaya"> ◉ Energi</label>
+</div></div>
+<div class="two"><div class="field"><label>GERAKAN KAMERA</label><select id="cameraMove"><option>Slow cinematic dolly-in</option><option>Dynamic tracking shot</option><option>Crane / aerial reveal</option><option>Orbit 180 derajat</option><option>Handheld controlled motion</option><option>Locked-off dramatic frame</option><option>Slow push-in lalu pull-back</option></select></div><div class="field"><label>INTENSITAS EFEK</label><select id="fxPower"><option>Subtle / natural</option><option selected>Medium cinematic</option><option>Epic / dramatic</option></select></div></div>
+<div class="field"><label>SCENE / KONTEKS EFEK</label><textarea id="fxScene" placeholder="Contoh: tokoh berdiri di depan pura saat badai datang...">Tokoh utama berdiri di depan pura kuno saat badai mendekat.</textarea></div>
+<div class="field"><label>BATASAN / HAL YANG DIHINDARI</label><textarea id="fxAvoid">Jangan mengubah wajah dan pakaian karakter. Hindari efek kartun, distorsi tubuh, flicker, dan ledakan berlebihan.</textarea></div>
+<div class="btns"><button class="btn gold" id="makeFX">✦ RANCANG EFEK SINEMATIK</button><button class="btn" data-copy="fxOutput">Salin arahan VFX</button></div><div class="status" id="fxStatus"></div>
+<div class="output"><h3>CINEMATIC VFX & CAMERA PROMPT</h3><pre id="fxOutput">Arahan efek visual akan muncul di sini.</pre></div>
+</section>
+</section>
+<aside class="panel right"><div class="rightHead"><h2>PROJECT CONTROL ROOM</h2><span class="chip">LIVE PREVIEW</span></div>
+<div class="stats"><div class="stat"><b id="statScenes">0</b><small>SCENE</small></div><div class="stat"><b id="statLocks">0</b><small>DNA LOCK</small></div><div class="stat"><b id="statFX">0</b><small>VFX</small></div></div>
+<div id="projectSummary" class="empty">Belum ada proyek. Mulai dari AI Movie Director untuk menyusun scene.</div>
+<div class="output"><h3>WORKFLOW TERHUBUNG</h3><div class="lockBadge">01 STORY</div><div class="lockBadge">02 CHARACTER DNA</div><div class="lockBadge">03 STORYBOARD</div><div class="lockBadge">04 CINEMATIC FX</div><p class="hint">Semua hasil demo dirangkai secara lokal di browser. Tidak mengubah data proyek utama dan tidak mengirim permintaan ke provider AI.</p></div>
+<div class="output"><h3>CATATAN PREVIEW</h3><p class="hint">Ini prototipe interaktif untuk menguji alur dan tampilan. Penyusunan prompt dilakukan di perangkat; integrasi AI dan penguncian identitas teknis tetap memerlukan dukungan model/provider yang sesuai.</p></div>
+</aside>
+</div>
+<footer>CHEDAR AI STUDIO · MOVIE PRODUCTION UPGRADE · PREVIEW TERPISAH</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let scenes=[],dna="",fxCount=0;
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function status(id,msg){$(id).textContent=msg}
+function summary(){ $("statScenes").textContent=scenes.length;$("statLocks").textContent=dna?1:0;$("statFX").textContent=fxCount;
+const host=$("projectSummary");if(!scenes.length){host.className="empty";host.textContent="Belum ada proyek. Mulai dari AI Movie Director untuk menyusun scene.";return}
+host.className="";host.innerHTML='<div class="sceneCard"><b>'+esc($("movieTitle").value||"Untitled")+'</b><p>'+esc($("genre").value)+' · '+scenes.length+' scene · '+esc($("ratio").value)+'</p></div>'+scenes.map((s,i)=>'<div class="sceneCard"><b>SCENE '+(i+1)+' · '+esc(s.title)+'</b><p>'+esc(s.description)+'</p></div>').join("")+(dna?'<p class="lockBadge">CHARACTER DNA AKTIF</p>':'')}
+function buildScenes(){const title=$("movieTitle").value.trim()||"Untitled Film",idea=$("movieIdea").value.trim();if(!idea){status("directorStatus","Isi ide cerita terlebih dahulu.");return}
+const n=Number($("sceneCount").value),duration=$("duration").value,beats=["Pembuka: perkenalkan lokasi, suasana, dan tokoh utama.","Pemicu: tokoh menemukan petunjuk atau masalah utama.","Eksplorasi: tokoh mendekati sumber misteri atau konflik.","Konfrontasi: muncul hambatan atau kejutan yang mengubah keadaan.","Klimaks: keputusan atau aksi paling menentukan dalam cerita.","Penutup: akibat, resolusi, dan hook untuk kelanjutan cerita."];
+scenes=Array.from({length:n},(_,i)=>({title:["Establishing","Inciting discovery","First exploration","Rising tension","Main confrontation","Cliffhanger","New revelation","Final pursuit","Resolution","Aftermath","Turning point","Next chapter"][i]||"Story beat "+(i+1),description:beats[i]||"Kembangkan konsekuensi adegan sebelumnya secara logis.",time:(i*Number(duration.split(" ")[0]))+"–"+((i+1)*Number(duration.split(" ")[0]))+" detik"}));
+$("directorOutput").textContent="JUDUL: "+title+"\nGENRE: "+$("genre").value+"\nFORMAT: "+$("ratio").value+"\nIDE INTI: "+idea+"\n\nARAHAN SUTRADARA:\nBangun cerita dengan kesinambungan sebab-akibat, visual sinematik, motivasi karakter yang jelas, dan perkembangan emosi bertahap. Setiap scene berdurasi "+duration+".\n\n"+scenes.map((s,i)=>"SCENE "+(i+1)+" · "+s.time+"\nFUNGSI: "+s.title+"\nAKSI: "+s.description+"\nVISUAL: "+idea+"\nKAMERA: Establishing composition, motivated camera movement, controlled focus, cinematic lighting.\nAUDIO: Atmosfer lokasi dan dialog sesuai kebutuhan.").join("\n\n");
+summary();status("directorStatus",n+" scene berhasil disusun. Lanjutkan dengan Character DNA dan Storyboard.");}
+$("makeStory").addEventListener("click",buildScenes);
+$("resetStory").addEventListener("click",()=>{scenes=[];$("directorOutput").textContent="Isi ide cerita lalu tekan “Susun Rancangan Film”.";summary();status("directorStatus","Rancangan direset.")});
+$("makeDNA").addEventListener("click",()=>{const name=$("charName").value.trim();if(!name||!$("charFace").value.trim()){status("dnaStatus","Nama dan identitas visual karakter wajib diisi.");return}
+dna="MASTER CHARACTER DNA — "+name+"\nPERAN: "+$("charRole").value+"\nUSIA: "+$("charAge").value+"\nWAJAH & FISIK: "+$("charFace").value+"\nPAKAIAN: "+$("charOutfit").value+"\nRAMBUT: "+$("charHair").value+"\nSUARA: "+$("charVoice").value+"\nATURAN: "+$("charRule").value+"\n\nIDENTITY LOCK INSTRUCTION: Gunakan foto referensi yang sama sebagai master identity reference di setiap scene. Pertahankan struktur wajah, proporsi tubuh, usia tampak, warna kulit, rambut, detail khas, kostum, aksesori, dan identitas suara. Jangan melakukan beautification, face morphing, age shift, wardrobe drift, atau pergantian identitas. Ekspresi, pose, dan emosi boleh berubah sesuai cerita tanpa mengubah identitas karakter. Jika detail tidak terlihat di foto, jangan mengarangnya.";
+$("dnaOutput").textContent=dna;summary();status("dnaStatus","Character DNA tersusun. Salin lock ini ke prompt tiap scene dan lampirkan referensi yang sama.");});
+$("makeBoard").addEventListener("click",()=>{if(!scenes.length){status("boardStatus","Susun rancangan film terlebih dahulu.");return}
+const n=scenes.length,choice=$("boardLayout").value,cols=choice==="Otomatis sesuai jumlah scene"?(n<=4?2:n<=9?3:4):Number(choice[0]),rows=Math.ceil(n/cols),lock=dna||"Pertahankan karakter yang sama sesuai foto referensi utama.";
+const prompt="CREATE ONE COMPLETE CINEMATIC STORYBOARD CONTACT SHEET.\nProject: "+$("movieTitle").value+"\nCreate exactly "+n+" panels in a "+cols+" columns x "+rows+" rows grid. Read left to right, top to bottom. Every panel must be a distinct scene in the exact sequence below. Equal panel sizes, clean thin gutters, no missing or duplicated panels.\nVisual style: "+$("boardStyle").value+". Global direction: "+$("boardGlobal").value+"\nCHARACTER CONTINUITY: "+lock+"\nNo face changes, wardrobe drift, age shifts, random text, watermark, cropped panels, overlapping panels, or extra scenes.\n\n"+scenes.map((s,i)=>"PANEL "+(i+1)+" — "+s.title+" ("+s.time+")\n"+s.description+" Visual: "+$("movieIdea").value).join("\n\n");
+$("boardOutput").textContent=prompt;$("boardVisual").innerHTML=scenes.map((s,i)=>'<div class="storyPanel"><strong>SCENE '+String(i+1).padStart(2,"0")+'</strong><span>'+esc(s.title)+'<br>'+esc(s.description)+'</span></div>').join("");status("boardStatus","Storyboard "+n+" panel siap. Prompt ini mengarahkan generator gambar eksternal untuk membuat satu lembar contact sheet.");});
+$("makeFX").addEventListener("click",()=>{const effects=[...document.querySelectorAll('#pane-effects input[type=checkbox]:checked')].map(x=>x.value);if(!effects.length){status("fxStatus","Pilih setidaknya satu efek visual.");return}
+fxCount=effects.length;$("fxOutput").textContent="CINEMATIC VFX DIRECTION\nSCENE: "+$("fxScene").value+"\nEFFECTS: "+effects.join("; ")+".\nINTENSITY: "+$("fxPower").value+".\nCAMERA: "+$("cameraMove").value+".\n\nTIMING & COMPOSITION: Integrasikan efek ke lingkungan secara fisik masuk akal, mulai dengan build-up, mencapai puncak sesuai aksi, lalu mereda dengan transisi natural. Jaga subjek utama tetap terbaca dan tidak tertutup efek. Pertahankan arah cahaya, perspektif, skala, bayangan, pantulan, dan kontinuitas antar-frame.\n\nCONTINUITY / NEGATIVE: "+$("fxAvoid").value+"\nNo flicker, no random morphing, no artificial cartoon look, no inconsistent lighting, no unintended camera cuts.";
+summary();status("fxStatus",effects.length+" efek visual berhasil dirangkai menjadi arahan VFX.");});
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+btn.dataset.tab))}));
+document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{const val=$(btn.dataset.copy).textContent;if(!val||val.includes("akan muncul di sini")||val.includes("Isi ide cerita"))return;try{await navigator.clipboard.writeText(val);btn.textContent="Tersalin ✓";setTimeout(()=>btn.textContent="Salin",1400)}catch{$(btn.dataset.copy).scrollIntoView();status("directorStatus","Pilih teks output lalu salin secara manual.")}}));
+summary();
+})();
+</script>
+</body></html>
