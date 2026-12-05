@@ -25,11 +25,11 @@
 
     const launcher = document.createElement("section");
     launcher.id = "voiceControlLauncher";
-    launcher.innerHTML = '<button type="button" class="voiceControlToggle" id="openVoiceControlPopup" aria-haspopup="dialog" aria-controls="voiceControlPopup"><span>NARASI &amp; DIALOG</span><span class="voiceControlHint">Buka pengaturan</span><span class="voiceControlChevron">⌄</span></button>';
+    launcher.innerHTML = '<button type="button" class="voiceControlToggle" id="openVoiceControlPopup" aria-haspopup="dialog" aria-controls="voiceControlPopup"><span aria-hidden="true" style="font-size:19px;line-height:1">💬</span><span>NARASI &amp; DIALOG</span><span class="voiceControlHint">Buka pengaturan</span><span class="voiceControlChevron">⌄</span></button>';
 
     const overlay = document.createElement("div");
     overlay.id = "voiceControlPopup";
-    overlay.innerHTML = '<section class="voiceControlDialog" role="dialog" aria-modal="true" aria-labelledby="voiceControlPopupTitle"><div class="voicePopupHead"><h3 id="voiceControlPopupTitle">NARASI &amp; DIALOG</h3><button type="button" class="voicePopupClose" id="closeVoiceControlPopup">Tutup ✕</button></div></section>';
+    overlay.innerHTML = '<section class="voiceControlDialog" role="dialog" aria-modal="true" aria-labelledby="voiceControlPopupTitle"><div class="voicePopupHead"><h3 id="voiceControlPopupTitle">💬 NARASI &amp; DIALOG</h3><button type="button" class="voicePopupClose" id="closeVoiceControlPopup">Tutup ✕</button></div></section>';
     const dialog = overlay.querySelector(".voiceControlDialog");
     dialog.appendChild(panel);
     document.body.appendChild(overlay);
