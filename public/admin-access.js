@@ -1,7 +1,7 @@
 (() => {
 const style=document.createElement("style");style.textContent=`
 html.admin-locked #productionSettings,html.admin-locked #promptLibrary,html.admin-locked #advancedPromptStudio,html.admin-locked #chedarAutoProductionPackage,html.admin-locked #chedarMovieDirector,html.admin-locked .featureNavLinks>a.featureLink,html.admin-locked #adminEngineButton{display:none!important}
-#adminAccessButton{border:1px solid #b99a5a;background:linear-gradient(135deg,#f0dba9,#c49a58);color:#17202c;font-weight:900}
+#adminAccessButton{white-space:nowrap}
 #adminAccessButton.admin-on{background:#173b30;border-color:#4b9c7c;color:#b8f0d7}
 #adminEngineButton{display:inline-flex;border:1px solid #c49a58;background:linear-gradient(135deg,#f0dba9,#c49a58);color:#17202c;font-weight:900}
 .adminControlStack{position:static!important;display:flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;width:auto;margin:0;padding:0;background:transparent;border:0;box-shadow:none;min-width:0;z-index:auto}.adminControlStack button{flex:0 0 auto;width:auto;max-width:none;min-width:max-content;min-height:36px;padding:8px 11px;justify-content:center;white-space:nowrap;font-size:10px}
@@ -24,7 +24,8 @@ const overlay=document.createElement("div");overlay.className="adminOverlay";ove
 document.body.appendChild(overlay);const nav=document.querySelector(".topright")||document.querySelector(".top"),adminStack=document.createElement("div");
 adminStack.className="adminControlStack";
 const access=document.createElement("button");
-access.type="button";access.id="adminAccessButton";access.className="small";access.textContent="LOGIN ADMIN";adminStack.appendChild(access);
+access.type="button";access.id="adminAccessButton";access.className="ghost small";access.textContent="LOGIN ADMIN";
+const headerRight=document.querySelector(".topright");if(headerRight){headerRight.appendChild(access);}else{document.querySelector(".top")?.appendChild(access);}
 const engineButton=document.createElement("button");engineButton.type="button";engineButton.id="adminEngineButton";engineButton.className="small";engineButton.textContent="⚙ PILIH MESIN AI";engineButton.title="Pilih mesin AI untuk seluruh proses produksi";adminStack.appendChild(engineButton);const featureLinks=document.querySelector(".featureNavLinks");const quickGenerate=document.getElementById("quickGenerate");if(featureLinks){featureLinks.appendChild(adminStack);}else if(quickGenerate){quickGenerate.insertAdjacentElement("afterend",adminStack);}else{nav?.appendChild(adminStack);}
 const engineOverlay=document.createElement("div");engineOverlay.className="aiEngineOverlay";engineOverlay.innerHTML=`
 <section class="aiEngineDialog" role="dialog" aria-modal="true" aria-labelledby="aiEngineTitle">
