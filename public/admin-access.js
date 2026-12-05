@@ -1,6 +1,6 @@
 (() => {
 const style=document.createElement("style");style.textContent=`
-html.admin-locked #productionSettings,html.admin-locked #promptLibrary,html.admin-locked #advancedPromptStudio{display:none!important}
+html.admin-locked #productionSettings,html.admin-locked #promptLibrary,html.admin-locked #advancedPromptStudio,html.admin-locked #chedarAutoProductionPackage,html.admin-locked #chedarMovieDirector{display:none!important}
 #adminAccessButton{border:1px solid #b99a5a;background:linear-gradient(135deg,#f0dba9,#c49a58);color:#17202c;font-weight:900}
 #adminAccessButton.admin-on{background:#173b30;border-color:#4b9c7c;color:#b8f0d7}
 #adminEngineButton{display:inline-flex;border:1px solid #c49a58;background:linear-gradient(135deg,#f0dba9,#c49a58);color:#17202c;font-weight:900}
