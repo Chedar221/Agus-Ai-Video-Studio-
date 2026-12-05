@@ -7,10 +7,10 @@
 
     const style = document.createElement("style");
     style.textContent = `
-      #voiceControlLauncher{cursor:pointer;border:1px solid #b99a5a70;background:linear-gradient(145deg,#1b2b40,#111a29);border-radius:16px;padding:14px;margin:0 0 14px;box-shadow:0 12px 30px #0003}
-      #voiceControlLauncher h3{margin:0;color:#f0d9a6;font-size:14px;display:flex;align-items:center;gap:9px}
-      #voiceControlLauncher p{margin:7px 0 0;color:#aebdce;font-size:11px}
-      #voiceControlLauncher button{width:100%;text-align:left;background:transparent;border:0;color:inherit;padding:0}
+      #voiceControlLauncher{margin:0 0 12px}
+      #voiceControlLauncher .voiceControlToggle{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid #c9a86688;border-radius:12px;background:linear-gradient(120deg,#292318,#121d2d);color:#f0d9a6;font-size:13px;font-weight:900;letter-spacing:.05em;text-align:left;text-transform:none;box-shadow:none}
+      #voiceControlLauncher .voiceControlToggle .voiceControlHint{margin-left:auto;color:#d3dce8;font-size:11px;font-weight:600;text-align:right}
+      #voiceControlLauncher .voiceControlChevron{font-size:20px;line-height:1}
       #voiceControlPopup{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:12px;background:#050a12e8;backdrop-filter:blur(9px)}
       #voiceControlPopup.open{display:flex}
       #voiceControlPopup .voiceControlDialog{width:min(720px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#19283d,#0c1421);border:1px solid #c6a665;border-radius:18px;padding:15px;box-shadow:0 24px 80px #000b}
@@ -24,19 +24,19 @@
     document.head.appendChild(style);
 
     const launcher = document.createElement("section");
-    launcher.className = "panel";
     launcher.id = "voiceControlLauncher";
-    launcher.innerHTML = '<button type="button" id="openVoiceControlPopup" aria-haspopup="dialog" aria-controls="voiceControlPopup"><h3><span class="num">07</span> Narasi &amp; Dialog Karakter</h3><p>Tekan untuk membuka pengaturan narasi, suara narator, dan dialog hingga 4 karakter.</p></button>';
+    launcher.innerHTML = '<button type="button" class="voiceControlToggle" id="openVoiceControlPopup" aria-haspopup="dialog" aria-controls="voiceControlPopup"><span>NARASI &amp; DIALOG</span><span class="voiceControlHint">Buka pengaturan</span><span class="voiceControlChevron">⌄</span></button>';
 
     const overlay = document.createElement("div");
     overlay.id = "voiceControlPopup";
-    overlay.innerHTML = '<section class="voiceControlDialog" role="dialog" aria-modal="true" aria-labelledby="voiceControlPopupTitle"><div class="voicePopupHead"><h3 id="voiceControlPopupTitle">07 · NARASI &amp; DIALOG KARAKTER</h3><button type="button" class="voicePopupClose" id="closeVoiceControlPopup">Tutup ✕</button></div></section>';
+    overlay.innerHTML = '<section class="voiceControlDialog" role="dialog" aria-modal="true" aria-labelledby="voiceControlPopupTitle"><div class="voicePopupHead"><h3 id="voiceControlPopupTitle">NARASI &amp; DIALOG</h3><button type="button" class="voicePopupClose" id="closeVoiceControlPopup">Tutup ✕</button></div></section>';
     const dialog = overlay.querySelector(".voiceControlDialog");
     dialog.appendChild(panel);
     document.body.appendChild(overlay);
 
-    const quickForm = workspace.querySelector(".quickStudio") || workspace;
-    quickForm.appendChild(launcher);
+    const ideaPanel = workspace.querySelector("#quickIdeaPanel");
+    if (ideaPanel && ideaPanel.parentNode) ideaPanel.parentNode.insertBefore(launcher, ideaPanel);
+    else workspace.appendChild(launcher);
 
     const open = () => { overlay.classList.add("open"); document.body.style.overflow="hidden"; };
     const close = () => { overlay.classList.remove("open"); document.body.style.overflow=""; };
