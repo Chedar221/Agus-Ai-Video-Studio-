@@ -541,8 +541,9 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 .ideaExampleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ideaExample{min-height:42px;padding:9px 10px;border:1px solid #8e7448;background:linear-gradient(145deg,#182536,#101a28);color:#e9d7b2;border-radius:10px;font-size:11px;text-transform:none;letter-spacing:0;justify-content:flex-start}.ideaExample:focus-visible{outline:2px solid #f0d49b;outline-offset:2px}#copyFlowAll{border-color:#c6a05b;background:linear-gradient(135deg,#f0d49b,#c3944d);color:#1b160d;font-weight:900}@media(max-width:380px){.ideaExampleGrid{grid-template-columns:1fr}}
 .logo{object-fit:contain!important;border-radius:12px!important;background:#080808!important;padding:1px!important}
 
-button#quickResetStudio.quickResetStudio{background:#d71920!important;background-image:none!important;border:1px solid #ff7777!important;color:#fff!important;box-shadow:0 4px 14px #d7192033!important}
-button#quickResetStudio.quickResetStudio:hover{background:#b9151b!important;background-image:none!important;filter:none!important}
+#quickStudio .actions:has(> #quickResetStudio){width:100%;}
+#quickStudio button#quickResetStudio.quickResetStudio{width:100%;min-height:52px;box-sizing:border-box;background:#d71920!important;background-image:none!important;border:1px solid #ff7777!important;color:#fff!important;box-shadow:0 4px 14px #d7192033!important}
+#quickStudio button#quickResetStudio.quickResetStudio:hover{background:#b9151b!important;background-image:none!important;filter:none!important}
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 \n\n
