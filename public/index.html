@@ -586,6 +586,32 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 </style>
 
 <link rel="stylesheet" href="/vision-glass.css?v=preview-1">
+<style>
+
+/* CHEDAR glass category picker — modal popup */
+.videoTypeBackdrop{position:fixed;inset:0;z-index:1000;background:rgba(4,7,15,.72);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px)}
+.videoTypeCards:not(.hidden){position:fixed!important;z-index:1001!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(920px,calc(100vw - 30px))!important;max-height:min(84dvh,780px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:22px!important;margin:0!important;border:1px solid rgba(190,190,255,.28)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(29,34,57,.88),rgba(12,17,31,.91))!important;box-shadow:0 30px 100px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16),0 0 42px rgba(142,133,255,.12)!important;-webkit-backdrop-filter:blur(30px) saturate(165%)!important;backdrop-filter:blur(30px) saturate(165%)!important}
+.videoTypeCards:not(.hidden):before{content:"PILIH JENIS VIDEO";display:block;margin:0 0 17px;padding:0 0 13px;border-bottom:1px solid rgba(178,185,255,.2);color:#f2efff;font-size:14px;font-weight:900;letter-spacing:.12em}
+.videoTypeGroup{margin:0 0 20px}
+.videoTypeGroupTitle{color:#c6c0ff!important}
+.videoTypeGroupTitle:after{background:linear-gradient(90deg,rgba(163,159,255,.55),transparent)!important}
+.videoTypeGroupGrid{gap:10px}
+.videoTypeCard{min-height:88px!important;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035))!important;border:1px solid rgba(181,190,255,.22)!important;border-radius:16px!important;color:#f0efff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 9px 24px rgba(0,0,0,.16)!important;-webkit-backdrop-filter:blur(16px) saturate(145%)!important;backdrop-filter:blur(16px) saturate(145%)!important}
+.videoTypeCard .typeIcon{background:rgba(163,157,255,.13)!important;border:1px solid rgba(175,171,255,.3)!important}
+.videoTypeCard .typeName{font-size:11px!important}
+.videoTypeCard.active{background:linear-gradient(135deg,rgba(155,145,255,.32),rgba(101,194,225,.16))!important;border-color:rgba(189,183,255,.82)!important;box-shadow:0 0 0 1px rgba(174,166,255,.3),0 10px 28px rgba(98,103,210,.22),inset 0 1px 0 rgba(255,255,255,.2)!important}
+.videoTypeCard.active .typeIcon{background:linear-gradient(135deg,#b6aaff,#82d9ef)!important;color:#111426!important;border-color:transparent!important}
+body.videoTypePopupOpen{overflow:hidden}
+@media(max-width:600px){
+ .videoTypeCards:not(.hidden){width:calc(100vw - 18px)!important;max-height:86dvh!important;padding:15px!important;border-radius:19px!important}
+ .videoTypeCards:not(.hidden):before{font-size:12px;margin-bottom:13px;padding-bottom:10px}
+ .videoTypeGroup{margin-bottom:17px}
+ .videoTypeGroupGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .videoTypeCard{min-height:82px!important;padding:10px!important}
+ .videoTypeCard .typeName{font-size:10px!important}
+}
+
+</style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><img class="logo" src="/20261122_194334.png" alt="Logo CHEDAR AI STUDIO" fetchpriority="high"><div><h1>CHEDAR AI STUDIO</h1><small>AI STORY DIRECTOR · FLOW PROMPT WORKSPACE</small></div></div><div class="topright"><span class="pill">STUDIO 3.2 · AUTO DIRECTOR</span><button class="ghost small" id="promptLibraryBtn">Prompt Library</button><button class="ghost small" id="savedBtn">Proyek tersimpan</button></div></div></header>
@@ -618,7 +644,8 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 </div>
 <select id="projectType" class="hidden" aria-hidden="true" tabindex="-1"><option value="story">Video cerita / konten biasa</option><option value="product_ad">Iklan produk profesional</option></select>
 <div class="field"><button type="button" id="videoTypeToggle" class="videoTypeToggle" aria-expanded="false" aria-controls="videoTypeCards"><span>🎞️ JENIS VIDEO</span><span id="videoTypeToggleValue">Otomatis berdasarkan ide</span><span class="toggleChevron">⌄</span></button><select id="videoType" class="hidden" aria-hidden="true" tabindex="-1"><option value="auto">Otomatis berdasarkan ide</option><option value="product_ad">Iklan Produk Profesional</option><option value="affiliate">Affiliate Video / TikTok Shop & Shopee</option><option value="food_culinary">Food & Culinary Commercial</option><option value="company_profile">Company Profile & Business Story</option><option value="tutorial">Tutorial & Step-by-Step</option><option value="game_trailer">Game Trailer & Cinematic</option><option value="superhero">Transformasi Superhero</option><option value="kingdom">Film Kerajaan Epik</option><option value="mythology">Mitologi dan Legenda</option><option value="scifi">Sci-Fi Masa Depan</option><option value="horror">Horor Supernatural</option><option value="cinema_ad">Iklan Kelas Bioskop</option><option value="timetravel">Time Travel / Lintas Zaman</option><option value="action">Action Movie</option><option value="family_drama">Drama Film Keluarga</option><option value="chibi_3d">Chibi 3D Animasi Lucu</option><option value="ugc">UGC Creator / Konten Natural</option><option value="silent_popup">Silent Character + Pop-up Text</option><option value="documentary">Dokumenter Sinematik</option><option value="movie_universe">AI Movie Universe</option><option value="lipsync">Lipsync Foto / Karakter Bernyanyi</option><option value="motion_control">Motion Control / Ikuti Gerakan Referensi</option><option value="asmr">ASMR Video Director</option><option value="storytelling">Storytelling Drama & Komedi</option><option value="travel_tourism">Travel & Tourism</option><option value="podcast">Podcast & Talking Head</option><option value="music_video">Music Video</option><option value="transformation">Transformation / Before-After</option><option value="explainer">Explainer & Infografis</option><option value="news_commentary">News & Commentary</option><option value="fashion_model">Fashion & Model</option><option value="real_estate">Real Estate / Properti</option></select>
-<div id="videoTypeCards" class="videoTypeCards hidden" role="group" aria-label="Pilih jenis video"></div>
+<div id="videoTypeBackdrop" class="videoTypeBackdrop hidden" aria-hidden="true"></div>
+<div id="videoTypeCards" class="videoTypeCards hidden" role="dialog" aria-modal="true" aria-label="Pilih jenis video"></div>
 <div class="field quickThemeField"><label for="theme">TEMA VIDEO</label><select id="theme">
 <option value="">Pilih tema cerita</option>
 <option value="Persaudaraan dan kasih sayang antar saudara">Persaudaraan & kasih sayang</option>
@@ -978,9 +1005,13 @@ const videoTypeCategories=[
 let activeVideoCategory="auto";
 let selectedVideoEntryLabel="Otomatis berdasarkan ide";
 function setVideoTypePicker(open){
- const host=$("videoTypeCards"),toggle=$("videoTypeToggle");if(!host||!toggle)return;
- host.classList.toggle("hidden",!open);toggle.setAttribute("aria-expanded",String(open));
+ const host=$("videoTypeCards"),toggle=$("videoTypeToggle"),backdrop=$("videoTypeBackdrop");if(!host||!toggle)return;
+ host.classList.toggle("hidden",!open);if(backdrop)backdrop.classList.toggle("hidden",!open);
+ toggle.setAttribute("aria-expanded",String(open));
+ if(open){document.body.classList.add("videoTypePopupOpen");const first=host.querySelector("button");if(first)setTimeout(()=>first.focus(),30);}
+ else{document.body.classList.remove("videoTypePopupOpen");toggle.focus({preventScroll:true});}
 }
+
 function updateVideoTypeToggleLabel(){
  const label=$("videoTypeToggleValue"),category=videoTypeCategories.find(x=>x.id===activeVideoCategory);
  if(label)label.textContent=activeVideoCategory==="auto"?"Otomatis berdasarkan ide":(category?category.label+" · ":"")+selectedVideoEntryLabel;
@@ -1062,6 +1093,8 @@ function syncVideoTypeCards(){
 $("videoType").addEventListener("change",()=>{ $("projectType").value=$("videoType").value==="product_ad"?"product_ad":"story"; updateProjectType(); updateVideoTypeFields(); updateVideoSubType(); });updateVideoTypeFields();updateVideoSubType();
 renderVideoTypeCards();
 $("videoTypeToggle").addEventListener("click",()=>setVideoTypePicker($("videoTypeCards").classList.contains("hidden")));
+$("videoTypeBackdrop")?.addEventListener("click",()=>setVideoTypePicker(false));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("videoTypeCards")?.classList.contains("hidden"))setVideoTypePicker(false);});
 updateVideoTypeToggleLabel();
 function updateProjectType(){
  const ad=$("projectType").value==="product_ad";
