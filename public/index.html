@@ -606,20 +606,52 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 .videoTypeCard.active .typeIcon{background:linear-gradient(135deg,#b6aaff,#82d9ef)!important;color:#111426!important;border-color:transparent!important}
 body.videoTypePopupOpen{overflow:hidden}
 
-.videoTypeCards .videoCategoryCard{position:relative;min-height:116px!important;padding:15px!important;padding-right:34px!important}
-.videoTypeCards .categoryDescription{font-size:10px;color:#b9bfd5;line-height:1.35}
-.videoTypeCards .categoryArrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:27px;color:#c5baff}
-.videoTypeSubHead{margin:0 0 16px;padding-bottom:13px;border-bottom:1px solid rgba(178,185,255,.2)}
-.videoTypeSubHead .videoTypeSubTitle{margin-top:13px;color:#f1efff;font-size:17px;font-weight:900}
-.videoTypeSubHead p{margin:4px 0 0;color:#b9bfd5;font-size:11px}
-.videoTypeBack{padding:8px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(181,190,255,.3);border-radius:10px;color:#e6e2ff;font-size:10px}
-.videoTypeSubGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.videoTypeSubcategoryCard{min-height:90px!important}
+/* Minimal, refined category and subcategory cards */
+.videoTypeCards .videoCategoryCard,
+.videoTypeSubGrid .videoSubcategoryCard{
+ position:relative;min-height:94px!important;padding:13px 14px!important;
+ gap:8px!important;border:1px solid rgba(208,218,235,.14)!important;
+ border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(35,48,67,.72),rgba(15,24,38,.82))!important;
+ color:#edf1f7!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+ transition:border-color .18s ease,background .18s ease,transform .18s ease!important;
+}
+.videoTypeCards .videoCategoryCard{padding-right:32px!important}
+.videoTypeCards .videoCategoryCard:hover,
+.videoTypeSubGrid .videoSubcategoryCard:hover{
+ border-color:rgba(220,190,132,.52)!important;
+ background:linear-gradient(145deg,rgba(49,59,75,.88),rgba(22,31,45,.94))!important;
+ transform:translateY(-1px);
+}
+.videoTypeCards .videoCategoryCard .typeIcon,
+.videoTypeSubGrid .videoSubcategoryCard .typeIcon{
+ width:29px;height:29px;border-radius:9px;
+ background:rgba(213,180,119,.09);border:1px solid rgba(213,180,119,.2);
+ font-size:17px;
+}
+.videoTypeCards .videoCategoryCard .typeName,
+.videoTypeSubGrid .videoSubcategoryCard .typeName{
+ font-size:11px!important;font-weight:700!important;letter-spacing:.015em;
+ color:#f1f3f7;line-height:1.35;
+}
+.videoTypeCards .categoryDescription{font-size:9px;color:#9eabbc;line-height:1.4}
+.videoTypeCards .categoryArrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:20px;color:#b9a477;font-weight:300}
+.videoTypeSubHead{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(208,218,235,.12)}
+.videoTypeSubHead .videoTypeSubTitle{margin-top:12px;color:#f1f3f7;font-size:15px;font-weight:750;letter-spacing:.01em}
+.videoTypeSubHead p{margin:4px 0 0;color:#9eabbc;font-size:10px}
+.videoTypeBack{padding:7px 11px;background:rgba(255,255,255,.035);border:1px solid rgba(208,218,235,.16);border-radius:9px;color:#d9e0e9;font-size:9px;font-weight:700;letter-spacing:.04em}
+.videoTypeBack:hover{border-color:rgba(220,190,132,.48);background:rgba(255,255,255,.07)}
+.videoTypeSubGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.videoTypeSubGrid .videoSubcategoryCard{min-height:78px!important}
+.videoTypeSubGrid .videoSubcategoryCard.active{border-color:rgba(220,190,132,.78)!important;background:linear-gradient(145deg,rgba(70,57,38,.55),rgba(23,34,48,.94))!important;box-shadow:inset 0 0 0 1px rgba(220,190,132,.14)!important}
 @media(max-width:600px){
- .videoTypeCards .videoCategoryCard{min-height:102px!important;padding:11px!important;padding-right:28px!important}
- .videoTypeCards .categoryDescription{font-size:9px}
+ .videoTypeCards .videoCategoryCard,.videoTypeSubGrid .videoSubcategoryCard{min-height:82px!important;padding:10px 11px!important;border-radius:12px!important}
+ .videoTypeCards .videoCategoryCard{padding-right:27px!important}
+ .videoTypeCards .categoryDescription{font-size:8.5px}
+ .videoTypeCards .videoCategoryCard .typeIcon,.videoTypeSubGrid .videoSubcategoryCard .typeIcon{width:26px;height:26px;font-size:15px}
+ .videoTypeCards .videoCategoryCard .typeName,.videoTypeSubGrid .videoSubcategoryCard .typeName{font-size:10px!important}
  .videoTypeSubGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .videoTypeSubHead .videoTypeSubTitle{font-size:15px}
+ .videoTypeSubHead .videoTypeSubTitle{font-size:14px}
 }
 
 @media(max-width:600px){
