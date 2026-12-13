@@ -1028,10 +1028,11 @@ function renderVideoTypeCards(){
  host.innerHTML='<div class="videoCategoryGrid">'+videoTypeCategories.map(category=>'<button type="button" class="videoCategoryCard'+(category.id===activeVideoCategory?" active":"")+'" data-video-category="'+category.id+'"><span class="categoryIcon">'+category.icon+'</span><b>'+category.label+'</b><small>'+category.description+'</small></button>').join("")+'</div><div class="videoSubChoices hidden" id="videoTypeSubChoices"><div class="videoSubChoicesHead"><b id="videoTypeSubChoicesTitle">Pilih jenis video</b><button type="button" class="ghost" id="videoCategoryBack">Ganti kategori</button></div><div class="videoSubChoiceGrid" id="videoSubChoiceGrid"></div></div>';
  host.querySelectorAll("[data-video-category]").forEach(button=>button.addEventListener("click",()=>{
   activeVideoCategory=button.dataset.videoCategory;
+  selectedVideoEntryLabel="Pilih jenis video";
   host.querySelector("#videoTypeSubChoices").classList.remove("hidden");
   syncVideoTypeCards();renderVideoCategoryChoices();updateVideoTypeToggleLabel();
  }));
- $("videoCategoryBack").addEventListener("click",()=>{activeVideoCategory="auto";syncVideoTypeCards();renderVideoCategoryChoices();});
+ $("videoCategoryBack").addEventListener("click",()=>{$("videoTypeSubChoices").classList.add("hidden");});
  renderVideoCategoryChoices();syncVideoTypeCards();
 }
 function syncVideoTypeCards(){
