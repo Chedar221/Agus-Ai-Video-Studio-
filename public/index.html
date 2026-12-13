@@ -820,6 +820,38 @@ body.videoTypePopupOpen{overflow:hidden!important;touch-action:none}
 #quickStudio #voiceControlPanel .speakerCard{display:block}
 #quickStudio #voiceControlPanel .speakerCard[hidden]{display:none!important}
 #quickStudio #voiceControlPanel .speakerCard label{display:block;margin:9px 0 5px;font-size:11px;color:#c8d5e6}
+
+/* Subcategory picker: keep the title visible and scroll the full choice list */
+.videoTypeCards.is-subcategory-list{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.videoTypeCards.is-subcategory-list .videoTypeSubHead{
+  position:sticky;
+  top:0;
+  z-index:2;
+  flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(17,26,41,.99),rgba(17,26,41,.96));
+  padding-top:4px;
+}
+.videoTypeCards.is-subcategory-list .videoTypeSubGrid{
+  display:grid!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(217,184,120,.65) rgba(255,255,255,.05);
+  align-content:start;
+  padding:2px 4px 18px 0;
+}
+.videoTypeCards.is-subcategory-list .videoTypeSubGrid::-webkit-scrollbar{width:5px}
+.videoTypeCards.is-subcategory-list .videoTypeSubGrid::-webkit-scrollbar-thumb{background:rgba(217,184,120,.65);border-radius:8px}
 </style>
 <script>
 (()=>{const placeVoiceControls=()=>{const panel=document.getElementById("voiceControlPanel");const quick=document.getElementById("quickStudio");const duration=quick?.querySelector(".quickDurationField");if(panel&&quick&&duration&&panel.parentElement!==quick){quick.insertBefore(panel,duration);}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",placeVoiceControls,{once:true});else placeVoiceControls();})();
