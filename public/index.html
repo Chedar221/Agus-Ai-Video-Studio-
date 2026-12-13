@@ -546,6 +546,24 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 #quickStudio .quickMainActions #quickGenerate{width:50%;flex:1 1 0;margin:0;min-width:0}
 #quickStudio button#quickResetStudio.quickResetStudio{width:50%;flex:1 1 0;min-width:0;min-height:52px;box-sizing:border-box;margin:0;padding:10px 6px;font-size:12px;letter-spacing:0;white-space:nowrap;background:#d71920!important;background-image:none!important;border:1px solid #ff7777!important;color:#fff!important;box-shadow:0 4px 14px #d7192033!important}
 #quickStudio button#quickResetStudio.quickResetStudio:hover{background:#b9151b!important;background-image:none!important;filter:none!important}
+
+/* Category-first video type selector */
+.videoCategoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.videoCategoryCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:86px;padding:11px;background:linear-gradient(145deg,#17263a,#0d1726);border:1px solid #3b4d63;border-radius:13px;color:#e5edf7;text-align:left;white-space:normal}
+.videoCategoryCard .categoryIcon{font-size:23px;line-height:1}
+.videoCategoryCard b{font-size:11px;line-height:1.25}
+.videoCategoryCard small{font-size:9px;color:#9fb0c4;line-height:1.3}
+.videoCategoryCard.active{border-color:#e5c783;background:linear-gradient(145deg,#3b3020,#172235);box-shadow:0 0 0 1px #d9b87855}
+.videoSubChoices{margin-top:12px;padding:12px;border:1px solid #3b4d63;border-radius:13px;background:#0b1625}
+.videoSubChoicesHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.videoSubChoicesHead b{font-size:12px;color:#f0d9a6}
+.videoSubChoicesHead button{padding:6px 9px;font-size:10px}
+.videoSubChoiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.videoSubChoice{min-height:43px;padding:9px 10px;border:1px solid #344a65;border-radius:10px;background:#15243a;color:#dce7f4;text-align:left;font-size:11px;line-height:1.35;white-space:normal}
+.videoSubChoice.active{border-color:#e5c783;background:#3a3022;color:#f7e5bd}
+.videoSubChoice .choiceIcon{margin-right:6px}
+@media(max-width:600px){.videoCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.videoCategoryCard{min-height:78px;padding:10px}.videoSubChoiceGrid{grid-template-columns:1fr}.videoSubChoice{min-height:42px}}
+#asmrFields .field:has(#asmrSubtype),#ugcFields .field:has(#ugcFormat){display:none!important}
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 \n\n
@@ -920,7 +938,7 @@ function updateVideoSubType(){
  const type=$("videoType").value,opts=videoSubTypeOptions[type]||[],panel=$("videoSubTypePanel"),select=$("videoSubType"),label=$("videoSubTypeLabel"),hint=$("videoSubTypeHint");
  if(!panel||!select)return;
  const previous=select.value;
- panel.classList.toggle("hidden",!opts.length);
+ panel.classList.toggle("hidden",!opts.length||["asmr","ugc","affiliate"].includes(type));
  if(!opts.length){select.innerHTML='<option value="">Tidak ada subjenis tambahan</option>';select.value="";return;}
  label.textContent=type==="ugc"?"PILIH FORMAT UGC":type==="product_ad"?"PILIH FORMAT IKLAN PRODUK":"PILIH SUBJENIS VIDEO";
  select.innerHTML='<option value="">🧩 Pilih format (opsional)</option>'+opts.map(v=>'<option value="'+escapeVideoSubTypeText(v)+'">'+getVideoSubTypeIcon(v,type)+' '+escapeVideoSubTypeText(v)+'</option>').join("");
@@ -955,34 +973,82 @@ const videoTypeIcons={
  auto:["✨","Otomatis berdasarkan ide"],product_ad:["🛍️","Iklan Produk Profesional"],affiliate:["🛒","Affiliate Video / TikTok Shop & Shopee"],food_culinary:["🍜","Food & Culinary Commercial"],company_profile:["🏢","Company Profile & Business Story"],tutorial:["🛠️","Tutorial & Step-by-Step"],game_trailer:["🎮","Game Trailer & Cinematic"],superhero:["🦸","Transformasi Superhero"],kingdom:["👑","Film Kerajaan Epik"],mythology:["🐉","Mitologi dan Legenda"],scifi:["🚀","Sci-Fi Masa Depan"],horror:["👻","Horor Supernatural"],cinema_ad:["🎬","Iklan Kelas Bioskop"],timetravel:["⏳","Time Travel / Lintas Zaman"],action:["💥","Action Movie"],family_drama:["👨‍👩‍👧","Drama Film Keluarga"],chibi_3d:["🧸","Chibi 3D Animasi Lucu"],ugc:["📱","UGC Creator / Konten Natural"],silent_popup:["💬","Silent Character + Pop-up Text"],asmr:["🎧","ASMR Video Director"],documentary:["🎥","Dokumenter Sinematik"],movie_universe:["🌌","AI Movie Universe"],lipsync:["🎤","Lipsync Foto / Karakter Bernyanyi"],motion_control:["🕺","Motion Control / Ikuti Gerakan Referensi"],storytelling:["🎭","Storytelling Drama & Komedi"],travel_tourism:["🌴","Travel & Tourism"],podcast:["🎙️","Podcast & Talking Head"],music_video:["🎵","Music Video"],transformation:["✨","Transformation / Before-After"],explainer:["📊","Explainer & Infografis"],news_commentary:["📰","News & Commentary"],fashion_model:["👗","Fashion & Model"],real_estate:["🏡","Real Estate / Properti"],
 };
 
+const videoTypeCategories=[
+ {id:"auto",label:"Otomatis",icon:"✨",description:"AI memilih format",entries:[{type:"auto",label:"Otomatis berdasarkan ide"}]},
+ {id:"asmr",label:"ASMR",icon:"🎧",description:"Semua format ASMR",entries:videoSubTypeOptions.asmr.map(label=>({type:"asmr",label,subtype:label}))},
+ {id:"ugc",label:"UGC",icon:"📱",description:"Semua format UGC",entries:videoSubTypeOptions.ugc.map(label=>({type:"ugc",label,subtype:label}))},
+ {id:"affiliate",label:"Affiliate",icon:"🛒",description:"TikTok Shop · Shopee",entries:videoSubTypeOptions.affiliate.map(label=>({type:"affiliate",label,subtype:label}))},
+ {id:"business",label:"Iklan & Bisnis",icon:"🏢",description:"Produk, kuliner, brand",entries:["product_ad","food_culinary","company_profile","cinema_ad","real_estate"].map(type=>({type,label:videoTypeIcons[type]?.[1]||type}))},
+ {id:"film",label:"Film & Cerita",icon:"🎬",description:"Drama, horor, aksi, fantasi",entries:["storytelling","family_drama","horror","action","superhero","kingdom","mythology","scifi","timetravel","documentary","movie_universe","game_trailer"].map(type=>({type,label:videoTypeIcons[type]?.[1]||type}))},
+ {id:"creator",label:"Konten Kreator",icon:"🎙️",description:"Tutorial, podcast, musik",entries:["tutorial","podcast","silent_popup","lipsync","music_video","transformation","explainer","news_commentary","fashion_model"].map(type=>({type,label:videoTypeIcons[type]?.[1]||type}))},
+ {id:"travel",label:"Travel & Tourism",icon:"🌴",description:"Wisata dan perjalanan",entries:["travel_tourism"].map(type=>({type,label:videoTypeIcons[type]?.[1]||type}))},
+ {id:"motion",label:"Animasi & Motion",icon:"🧸",description:"Chibi dan gerakan referensi",entries:["chibi_3d","motion_control"].map(type=>({type,label:videoTypeIcons[type]?.[1]||type}))}
+];
+let activeVideoCategory="auto";
+let selectedVideoEntryLabel="Otomatis berdasarkan ide";
 function setVideoTypePicker(open){
  const host=$("videoTypeCards"),toggle=$("videoTypeToggle");if(!host||!toggle)return;
  host.classList.toggle("hidden",!open);toggle.setAttribute("aria-expanded",String(open));
 }
 function updateVideoTypeToggleLabel(){
- const select=$("videoType"),label=$("videoTypeToggleValue");
- if(select&&label)label.textContent=select.options[select.selectedIndex]?.textContent||"Pilih jenis video";
+ const label=$("videoTypeToggleValue"),category=videoTypeCategories.find(x=>x.id===activeVideoCategory);
+ if(label)label.textContent=activeVideoCategory==="auto"?"Otomatis berdasarkan ide":(category?category.label+" · ":"")+selectedVideoEntryLabel;
+}
+function renderVideoCategoryChoices(){
+ const category=videoTypeCategories.find(x=>x.id===activeVideoCategory);
+ const panel=$("videoTypeSubChoices"),title=$("videoTypeSubChoicesTitle"),grid=$("videoTypeSubChoiceGrid");
+ if(!category||!panel||!grid)return;
+ title.textContent=category.label+" — pilih jenis video";
+ grid.innerHTML=category.entries.map((entry,index)=>{
+  const icon=entry.subtype?getVideoSubTypeIcon(entry.label,entry.type):(videoTypeIcons[entry.type]?.[0]||"🎬");
+  const selected=$("videoType").value===entry.type&&(!entry.subtype||$("videoSubType").value===entry.subtype);
+  return '<button type="button" class="videoSubChoice'+(selected?" active":"")+'" data-entry-index="'+index+'"><span class="choiceIcon">'+icon+'</span>'+escapeVideoSubTypeText(entry.label)+'</button>';
+ }).join("");
+ grid.querySelectorAll("[data-entry-index]").forEach(button=>button.addEventListener("click",()=>{
+  const entry=category.entries[Number(button.dataset.entryIndex)];
+  const select=$("videoType");select.value=entry.type;
+  select.dispatchEvent(new Event("change",{bubbles:true}));
+  if(entry.subtype){
+   $("videoSubType").value=entry.subtype;
+   if(entry.type==="asmr")$("asmrSubtype").value=entry.subtype;
+   if(entry.type==="ugc"){
+    const v=entry.subtype.toLowerCase();
+    const mapped=/unboxing/.test(v)?"UGC Unboxing":/review|first impression/.test(v)?"UGC Product Review":/testimoni/.test(v)?"UGC Testimoni":/storytelling/.test(v)?"UGC Storytelling":/daily vlog|grwm/.test(v)?"UGC Vlog":/soft selling/.test(v)?"UGC Soft Selling":/hard selling|affiliate/.test(v)?"UGC Hard Selling":/before.*after/.test(v)?"UGC Before & After":"";
+    if(mapped)$("ugcFormat").value=mapped;
+   }
+  }
+  selectedVideoEntryLabel=entry.label;
+  updateVideoTypeToggleLabel();syncVideoTypeCards();setVideoTypePicker(false);
+ }));
 }
 function renderVideoTypeCards(){
  const select=$("videoType"),host=$("videoTypeCards");if(!select||!host)return;
- host.innerHTML=Array.from(select.options).map(option=>{
-  const meta=videoTypeIcons[option.value]||["🎞️",option.textContent];
-  return '<button type="button" class="videoTypeCard" data-video-type="'+option.value+'" aria-pressed="false"><span class="typeIcon" aria-hidden="true">'+meta[0]+'</span><span class="typeName">'+meta[1]+'</span></button>';
- }).join("");
- host.querySelectorAll("[data-video-type]").forEach(button=>button.addEventListener("click",()=>{
-  select.value=button.dataset.videoType;select.dispatchEvent(new Event("change",{bubbles:true}));syncVideoTypeCards();updateVideoTypeToggleLabel();setVideoTypePicker(false);
+ const match=videoTypeCategories.find(category=>category.entries.some(entry=>entry.type===select.value));
+ if(match)activeVideoCategory=match.id;
+ host.innerHTML='<div class="videoCategoryGrid">'+videoTypeCategories.map(category=>'<button type="button" class="videoCategoryCard'+(category.id===activeVideoCategory?" active":"")+'" data-video-category="'+category.id+'"><span class="categoryIcon">'+category.icon+'</span><b>'+category.label+'</b><small>'+category.description+'</small></button>').join("")+'</div><div class="videoSubChoices hidden" id="videoTypeSubChoices"><div class="videoSubChoicesHead"><b id="videoTypeSubChoicesTitle">Pilih jenis video</b><button type="button" class="ghost" id="videoCategoryBack">Ganti kategori</button></div><div class="videoSubChoiceGrid" id="videoSubChoiceGrid"></div></div>';
+ host.querySelectorAll("[data-video-category]").forEach(button=>button.addEventListener("click",()=>{
+  activeVideoCategory=button.dataset.videoCategory;
+  host.querySelector("#videoTypeSubChoices").classList.remove("hidden");
+  syncVideoTypeCards();renderVideoCategoryChoices();updateVideoTypeToggleLabel();
  }));
- syncVideoTypeCards();
+ $("videoCategoryBack").addEventListener("click",()=>{activeVideoCategory="auto";syncVideoTypeCards();renderVideoCategoryChoices();});
+ renderVideoCategoryChoices();syncVideoTypeCards();
 }
 function syncVideoTypeCards(){
- const select=$("videoType");if(!select)return;
- document.querySelectorAll("#videoTypeCards [data-video-type]").forEach(button=>{
-  const active=button.dataset.videoType===select.value;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));
+ const host=$("videoTypeCards");if(!host)return;
+ host.querySelectorAll("[data-video-category]").forEach(button=>button.classList.toggle("active",button.dataset.videoCategory===activeVideoCategory));
+ const category=videoTypeCategories.find(x=>x.id===activeVideoCategory);
+ const grid=$("videoSubChoiceGrid");
+ if(category&&grid)grid.querySelectorAll("[data-entry-index]").forEach(button=>{
+  const entry=category.entries[Number(button.dataset.entryIndex)];
+  button.classList.toggle("active",entry.type===$("videoType").value&&(!entry.subtype||entry.subtype===$("videoSubType").value));
  });
 }
-
-$("videoType").addEventListener("change",()=>{ $("projectType").value=$("videoType").value==="product_ad"?"product_ad":"story"; updateProjectType(); updateVideoTypeFields(); updateVideoSubType(); });updateVideoTypeFields();updateVideoSubType();
-renderVideoTypeCards();
+$("videoType").addEventListener("change",()=>{
+ $("projectType").value=$("videoType").value==="product_ad"?"product_ad":"story";
+ updateProjectType();updateVideoTypeFields();updateVideoSubType();syncVideoTypeCards();
+});
+updateVideoTypeFields();updateVideoSubType();renderVideoTypeCards();
 $("videoTypeToggle").addEventListener("click",()=>setVideoTypePicker($("videoTypeCards").classList.contains("hidden")));
 updateVideoTypeToggleLabel();
 function updateProjectType(){
