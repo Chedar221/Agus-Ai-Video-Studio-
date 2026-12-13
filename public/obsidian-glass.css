@@ -1,0 +1,95 @@
+/* CHEDAR AI STUDIO — OBSIDIAN GLASS preview theme
+   Presentation-only layer. No application logic, routes, APIs, or data behavior changed. */
+:root{
+  --glass-bg:rgba(19,24,31,.62);
+  --glass-bg-strong:rgba(15,19,25,.82);
+  --glass-border:rgba(224,190,125,.22);
+  --glass-highlight:rgba(255,255,255,.13);
+  --glass-shadow:0 22px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);
+  --glass-gold:#e8c987;
+}
+html{color-scheme:dark}
+body{
+  background-color:#07090d!important;
+  background-image:
+    radial-gradient(ellipse at 12% 4%,rgba(170,126,57,.19),transparent 34%),
+    radial-gradient(ellipse at 88% 18%,rgba(104,116,130,.13),transparent 35%),
+    radial-gradient(ellipse at 52% 100%,rgba(130,91,39,.12),transparent 42%),
+    linear-gradient(145deg,#080a0e,#0b0e13 48%,#080a0e)!important;
+  background-attachment:fixed;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.035),transparent 55%);
+}
+header,.topbar,.top{
+  background:rgba(8,11,15,.72)!important;
+  border-bottom:1px solid rgba(232,201,135,.17)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+  backdrop-filter:blur(24px) saturate(145%);
+  box-shadow:0 10px 34px rgba(0,0,0,.18);
+}
+.panel,.feature,.hero-card,.workflow,.photo-launch,.tool-card,.musicBox,
+.scene,.summary,.promptLibraryCard,.workflow-item,.step,.notice,.disclaimer,
+.login-box,.preview,.upload,.canvas-wrap,.gallery-item{
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(232,201,135,.18)!important;
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(135%);
+  backdrop-filter:blur(20px) saturate(135%);
+}
+.panel,.hero-card,.workflow,.photo-launch,.musicBox{border-radius:20px!important}
+.feature,.tool-card,.scene,.summary,.promptLibraryCard,.workflow-item,.step,.gallery-item{border-radius:15px!important}
+.hero-card,.photo-launch,.workflow{position:relative;overflow:hidden}
+.hero-card:after,.photo-launch:after,.workflow:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(120deg,rgba(255,255,255,.075),transparent 28%,transparent 70%,rgba(232,201,135,.045));
+}
+.feature:hover,.tool-card.active:hover,.promptLibraryCard:hover{
+  border-color:rgba(240,212,155,.48)!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 24px rgba(217,179,109,.09),inset 0 1px 0 rgba(255,255,255,.12);
+}
+input,select,textarea,.prompt{
+  background:rgba(5,8,12,.58)!important;
+  border-color:rgba(224,190,125,.2)!important;
+  color:#f5f0e5!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#d9b36d!important;
+  box-shadow:0 0 0 3px rgba(217,179,109,.16),0 0 18px rgba(217,179,109,.08)!important;
+}
+button,.primary,.gold,.btn.primary,.top-action{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+button:not(:disabled):active,.primary:active,.gold:active,.btn.primary:active{transform:translateY(1px) scale(.985)}
+.secondary,.ghost,.tab,.btn:not(.primary),.back{
+  background:rgba(255,255,255,.055)!important;
+  border-color:rgba(232,201,135,.22)!important;
+  color:#eee6d5!important;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.tab.active,.primary,.gold,.btn.primary,.top-action{
+  background:linear-gradient(135deg,#f2dba9,#c4934d)!important;
+  color:#1a140b!important;
+  border:1px solid rgba(255,229,177,.7)!important;
+  box-shadow:0 8px 26px rgba(196,147,77,.18),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.eyebrow,.tool-open,.section-label{color:#e8c987!important}
+.pill,.preview-tag,.live,.tool-status{
+  background:rgba(232,201,135,.07)!important;
+  border-color:rgba(232,201,135,.3)!important;
+  color:#efd9aa!important;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.mark,.brand img,.logo{box-shadow:0 0 0 1px rgba(232,201,135,.22),0 8px 28px rgba(217,179,109,.13)}
+.tool-card.active{background-color:rgba(18,22,28,.68)!important}
+.empty{border-color:rgba(232,201,135,.2)!important;background:rgba(255,255,255,.025)!important;border-radius:15px}
+.status.ok{color:#8ed8b3!important}
+footer{color:rgba(215,220,227,.58)!important}
+@media(max-width:600px){
+  .panel,.hero-card,.workflow,.photo-launch,.musicBox{border-radius:16px!important}
+  header,.topbar,.top{background:rgba(8,11,15,.84)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
