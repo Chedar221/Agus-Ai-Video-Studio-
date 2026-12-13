@@ -605,6 +605,23 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 .videoTypeCard.active{background:linear-gradient(135deg,rgba(155,145,255,.32),rgba(101,194,225,.16))!important;border-color:rgba(189,183,255,.82)!important;box-shadow:0 0 0 1px rgba(174,166,255,.3),0 10px 28px rgba(98,103,210,.22),inset 0 1px 0 rgba(255,255,255,.2)!important}
 .videoTypeCard.active .typeIcon{background:linear-gradient(135deg,#b6aaff,#82d9ef)!important;color:#111426!important;border-color:transparent!important}
 body.videoTypePopupOpen{overflow:hidden}
+
+.videoTypeCards .videoCategoryCard{position:relative;min-height:116px!important;padding:15px!important;padding-right:34px!important}
+.videoTypeCards .categoryDescription{font-size:10px;color:#b9bfd5;line-height:1.35}
+.videoTypeCards .categoryArrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:27px;color:#c5baff}
+.videoTypeSubHead{margin:0 0 16px;padding-bottom:13px;border-bottom:1px solid rgba(178,185,255,.2)}
+.videoTypeSubHead .videoTypeSubTitle{margin-top:13px;color:#f1efff;font-size:17px;font-weight:900}
+.videoTypeSubHead p{margin:4px 0 0;color:#b9bfd5;font-size:11px}
+.videoTypeBack{padding:8px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(181,190,255,.3);border-radius:10px;color:#e6e2ff;font-size:10px}
+.videoTypeSubGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.videoTypeSubcategoryCard{min-height:90px!important}
+@media(max-width:600px){
+ .videoTypeCards .videoCategoryCard{min-height:102px!important;padding:11px!important;padding-right:28px!important}
+ .videoTypeCards .categoryDescription{font-size:9px}
+ .videoTypeSubGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .videoTypeSubHead .videoTypeSubTitle{font-size:15px}
+}
+
 @media(max-width:600px){
  .videoTypeCards:not(.hidden){width:calc(100vw - 18px)!important;max-height:86dvh!important;padding:15px!important;border-radius:19px!important}
  .videoTypeCards:not(.hidden):before{font-size:12px;margin-bottom:13px;padding-bottom:10px}
@@ -1011,7 +1028,7 @@ function setVideoTypePicker(open){
  const host=$("videoTypeCards"),toggle=$("videoTypeToggle"),backdrop=$("videoTypeBackdrop");if(!host||!toggle)return;
  host.classList.toggle("hidden",!open);if(backdrop)backdrop.classList.toggle("hidden",!open);
  toggle.setAttribute("aria-expanded",String(open));
- if(open){document.body.classList.add("videoTypePopupOpen");const first=host.querySelector("button");if(first)setTimeout(()=>first.focus(),30);}
+ if(open){document.body.classList.add("videoTypePopupOpen");renderVideoTypeCards();const first=host.querySelector("button");if(first)setTimeout(()=>first.focus(),30);}
  else{document.body.classList.remove("videoTypePopupOpen");toggle.focus({preventScroll:true});}
 }
 
@@ -1048,43 +1065,45 @@ function renderVideoCategoryChoices(){
 }
 function renderVideoTypeCards(){
  const select=$("videoType"),host=$("videoTypeCards");if(!select||!host)return;
- const groups=[
-  {label:"OTOMATIS",icon:"✨",entries:[{type:"auto"}]},
-  {label:"ASMR",icon:"🎧",entries:videoSubTypeOptions.asmr.map(subtype=>({type:"asmr",subtype}))},
-  {label:"UGC",icon:"📱",entries:videoSubTypeOptions.ugc.map(subtype=>({type:"ugc",subtype}))},
-  {label:"AFFILIATE",icon:"🛒",entries:videoSubTypeOptions.affiliate.map(subtype=>({type:"affiliate",subtype}))},
-  {label:"IKLAN & BISNIS",icon:"🏢",entries:["product_ad","food_culinary","company_profile","cinema_ad","real_estate"].map(type=>({type}))},
-  {label:"FILM & CERITA",icon:"🎬",entries:["game_trailer","superhero","kingdom","mythology","scifi","horror","timetravel","action","family_drama","storytelling","documentary","movie_universe"].map(type=>({type}))},
-  {label:"KONTEN KREATOR",icon:"🎙️",entries:["tutorial","silent_popup","lipsync","podcast","music_video","transformation","explainer","news_commentary","fashion_model"].map(type=>({type}))},
-  {label:"TRAVEL & TOURISM",icon:"🌴",entries:["travel_tourism"].map(type=>({type}))},
-  {label:"ANIMASI & MOTION",icon:"🧸",entries:["chibi_3d","motion_control"].map(type=>({type}))}
- ];
- host.innerHTML=groups.map(group=>{
-  const cards=group.entries.map(entry=>{
-   const meta=videoTypeIcons[entry.type]||["🎞️",entry.type];
-   const label=entry.subtype||meta[1];
-   const icon=entry.subtype?getVideoSubTypeIcon(entry.subtype,entry.type):meta[0];
-   const active=select.value===entry.type&&(!entry.subtype||$("videoSubType").value===entry.subtype);
-   return '<button type="button" class="videoTypeCard'+(active?" active":"")+'" data-video-type="'+entry.type+'"'+(entry.subtype?' data-video-subtype="'+escapeVideoSubTypeText(entry.subtype)+'"':'')+' aria-pressed="'+String(active)+'"><span class="typeIcon" aria-hidden="true">'+icon+'</span><span class="typeName">'+escapeVideoSubTypeText(label)+'</span></button>';
+ const renderCategories=()=>{
+  host.innerHTML=videoTypeCategories.map(category=>{
+   const count=category.entries.length;
+   return '<button type="button" class="videoTypeCard videoCategoryCard" data-category-id="'+category.id+'"><span class="typeIcon" aria-hidden="true">'+category.icon+'</span><span class="typeName">'+escapeVideoSubTypeText(category.label)+'</span><span class="categoryDescription">'+escapeVideoSubTypeText(category.description)+' · '+count+' pilihan</span><span class="categoryArrow" aria-hidden="true">›</span></button>';
   }).join("");
-  return '<section class="videoTypeGroup"><h4 class="videoTypeGroupTitle"><span>'+group.icon+'</span>'+group.label+'</h4><div class="videoTypeGroupGrid">'+cards+'</div></section>';
- }).join("");
- host.querySelectorAll("[data-video-type]").forEach(button=>button.addEventListener("click",()=>{
-  select.value=button.dataset.videoType;
-  select.dispatchEvent(new Event("change",{bubbles:true}));
-  const subtype=button.dataset.videoSubtype||"";
-  if(subtype){
-   $("videoSubType").value=subtype;
-   if(button.dataset.videoType==="asmr")$("asmrSubtype").value=subtype;
-   if(button.dataset.videoType==="ugc"){
-    const v=subtype.toLowerCase();
-    const mapped=/unboxing/.test(v)?"UGC Unboxing":/review|first impression/.test(v)?"UGC Product Review":/testimoni/.test(v)?"UGC Testimoni":/storytelling/.test(v)?"UGC Storytelling":/daily vlog|grwm/.test(v)?"UGC Vlog":/soft selling/.test(v)?"UGC Soft Selling":/hard selling|affiliate/.test(v)?"UGC Hard Selling":/before.*after/.test(v)?"UGC Before & After":"";
-    if(mapped)$("ugcFormat").value=mapped;
+  host.querySelectorAll("[data-category-id]").forEach(button=>button.addEventListener("click",()=>{
+   activeVideoCategory=button.dataset.categoryId;
+   renderSubcategories(activeVideoCategory);
+  }));
+ };
+ const renderSubcategories=(categoryId)=>{
+  const category=videoTypeCategories.find(item=>item.id===categoryId);if(!category)return;
+  const cards=category.entries.map((entry,index)=>{
+   const meta=videoTypeIcons[entry.type]||["🎞️",entry.label||entry.type];
+   const label=entry.label||meta[1];
+   const icon=entry.subtype?getVideoSubTypeIcon(label,entry.type):meta[0];
+   const active=select.value===entry.type&&(!entry.subtype||$("videoSubType").value===entry.subtype);
+   return '<button type="button" class="videoTypeCard videoSubcategoryCard'+(active?" active":"")+'" data-entry-index="'+index+'" aria-pressed="'+String(active)+'"><span class="typeIcon" aria-hidden="true">'+icon+'</span><span class="typeName">'+escapeVideoSubTypeText(label)+'</span></button>';
+  }).join("");
+  host.innerHTML='<div class="videoTypeSubHead"><button type="button" class="videoTypeBack" id="videoTypeBack">← KEMBALI</button><div class="videoTypeSubTitle">'+category.icon+' '+escapeVideoSubTypeText(category.label)+'</div><p>Pilih salah satu subkategori video.</p></div><div class="videoTypeSubGrid">'+cards+'</div>';
+  $("videoTypeBack").addEventListener("click",renderCategories);
+  host.querySelectorAll("[data-entry-index]").forEach(button=>button.addEventListener("click",()=>{
+   const entry=category.entries[Number(button.dataset.entryIndex)];
+   select.value=entry.type;
+   select.dispatchEvent(new Event("change",{bubbles:true}));
+   if(entry.subtype){
+    $("videoSubType").value=entry.subtype;
+    if(entry.type==="asmr")$("asmrSubtype").value=entry.subtype;
+    if(entry.type==="ugc"){
+     const v=entry.subtype.toLowerCase();
+     const mapped=/unboxing/.test(v)?"UGC Unboxing":/review|first impression/.test(v)?"UGC Product Review":/testimoni/.test(v)?"UGC Testimoni":/storytelling/.test(v)?"UGC Storytelling":/daily vlog|grwm/.test(v)?"UGC Vlog":/soft selling/.test(v)?"UGC Soft Selling":/hard selling|affiliate/.test(v)?"UGC Hard Selling":/before.*after/.test(v)?"UGC Before & After":"";
+     if(mapped)$("ugcFormat").value=mapped;
+    }
    }
-  }
-  syncVideoTypeCards();updateVideoTypeToggleLabel();setVideoTypePicker(false);
- }));
- syncVideoTypeCards();
+   selectedVideoEntryLabel=entry.label||videoTypeIcons[entry.type]?.[1]||entry.type;
+   updateVideoTypeToggleLabel();syncVideoTypeCards();setVideoTypePicker(false);
+  }));
+ };
+ renderCategories();
 }
 function syncVideoTypeCards(){
  const select=$("videoType");if(!select)return;
