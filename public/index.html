@@ -699,6 +699,16 @@ body.videoTypePopupOpen{overflow:hidden}
  .videoTypeCards.is-category-list .categoryArrow{right:8px;font-size:17px}
  .videoTypeSubGrid{gap:7px!important}
 }
+/* Modal polish: the category cards exist only inside the opened picker */
+.videoTypeBackdrop:not(.hidden){display:block!important;opacity:1}
+.videoTypeCards.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.videoTypeCards:not(.hidden){visibility:visible!important;pointer-events:auto!important;animation:videoTypeModalIn .18s ease-out both}
+@keyframes videoTypeModalIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.videoTypeCards.is-category-list:before{position:sticky;top:0;z-index:2;padding-top:3px;background:linear-gradient(180deg,rgba(18,25,41,.98),rgba(18,25,41,.88));}
+body.videoTypePopupOpen{overflow:hidden!important;touch-action:none}
+.videoTypeCards:not(.hidden) .videoTypeCard{cursor:pointer}
+.videoTypeCards:not(.hidden) .videoTypeBack{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.videoTypeCards:not(.hidden){animation:none}}
 </style>
 </head>
 <body>
@@ -1095,6 +1105,8 @@ let selectedVideoEntryLabel="Otomatis berdasarkan ide";
 function setVideoTypePicker(open){
  const host=$("videoTypeCards"),toggle=$("videoTypeToggle"),backdrop=$("videoTypeBackdrop");if(!host||!toggle)return;
  host.classList.toggle("hidden",!open);if(backdrop)backdrop.classList.toggle("hidden",!open);
+ host.setAttribute("aria-hidden",String(!open));
+ if(backdrop)backdrop.setAttribute("aria-hidden",String(!open));
  toggle.setAttribute("aria-expanded",String(open));
  if(open){document.body.classList.add("videoTypePopupOpen");renderVideoTypeCards();const first=host.querySelector("button");if(first)setTimeout(()=>first.focus(),30);}
  else{document.body.classList.remove("videoTypePopupOpen");toggle.focus({preventScroll:true});}
