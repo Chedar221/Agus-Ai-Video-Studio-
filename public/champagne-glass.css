@@ -1,0 +1,87 @@
+/* CHEDAR AI STUDIO — Champagne Glass visual-only preview */
+:root{
+ --bg:#100e0c!important;--panel:#211b16!important;--panel2:#2b2119!important;
+ --line:#66513a!important;--gold:#d6ad72!important;--gold2:#f5dfb8!important;
+ --ink:#fff8ed!important;--muted:#c2b3a0!important;
+ --champagne:#ead0a3;--champagne-deep:#a77b45;
+ --glass:rgba(48,37,27,.58);--glass-line:rgba(236,207,161,.25);
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 12% 0%,rgba(178,133,76,.25),transparent 38%),
+ radial-gradient(ellipse at 90% 20%,rgba(224,194,145,.12),transparent 34%),
+ linear-gradient(145deg,#100d0a,#1b1510 52%,#0e0d0c)!important;
+ color:var(--ink)!important;
+}
+header,.topbar,.top{
+ background:rgba(18,14,11,.72)!important;
+ border-color:var(--glass-line)!important;
+ backdrop-filter:blur(24px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(145%)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.2);
+}
+main{position:relative}
+.panel,.hero-card,.feature,.workflow,.workflow-item,.tool-card,.photo-launch,
+.scene,.summary,.musicBox,.promptLibraryCard,.gallery-item,.feature-grid .feature,
+.login-box,.canvas-wrap,.upload,.empty{
+ background:linear-gradient(145deg,rgba(70,53,37,.66),rgba(28,23,19,.68))!important;
+ border:1px solid var(--glass-line)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,244,222,.08)!important;
+ backdrop-filter:blur(18px) saturate(130%);
+ -webkit-backdrop-filter:blur(18px) saturate(130%);
+}
+.hero{
+ border-color:rgba(226,190,132,.42)!important;
+ background-color:#17110d!important;
+ box-shadow:0 26px 75px rgba(0,0,0,.4)!important;
+}
+.hero h1,.hero h2,.hero h3,.section-head h2,.tool-hub-head h2{color:#fff5e6!important}
+.eyebrow,.hero-tagline,.section-label{color:#e6c28d!important}
+a{transition:color .2s ease}
+a:hover{color:#f5dfb8}
+button,.btn,.primary,.secondary,.gold,.ghost,.tab,.top-action,.back{
+ border-radius:12px!important;
+ transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease!important;
+}
+button:hover,.btn:hover,.primary:hover,.secondary:hover,.gold:hover,.ghost:hover,.tab:hover{
+ transform:translateY(-2px);
+}
+.primary,.btn.primary,.gold,.top-action{
+ color:#24190e!important;
+ background:linear-gradient(135deg,#f5e0b8,#d6ad72 58%,#b8874c)!important;
+ border:1px solid rgba(255,235,197,.55)!important;
+ box-shadow:0 9px 26px rgba(177,126,62,.22),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+.secondary,.ghost,.tab,.btn{
+ color:#f4e5cb!important;
+ background:rgba(255,239,211,.07)!important;
+ border:1px solid rgba(231,202,159,.24)!important;
+}
+.tab.active{color:#24190e!important;background:linear-gradient(135deg,#f5e0b8,#d6ad72)!important}
+input,select,textarea,.prompt{
+ color:#fff6e9!important;
+ background:rgba(13,11,9,.64)!important;
+ border-color:rgba(224,193,148,.28)!important;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#dfbd88!important;box-shadow:0 0 0 3px rgba(223,189,136,.16)!important;
+}
+label,.panel h3,.tool-card h3,.feature h3{color:#f8e9d1!important}
+p,.hint,.muted,.feature p,.tool-card p{color:#c7b8a5!important}
+.mark,.logo,.brand img{border-color:#d9b67e!important;box-shadow:0 0 0 3px rgba(217,182,126,.12),0 8px 28px rgba(0,0,0,.32)!important}
+.tool-card.active:hover,.feature:hover{
+ border-color:#e3c18d!important;box-shadow:0 22px 52px rgba(0,0,0,.35),0 0 28px rgba(215,177,119,.12)!important;
+}
+.notice,.disclaimer{
+ background:rgba(112,79,39,.22)!important;
+ border-color:rgba(225,190,133,.34)!important;color:#f0d9b4!important;
+}
+.status.ok{color:#9ed7b8!important}.status.err{color:#ffaaaa!important}
+footer{border-color:rgba(236,207,161,.16)!important;color:#a99a87!important}
+@media(max-width:600px){
+ .panel,.hero-card,.tool-card,.feature,.photo-launch{border-radius:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
