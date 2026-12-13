@@ -852,6 +852,42 @@ body.videoTypePopupOpen{overflow:hidden!important;touch-action:none}
 }
 .videoTypeCards.is-subcategory-list .videoTypeSubGrid::-webkit-scrollbar{width:5px}
 .videoTypeCards.is-subcategory-list .videoTypeSubGrid::-webkit-scrollbar-thumb{background:rgba(217,184,120,.65);border-radius:8px}
+
+/* Fix: scroll the popup itself so every subcategory remains reachable on mobile */
+.videoTypeCards:not(.hidden){
+  box-sizing:border-box!important;
+}
+.videoTypeCards.is-subcategory-list{
+  display:block!important;
+  height:calc(100dvh - 16px)!important;
+  max-height:calc(100dvh - 16px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding-bottom:24px!important;
+}
+.videoTypeCards.is-subcategory-list .videoTypeSubHead{
+  position:sticky!important;
+  top:0!important;
+  z-index:3!important;
+}
+.videoTypeCards.is-subcategory-list .videoTypeSubGrid{
+  display:grid!important;
+  flex:none!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow:visible!important;
+  padding-bottom:12px!important;
+}
+@media(max-width:600px){
+  .videoTypeCards.is-subcategory-list{
+    height:calc(100dvh - 12px)!important;
+    max-height:calc(100dvh - 12px)!important;
+    padding-bottom:24px!important;
+  }
+}
 </style>
 <script>
 (()=>{const placeVoiceControls=()=>{const panel=document.getElementById("voiceControlPanel");const quick=document.getElementById("quickStudio");const duration=quick?.querySelector(".quickDurationField");if(panel&&quick&&duration&&panel.parentElement!==quick){quick.insertBefore(panel,duration);}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",placeVoiceControls,{once:true});else placeVoiceControls();})();
