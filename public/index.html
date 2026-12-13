@@ -663,6 +663,42 @@ body.videoTypePopupOpen{overflow:hidden}
  .videoTypeCard .typeName{font-size:10px!important}
 }
 
+
+/* Preview refinement: two-column picker, sized to the available screen */
+.videoTypeCards:not(.hidden){
+  top:8px!important;left:50%!important;transform:translateX(-50%)!important;
+  width:calc(100vw - 16px)!important;height:calc(100dvh - 16px)!important;
+  max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;
+  padding:clamp(12px,2.5vw,22px)!important;border-radius:18px!important;
+}
+.videoTypeCards.is-category-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-content:start;gap:9px!important;
+}
+.videoTypeCards.is-category-list:before{grid-column:1/-1;margin-bottom:5px!important}
+.videoTypeCards.is-category-list .videoCategoryCard{
+  width:100%;min-width:0;min-height:clamp(68px,10vh,88px)!important;
+  padding:10px 28px 10px 11px!important;gap:6px!important;
+}
+.videoTypeCards.is-category-list .videoCategoryCard .typeIcon,
+.videoTypeSubGrid .videoSubcategoryCard .typeIcon{width:26px;height:26px;font-size:15px}
+.videoTypeCards.is-category-list .videoCategoryCard .typeName,
+.videoTypeSubGrid .videoSubcategoryCard .typeName{font-size:10px!important}
+.videoTypeCards.is-category-list .categoryDescription{font-size:8px;line-height:1.25}
+.videoTypeCards.is-subcategory-list{display:block!important}
+.videoTypeSubGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.videoTypeSubGrid .videoSubcategoryCard{min-height:68px!important;padding:9px 10px!important}
+.videoTypeSubHead{margin-bottom:10px;padding-bottom:9px}
+.videoTypeSubHead .videoTypeSubTitle{font-size:14px}
+.videoTypeSubHead p{font-size:9px}
+@media(max-width:600px){
+ .videoTypeCards:not(.hidden){width:calc(100vw - 12px)!important;height:calc(100dvh - 12px)!important;max-height:calc(100dvh - 12px)!important;padding:12px!important;border-radius:16px!important}
+ .videoTypeCards.is-category-list{gap:7px!important}
+ .videoTypeCards.is-category-list .videoCategoryCard{min-height:74px!important;padding:8px 24px 8px 9px!important}
+ .videoTypeCards.is-category-list .categoryDescription{font-size:7.5px}
+ .videoTypeCards.is-category-list .categoryArrow{right:8px;font-size:17px}
+ .videoTypeSubGrid{gap:7px!important}
+}
 </style>
 </head>
 <body>
@@ -1098,6 +1134,7 @@ function renderVideoCategoryChoices(){
 function renderVideoTypeCards(){
  const select=$("videoType"),host=$("videoTypeCards");if(!select||!host)return;
  const renderCategories=()=>{
+  host.classList.add("is-category-list");host.classList.remove("is-subcategory-list");
   host.innerHTML=videoTypeCategories.map(category=>{
    const count=category.entries.length;
    return '<button type="button" class="videoTypeCard videoCategoryCard" data-category-id="'+category.id+'"><span class="typeIcon" aria-hidden="true">'+category.icon+'</span><span class="typeName">'+escapeVideoSubTypeText(category.label)+'</span><span class="categoryDescription">'+escapeVideoSubTypeText(category.description)+' · '+count+' pilihan</span><span class="categoryArrow" aria-hidden="true">›</span></button>';
@@ -1109,6 +1146,7 @@ function renderVideoTypeCards(){
  };
  const renderSubcategories=(categoryId)=>{
   const category=videoTypeCategories.find(item=>item.id===categoryId);if(!category)return;
+  host.classList.remove("is-category-list");host.classList.add("is-subcategory-list");
   const cards=category.entries.map((entry,index)=>{
    const meta=videoTypeIcons[entry.type]||["🎞️",entry.label||entry.type];
    const label=entry.label||meta[1];
