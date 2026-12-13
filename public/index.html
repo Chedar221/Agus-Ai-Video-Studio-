@@ -594,6 +594,31 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
     padding-bottom:28px!important;
   }
 }
+
+/* Render the picker at document level to guarantee reliable mobile touch scrolling */
+#videoTypeBackdrop{position:fixed!important;inset:0!important;z-index:100000!important}
+#videoTypeCards:not(.hidden){
+ position:fixed!important;z-index:100001!important;
+ top:max(8px,env(safe-area-inset-top))!important;
+ left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;
+ width:min(920px,calc(100vw - 16px))!important;
+ height:calc(100dvh - 16px)!important;
+ max-height:calc(100dvh - 16px)!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+ touch-action:pan-y!important;
+ -webkit-overflow-scrolling:touch!important;
+ overscroll-behavior:contain!important;
+ pointer-events:auto!important;
+}
+#videoTypeCards.is-subcategory-list{display:block!important}
+#videoTypeCards.is-subcategory-list .videoTypeSubGrid{
+ display:grid!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;touch-action:pan-y!important;
+}
+@media(max-width:600px){
+ #videoTypeCards:not(.hidden){width:calc(100vw - 12px)!important;height:calc(100dvh - 12px)!important;max-height:calc(100dvh - 12px)!important;padding:12px 12px 30px!important}
+}
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 \n\n
@@ -1211,6 +1236,8 @@ let activeVideoCategory="auto";
 let selectedVideoEntryLabel="Otomatis berdasarkan ide";
 function setVideoTypePicker(open){
  const host=$("videoTypeCards"),toggle=$("videoTypeToggle"),backdrop=$("videoTypeBackdrop");if(!host||!toggle)return;
+ // Detach the modal from quickStudio and its stacking/overflow context. Keep the same nodes so handlers and state survive.
+ if(host.parentElement!==document.body){if(backdrop)document.body.appendChild(backdrop);document.body.appendChild(host);}
  host.classList.toggle("hidden",!open);if(backdrop)backdrop.classList.toggle("hidden",!open);
  host.setAttribute("aria-hidden",String(!open));
  if(backdrop)backdrop.setAttribute("aria-hidden",String(!open));
