@@ -589,6 +589,9 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 <style>
 
 /* CHEDAR glass category picker — modal popup */
+/* Keep every category card hidden until the Jenis Video trigger is pressed. */
+.videoTypeCards.hidden{display:none!important}
+.videoTypeBackdrop.hidden{display:none!important}
 .videoTypeBackdrop{position:fixed;inset:0;z-index:1000;background:rgba(4,7,15,.72);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px)}
 .videoTypeCards:not(.hidden){position:fixed!important;z-index:1001!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(920px,calc(100vw - 30px))!important;max-height:min(84dvh,780px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:22px!important;margin:0!important;border:1px solid rgba(190,190,255,.28)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(29,34,57,.88),rgba(12,17,31,.91))!important;box-shadow:0 30px 100px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16),0 0 42px rgba(142,133,255,.12)!important;-webkit-backdrop-filter:blur(30px) saturate(165%)!important;backdrop-filter:blur(30px) saturate(165%)!important}
 .videoTypeCards:not(.hidden):before{content:"PILIH JENIS VIDEO";display:block;margin:0 0 17px;padding:0 0 13px;border-bottom:1px solid rgba(178,185,255,.2);color:#f2efff;font-size:14px;font-weight:900;letter-spacing:.12em}
