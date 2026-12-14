@@ -15,6 +15,7 @@ html.admin-locked #productionSettings,html.admin-locked #promptLibrary,html.admi
 .adminDialog h2{font-size:19px;color:#f0d9a6;margin:0 0 5px}.adminDialog p{font-size:12px;color:#aebdce;margin:0 0 15px}
 .adminDialog label{display:block;font-size:11px;color:#e2d0a8;margin:10px 0 5px}.adminDialog input{width:100%;font-size:16px;background:#091321;border:1px solid #40516a;color:#fff;border-radius:10px;padding:12px}
 .adminDialog .adminActions{display:flex;gap:8px;margin-top:15px}.adminDialog button{flex:1;min-height:43px}#adminLoginStatus{font-size:12px;min-height:18px;margin-top:9px;color:#ffaaaa}#adminLoginStatus.ok{color:#75d5a9}`;
+style.textContent += "\n#chedarAutoProductionPackage,#chedarMovieDirector{display:none!important}";
 document.head.appendChild(style);document.documentElement.classList.add("admin-locked");
 const overlay=document.createElement("div");overlay.className="adminOverlay";overlay.innerHTML=`
 <section class="adminDialog" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle"><h2 id="adminLoginTitle">LOGIN ADMIN</h2><p>Masuk untuk membuka fitur studio lanjutan dan pengaturan teknis.</p>
