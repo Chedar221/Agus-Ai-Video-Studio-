@@ -1,0 +1,80 @@
+/* CHEDAR AI STUDIO — VISION GLASS preview
+   Visual-only layer on an isolated preview branch. No app logic/data/API changes. */
+:root{
+ --vg-ink:#090b12;--vg-panel:rgba(22,27,43,.58);--vg-line:rgba(174,190,255,.18);
+ --vg-violet:#a89bff;--vg-cyan:#82d9ef;--vg-text:#f1f2ff;
+ --vg-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.09)
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{
+ color:var(--vg-text)!important;background:#080a12!important;
+ background-image:
+ radial-gradient(ellipse at 10% 8%,rgba(117,91,255,.25),transparent 34%),
+ radial-gradient(ellipse at 88% 16%,rgba(53,190,221,.19),transparent 33%),
+ radial-gradient(ellipse at 50% 95%,rgba(111,83,197,.16),transparent 42%),
+ linear-gradient(145deg,#080a12 0%,#101323 48%,#090c15 100%)!important;
+ background-attachment:fixed!important
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.38;
+ background-image:linear-gradient(rgba(180,190,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(180,190,255,.035) 1px,transparent 1px);
+ background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header,.topbar,.top{
+ background:rgba(10,13,24,.68)!important;border-bottom:1px solid rgba(167,174,255,.18)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(155%);backdrop-filter:blur(26px) saturate(155%);
+ box-shadow:0 12px 38px rgba(0,0,0,.22)
+}
+.panel,.feature,.hero-card,.workflow,.photo-launch,.tool-card,.musicBox,.scene,.summary,
+.promptLibraryCard,.workflow-item,.step,.notice,.disclaimer,.login-box,.preview,.upload,
+.canvas-wrap,.gallery-item{
+ background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025))!important;
+ border:1px solid var(--vg-line)!important;box-shadow:var(--vg-shadow);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)
+}
+.panel,.hero-card,.workflow,.photo-launch,.musicBox{border-radius:22px!important}
+.feature,.tool-card,.scene,.summary,.promptLibraryCard,.workflow-item,.step,.gallery-item{border-radius:17px!important}
+.hero-card,.photo-launch,.workflow,.canvas-wrap{position:relative;overflow:hidden}
+.hero-card:before,.photo-launch:before,.workflow:before,.canvas-wrap:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(118deg,rgba(255,255,255,.11),transparent 25%,transparent 68%,rgba(130,217,239,.07))
+}
+.feature:hover,.tool-card:hover,.promptLibraryCard:hover,.gallery-item:hover{
+ transform:translateY(-3px);border-color:rgba(160,190,255,.42)!important;
+ box-shadow:0 26px 58px rgba(0,0,0,.43),0 0 28px rgba(130,135,255,.12),inset 0 1px 0 rgba(255,255,255,.13)
+}
+.feature,.tool-card,.promptLibraryCard,.gallery-item{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+input,select,textarea,.prompt{
+ color:#f3f4ff!important;background:rgba(7,10,19,.62)!important;
+ border:1px solid rgba(169,180,255,.2)!important;border-radius:12px!important
+}
+input:focus,select:focus,textarea:focus{
+ border-color:rgba(130,217,239,.7)!important;
+ box-shadow:0 0 0 3px rgba(130,217,239,.12),0 0 24px rgba(130,145,255,.12)!important
+}
+button,.primary,.gold,.btn,.top-action{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+button:not(:disabled):active,.primary:active,.gold:active,.btn:active{transform:scale(.985)}
+.secondary,.ghost,.tab,.btn:not(.primary),.back{
+ color:#e9eaff!important;background:rgba(255,255,255,.055)!important;
+ border:1px solid rgba(174,190,255,.2)!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+.tab.active,.primary,.gold,.btn.primary,.top-action{
+ color:#101426!important;background:linear-gradient(120deg,#b7aaff,#83d9ec)!important;
+ border:1px solid rgba(218,229,255,.72)!important;
+ box-shadow:0 9px 30px rgba(113,132,255,.22),inset 0 1px 0 rgba(255,255,255,.52)
+}
+.eyebrow,.tool-open,.section-label{color:#aeb9ff!important}
+.pill,.preview-tag,.live,.tool-status{
+ color:#c4eaff!important;background:rgba(111,159,255,.09)!important;
+ border:1px solid rgba(130,190,255,.25)!important;border-radius:999px!important
+}
+.mark,.brand img,.logo{box-shadow:0 0 0 1px rgba(174,190,255,.3),0 0 30px rgba(133,130,255,.2)}
+.tool-card.active{background:rgba(38,43,70,.72)!important;border-color:rgba(161,157,255,.4)!important}
+.empty{background:rgba(255,255,255,.025)!important;border:1px dashed rgba(174,190,255,.25)!important;border-radius:17px}
+.status.ok{color:#8ce2c4!important}
+footer{color:rgba(214,220,245,.58)!important}
+@media(max-width:600px){
+ body{background-attachment:scroll!important}
+ .panel,.hero-card,.workflow,.photo-launch,.musicBox{border-radius:17px!important}
+ header,.topbar,.top{background:rgba(10,13,24,.86)!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
