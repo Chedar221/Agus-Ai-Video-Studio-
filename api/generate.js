@@ -88,7 +88,7 @@ export default async function handler(req, res) {
     imageParts.push({ inline_data: { mime_type: match[1], data: match[2] } });
   }
   const sceneCount = Math.max(1, Math.min(12, Number.parseInt(clean.scenes || "1", 10) || 1));
-  const duration = Math.max(5, Math.min(15, Number.parseInt(clean.duration || "10", 10) || 10));
+  const duration = Math.max(8, Math.min(120, Number.parseInt(clean.duration || "10", 10) || 10));
   const totalDuration = sceneCount * duration;
   const formatTime = (seconds) => String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
   const model = ({openai:process.env.OPENAI_MODEL||"gpt-4.1-mini",gemini:process.env.GEMINI_MODEL||"gemini-3.8-flash",groq:process.env.GROQ_MODEL||"qwen/qwen3.8-27b",openrouter:process.env.OPENROUTER_MODEL||"openrouter/free"})[requestedEngine].trim();
@@ -268,6 +268,7 @@ WAJIB:
     let project;
     try { project = JSON.parse(output.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "")); } catch { const first = output.indexOf("{"); const last = output.lastIndexOf("}"); if (first >= 0 && last > first) { try { project = JSON.parse(output.slice(first, last + 1)); } catch { return send(res, 502, { error: "Hasil AI terpotong atau format JSON tidak lengkap. Coba ulangi; sistem sudah menyiapkan format yang lebih ringkas." }); } } else return send(res, 502, { error: "AI tidak mengembalikan paket JSON yang valid. Coba ulangi." }); }
     if (!Array.isArray(project.scenes) || project.scenes.length !== sceneCount) return send(res, 502, { error: "Jumlah adegan hasil AI tidak sesuai. Silakan generate ulang." });
+    if (sceneCount * duration > 1440) return send(res, 400, { error: "Total durasi proyek maksimal 24 menit. Kurangi jumlah atau durasi adegan." });
     project.sceneCount = sceneCount;
     project.duration = `${totalDuration} detik`;
     const proLock = [
