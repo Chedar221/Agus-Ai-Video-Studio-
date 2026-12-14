@@ -623,6 +623,23 @@ button .btnIcon{display:inline-flex;align-items:center;justify-content:center;fl
 
 /* Hide the Tema Video control while preserving its underlying field for existing generation logic */
 .quickThemeField{display:none!important}
+
+/* PREVIEW: collapsible left sidebar navigation */
+.featureNav{position:fixed!important;left:0;top:78px!important;bottom:0;width:258px;z-index:40!important;overflow-y:auto;background:linear-gradient(180deg,#111b2b,#090f19)!important;border-right:1px solid #c6a66555!important;border-bottom:0!important;box-shadow:12px 0 34px #0005!important;padding:16px 12px!important;transform:translateX(0);transition:transform .22s ease}
+.featureNavInner{display:block!important;max-width:none!important;padding:0!important}
+.featureNavLinks{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;overflow:visible!important;padding:0!important}
+.featureNavLinks>.featureLink,.featureNavLinks>.generatorChooser{width:100%!important;height:auto!important;min-height:45px!important;max-height:none!important;justify-content:flex-start!important;padding:12px 14px!important;border-radius:11px!important;font-size:11px!important;text-align:left!important;white-space:normal!important}
+.featureNavLinks>.featureLink.active{background:linear-gradient(135deg,#f0dba9,#c49a58)!important;color:#17202c!important;border-color:#e6cc96!important}
+main{margin-left:278px!important;max-width:calc(100% - 298px)!important}
+#sidebarToggle{display:inline-flex!important;border-color:#d9b878!important;color:#f0d9a6!important}
+body.sidebar-collapsed .featureNav{transform:translateX(-105%)}
+body.sidebar-collapsed main{margin-left:auto!important;max-width:820px!important}
+@media(max-width:700px){
+ .featureNav{top:60px!important;width:min(290px,82vw);transform:translateX(-105%);box-shadow:18px 0 42px #0009!important}
+ body.sidebar-open .featureNav{transform:translateX(0)}
+ body.sidebar-collapsed .featureNav{transform:translateX(-105%)}
+ main,body.sidebar-collapsed main{margin:12px auto 0!important;max-width:100%!important}
+}
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 \n\n
@@ -780,8 +797,8 @@ body.videoTypePopupOpen{overflow:hidden!important;touch-action:none}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><img class="logo" src="/20261122_194334.png" alt="Logo CHEDAR AI STUDIO" fetchpriority="high"><div><h1>CHEDAR AI STUDIO</h1><small>AI STORY DIRECTOR · FLOW PROMPT WORKSPACE</small></div></div><div class="topright"><span class="pill">STUDIO 3.2 · AUTO DIRECTOR</span><button class="ghost small" id="promptLibraryBtn">Prompt Library</button><button class="ghost small" id="savedBtn">Proyek tersimpan</button></div></div></header>
-<nav class="featureNav" id="featureNav" aria-label="Navigasi utama"><div class="featureNavInner"><div class="featureNavLinks"><button type="button" class="featureLink active" data-target="quickStudio">✦ Buat Video</button><button type="button" class="featureLink" data-target="outputPanel">Hasil Video</button><button type="button" class="featureLink" data-target="savedProjects">▣ Hasil Disimpan</button><a class="featureLink" href="/character-lab/">◈ Character Lab</a><a class="featureLink" href="/camera-director/">⌖ Camera Director</a><a class="featureLink" href="/cinematic-style-lab/">✧ Style Lab</a><a class="featureLink" href="/audio-voice-studio/">♫ Audio & Voice</a><a class="featureLink" href="/prompt-optimizer/">✎ Prompt Optimizer</a><a class="featureLink" href="/project-library/">▤ Project Library</a></div></div></nav>
+<header><div class="top"><div class="brand"><img class="logo" src="/20261122_194334.png" alt="Logo CHEDAR AI STUDIO" fetchpriority="high"><div><h1>CHEDAR AI STUDIO</h1><small>AI STORY DIRECTOR · FLOW PROMPT WORKSPACE</small></div></div><div class="topright"><button type="button" class="ghost small" id="sidebarToggle" aria-expanded="false" aria-controls="featureNav">☰ MENU</button><span class="pill">STUDIO 3.2 · AUTO DIRECTOR</span><button class="ghost small" id="promptLibraryBtn">Prompt Library</button><button class="ghost small" id="savedBtn">Proyek tersimpan</button></div></div></header>
+<aside class="featureNav" id="featureNav" aria-label="Navigasi utama"><div class="featureNavInner"><div class="featureNavLinks"><button type="button" class="featureLink active" data-target="quickStudio">✦ Buat Video</button><button type="button" class="featureLink" data-target="outputPanel">Hasil Video</button><button type="button" class="featureLink" data-target="savedProjects">▣ Hasil Disimpan</button><a class="featureLink" href="/character-lab/">◈ Character Lab</a><a class="featureLink" href="/camera-director/">⌖ Camera Director</a><a class="featureLink" href="/cinematic-style-lab/">✧ Style Lab</a><a class="featureLink" href="/audio-voice-studio/">♫ Audio & Voice</a><a class="featureLink" href="/prompt-optimizer/">✎ Prompt Optimizer</a><a class="featureLink" href="/project-library/">▤ Project Library</a></div></div></aside>
 
 <main>
 <section class="hero"><div class="eyebrow">Your idea · Your story · Your film</div><h2>Wujudkan ide menjadi paket produksi video.</h2><p>Susun cerita, storyboard, prompt gambar, dan prompt video Google Flow dalam satu ruang kerja. Hasil akhir video tetap dibuat di Google Flow.</p></section>
@@ -1690,4 +1707,14 @@ renderSaved();restoreLastProject();if("serviceWorker" in navigator && location.p
 <script src="/automatic-professional-package.js?v=20261201-1"></script>
 <!-- Bahasa workspace dikunci ke Bahasa Indonesia -->
 <script src="/voice-control-popup.js?v=20261205-2"></script>
+
+<script>
+(()=>{const btn=document.getElementById('sidebarToggle');const nav=document.getElementById('featureNav');if(!btn||!nav)return;
+const mobile=()=>window.matchMedia('(max-width:700px)').matches;
+const close=()=>{document.body.classList.remove('sidebar-open');btn.setAttribute('aria-expanded','false')};
+btn.addEventListener('click',()=>{if(mobile()){const open=document.body.classList.toggle('sidebar-open');btn.setAttribute('aria-expanded',String(open));}else{const collapsed=document.body.classList.toggle('sidebar-collapsed');btn.setAttribute('aria-expanded',String(!collapsed));}});
+nav.addEventListener('click',e=>{if(mobile()&&e.target.closest('a,button'))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
 </body></html>
