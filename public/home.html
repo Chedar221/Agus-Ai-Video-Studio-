@@ -209,6 +209,44 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
 .tool-card.active:hover{background-color:#101722}
 @media(max-width:520px){.tool-card.active{background-position:center;background-size:cover}}
 
+
+/* Studio Tools cards — align visual language with the three main studio launch cards */
+.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool-card.active{
+ min-height:0;padding:19px 20px;border:1px solid #8f713d88;border-radius:18px;
+ background:linear-gradient(125deg,#1d2938,#171b22 70%) !important;
+ box-shadow:0 14px 34px #0004;opacity:1;animation:none;overflow:hidden;
+}
+.tool-card.active:before,.tool-card.active:after{display:none}
+.tool-card.active:hover{
+ transform:translateY(-3px);border-color:#d9b36d;
+ background:linear-gradient(125deg,#243449,#1b2028 70%) !important;
+ box-shadow:0 18px 38px #0006,0 0 0 1px #d9b36d22;
+}
+.tool-card-top{margin-bottom:13px}
+.tool-card-icon{width:42px;height:42px;border-radius:12px;background:#d9b36d20;border:1px solid #d9b36d55;color:var(--gold2);font-size:19px}
+.tool-card h3{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.tool-card p{font-size:11px;line-height:1.55;color:var(--muted);max-width:520px}
+.tool-card .tool-open{
+ display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;
+ margin-top:14px;padding:10px 14px;border-radius:10px;
+ background:#080a0e;color:#f0d9a2;border:1px solid #d6b36b;
+ font-size:11px;font-weight:850;letter-spacing:0;transition:background .2s,border-color .2s,color .2s;
+}
+.tool-card.active:hover .tool-open{letter-spacing:0;background:#17130c;color:#fff0c7;border-color:#f0d9a2}
+.tool-card.active .tool-card-icon{transition:transform .25s,background .25s,border-color .25s}
+.tool-card.active:hover .tool-card-icon{transform:translateY(-2px);background:#d9b36d2b;border-color:#e2c17e;box-shadow:0 5px 18px #d9b36d20}
+.tool-card.active.is-pressed{transform:scale(.99);animation:none;background:linear-gradient(125deg,#29384a,#1b2028) !important}
+@media(max-width:850px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .tool-grid{grid-template-columns:1fr;gap:10px}
+ .tool-card.active{padding:16px;border-radius:16px}
+ .tool-card h3{font-size:14px}
+ .tool-card p{font-size:11px}
+ .tool-card .tool-open{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.tool-card.active,.tool-card.active:hover,.tool-card.active .tool-open{transition:none}}
+
 </style>
 <link rel="stylesheet" href="/colorful-theme.css?v=20261122-4">
 <link rel="stylesheet" href="/vision-glass.css?v=preview-1">
