@@ -202,7 +202,7 @@ main{max-width:1180px;margin:auto;padding:44px 22px 70px}.eyebrow{color:var(--go
  }
  document.querySelectorAll(".cat").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
-  category=btn.dataset.cat;$("previewCategory").textContent=labels[category];renderFields();
+  category=btn.dataset.cat;referenceFiles=[null,null,null];$("previewCategory").textContent=labels[category];renderFields();$("status").textContent="Kategori berubah. Slot gambar disesuaikan; unggah ulang gambar sesuai peran kategori ini.";
  }));
  $("build").addEventListener("click",build);
  $("copy").addEventListener("click",async()=>{const p=value("prompt");if(!p){$("status").textContent="Buat prompt terlebih dahulu.";return;}try{await navigator.clipboard.writeText(p);$("status").textContent="Prompt berhasil disalin.";}catch{$("prompt").select();$("status").textContent="Pilih teks prompt lalu salin secara manual.";}});
