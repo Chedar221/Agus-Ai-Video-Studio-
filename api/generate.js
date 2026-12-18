@@ -91,7 +91,7 @@ export default async function handler(req, res) {
   const duration = Math.max(8, Math.min(120, Number.parseInt(clean.duration || "10", 10) || 10));
   const totalDuration = sceneCount * duration;
   const formatTime = (seconds) => String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
-  const model = ({openai:process.env.OPENAI_MODEL||"gpt-4.1-mini",gemini:process.env.GEMINI_MODEL||"gemini-3.8-flash",groq:process.env.GROQ_MODEL||"qwen/qwen3.8-27b",openrouter:process.env.OPENROUTER_MODEL||"openrouter/free"})[requestedEngine].trim();
+  const model = ({openai:process.env.OPENAI_MODEL||"gpt-4.1-mini",gemini:process.env.GEMINI_MODEL||"gemini-4-hydrogen",groq:process.env.GROQ_MODEL||"qwen/qwen3.8-27b",openrouter:process.env.OPENROUTER_MODEL||"openrouter/free"})[requestedEngine].trim();
   const speakerCount = Math.max(1, Math.min(4, Number.parseInt(clean.dialogueCount || "1", 10) || 1));
   const isChibi3D = clean.videoType === "chibi_3d";
   const isSilentPopup = clean.videoType === "silent_popup";
@@ -244,24 +244,32 @@ WAJIB:
       if(!response.ok){const code=response.status;const provider={openai:"OpenAI",groq:"Groq",openrouter:"OpenRouter"}[requestedEngine];const message=code===401||code===403?"API Key "+provider+" ditolak. Periksa "+keyName+" di Vercel.":code===429?"Kuota atau rate limit "+provider+" tercapai. Coba lagi nanti atau pilih mesin lain.":(payload?.error?.message||provider+" API error ("+code+")").slice(0,450);return send(res,code>=500?502:code,{error:message});}
       output=String(payload.choices?.[0]?.message?.content||"").trim();
     }else{
-      const requestBody={contents:[{role:"user",parts:[{text:brief},...imageParts]}],generationConfig:{responseMimeType:"application/json",temperature:0.45,maxOutputTokens:Math.min(isAdmin?12000:9000,Math.max(6000,sceneCount*2200))}};
-      const fallbackModels=[model,...(model==="gemini-3.5-flash-lite"?[]:["gemini-3.5-flash-lite"])];
+      const requestBody={contents:[{role:"user",parts:[{text:brief},...imageParts]}],generationConfig:{responseMimeType:"application/json",thinkingConfig:{thinkingLevel:"LOW"},temperature:0.45,maxOutputTokens:Math.min(isAdmin?12000:9000,Math.max(6000,sceneCount*2200))}};
+      const fallbackModels=[{name:model,timeoutMs:35_000},...(model==="gemini-3.5-flash-lite"?[]:[{name:"gemini-3.5-flash-lite",timeoutMs:18_000}])];
       let response=null;
       let activeModel=model;
+      let lastTimeout=false;
       for(let i=0;i<fallbackModels.length;i++){
-        activeModel=fallbackModels[i];
+        activeModel=fallbackModels[i].name;
         const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent`;
-        response=await fetch(url,{method:"POST",headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},signal:AbortSignal.timeout(50_000),body:JSON.stringify(requestBody)});
-        payload=await response.json().catch(()=>({}));
+        try {
+          response=await fetch(url,{method:"POST",headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},signal:AbortSignal.timeout(fallbackModels[i].timeoutMs),body:JSON.stringify(requestBody)});
+          payload=await response.json().catch(()=>({}));
+        } catch(error) {
+          const timedOut=error?.name==="TimeoutError"||error?.name==="AbortError";
+          if(timedOut&&i<fallbackModels.length-1){lastTimeout=true;continue;}
+          if(timedOut)return send(res,504,{error:"Gemini belum selesai tepat waktu. Sistem sudah mencoba model cadangan; silakan ulangi beberapa saat lagi."});
+          throw error;
+        }
         if(response.ok)break;
         const code=response.status;
         const detail=String(payload?.error?.message||"");
         const temporarilyUnavailable=code===503||/high demand|overloaded|temporarily unavailable|try again later/i.test(detail);
-        if(temporarilyUnavailable&&i<fallbackModels.length-1)continue;
-        const message=code===400?"Permintaan Gemini tidak valid. Periksa model dan format permintaan.":code===401||code===403?"API Key Gemini ditolak atau belum memiliki akses.":code===404?`Model Gemini "${activeModel}" tidak tersedia.`:code===429?"Batas penggunaan Gemini tercapai. Periksa kuota Gemini atau coba lagi nanti.":temporarilyUnavailable?"Gemini sedang padat. Sistem sudah mencoba model cadangan, tetapi layanan masih belum tersedia. Coba lagi beberapa saat.":(detail||`Gemini API error (${code})`).slice(0,500);
+        if((temporarilyUnavailable||code===429)&&i<fallbackModels.length-1)continue;
+        const message=code===400?"Permintaan Gemini tidak valid. Periksa model dan format permintaan.":code===401||code===403?"API Key Gemini ditolak atau belum memiliki akses.":code===404?`Model Gemini "${activeModel}" tidak tersedia.`:code===429?"Batas penggunaan Gemini tercapai. Periksa kuota Gemini atau coba lagi nanti.":temporarilyUnavailable?"Gemini sedang padat. Model cadangan juga belum tersedia. Coba lagi beberapa saat.":(detail||`Gemini API error (${code})`).slice(0,500);
         return send(res,code>=500?503:code,{error:message});
       }
-      if(!response?.ok)return send(res,503,{error:"Gemini sedang padat dan model cadangan belum tersedia. Coba lagi beberapa saat."});
+      if(!response?.ok)return send(res,503,{error:lastTimeout?"Gemini dan model cadangan belum menyelesaikan permintaan tepat waktu. Coba lagi beberapa saat.":"Gemini sedang padat dan model cadangan belum tersedia. Coba lagi beberapa saat."});
       output=(payload.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("\n").trim();
     }
     if (!output) return send(res, 502, { error: requestedEngine==="gemini"?"Gemini tidak mengembalikan hasil teks. Coba lagi.":"Mesin AI tidak mengembalikan hasil teks. Coba lagi atau pilih mesin lain." });
@@ -333,7 +341,7 @@ WAJIB:
     return send(res, 200, { project, engine: requestedEngine, model: useCompatibleAPI?model:(typeof activeModel!=="undefined"?activeModel:model) });
   } catch (error) {
     console.error("[CHEDAR_GENERATE_ERROR]", { engine: requestedEngine, model, message: error?.message || String(error) });
-    const detail = error?.name === "TimeoutError" || error?.name === "AbortError" ? "Gemini belum menyelesaikan permintaan dalam 50 detik. Coba lagi beberapa saat; jumlah adegan dan foto referensi tidak perlu dikurangi dulu." : String(error?.message || "Kesalahan server tidak diketahui").slice(0, 350);
+    const detail = error?.name === "TimeoutError" || error?.name === "AbortError" ? "Permintaan Gemini melewati batas waktu server. Model cadangan akan dicoba bila memungkinkan." : String(error?.message || "Kesalahan server tidak diketahui").slice(0, 350);
     const providerName={gemini:"Gemini",openai:"OpenAI",groq:"Groq",openrouter:"OpenRouter"}[requestedEngine];
     return send(res, 500, { error: providerName + " gagal diproses: " + detail });
   }
