@@ -239,19 +239,19 @@ WAJIB:
       const endpoint=requestedEngine==="openai"?"https://api.openai.com/v1/chat/completions":requestedEngine==="groq"?"https://api.groq.com/openai/v1/chat/completions":"https://openrouter.ai/api/v1/chat/completions";
       const headers={Authorization:"Bearer "+apiKey,"Content-Type":"application/json"};
       if(requestedEngine==="openrouter"){headers["HTTP-Referer"]="https://agus-ai-video-studio.vercel.app";headers["X-Title"]="CHEDAR AI STUDIO";}
-      const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({model,messages:[{role:"user",content}],response_format:{type:"json_object"},temperature:0.55,max_tokens:requestedEngine==="groq"?16000:24000})});
+      const response=await fetch(endpoint,{method:"POST",headers,signal:AbortSignal.timeout(50_000),body:JSON.stringify({model,messages:[{role:"user",content}],response_format:{type:"json_object"},temperature:0.45,max_tokens:Math.min(requestedEngine==="groq"?9000:10000,Math.max(6000,sceneCount*2200))})});
       payload=await response.json().catch(()=>({}));
       if(!response.ok){const code=response.status;const provider={openai:"OpenAI",groq:"Groq",openrouter:"OpenRouter"}[requestedEngine];const message=code===401||code===403?"API Key "+provider+" ditolak. Periksa "+keyName+" di Vercel.":code===429?"Kuota atau rate limit "+provider+" tercapai. Coba lagi nanti atau pilih mesin lain.":(payload?.error?.message||provider+" API error ("+code+")").slice(0,450);return send(res,code>=500?502:code,{error:message});}
       output=String(payload.choices?.[0]?.message?.content||"").trim();
     }else{
-      const requestBody={contents:[{role:"user",parts:[{text:brief},...imageParts]}],generationConfig:{responseMimeType:"application/json",temperature:0.55,maxOutputTokens:isAdmin?24000:16000}};
+      const requestBody={contents:[{role:"user",parts:[{text:brief},...imageParts]}],generationConfig:{responseMimeType:"application/json",temperature:0.45,maxOutputTokens:Math.min(isAdmin?12000:9000,Math.max(6000,sceneCount*2200))}};
       const fallbackModels=[model,...(model==="gemini-3.5-flash-lite"?[]:["gemini-3.5-flash-lite"])];
       let response=null;
       let activeModel=model;
       for(let i=0;i<fallbackModels.length;i++){
         activeModel=fallbackModels[i];
         const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent`;
-        response=await fetch(url,{method:"POST",headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},body:JSON.stringify(requestBody)});
+        response=await fetch(url,{method:"POST",headers:{"x-goog-api-key":apiKey,"Content-Type":"application/json"},signal:AbortSignal.timeout(50_000),body:JSON.stringify(requestBody)});
         payload=await response.json().catch(()=>({}));
         if(response.ok)break;
         const code=response.status;
@@ -333,7 +333,7 @@ WAJIB:
     return send(res, 200, { project, engine: requestedEngine, model: useCompatibleAPI?model:(typeof activeModel!=="undefined"?activeModel:model) });
   } catch (error) {
     console.error("[CHEDAR_GENERATE_ERROR]", { engine: requestedEngine, model, message: error?.message || String(error) });
-    const detail = String(error?.message || "Kesalahan server tidak diketahui").slice(0, 350);
+    const detail = error?.name === "TimeoutError" || error?.name === "AbortError" ? "Gemini belum menyelesaikan permintaan dalam 50 detik. Coba lagi beberapa saat; jumlah adegan dan foto referensi tidak perlu dikurangi dulu." : String(error?.message || "Kesalahan server tidak diketahui").slice(0, 350);
     const providerName={gemini:"Gemini",openai:"OpenAI",groq:"Groq",openrouter:"OpenRouter"}[requestedEngine];
     return send(res, 500, { error: providerName + " gagal diproses: " + detail });
   }
